@@ -10,49 +10,99 @@ dns:
     - 223.5.5.5
     - 119.29.29.29
 proxies:
-  - name: "01 | 10ms | 67.220.95.169:19999 | ss"
-    server: 67.220.95.169
+  - name: "01 | 20ms | 173.232.201.54:19999 | ss"
+    server: 173.232.201.54
     port: 19999
     type: ss
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "02 | 10ms | 38.107.226.88:19999 | ss"
-    server: 38.107.226.88
+  - name: "02 | 21ms | 173.232.201.8:1270 | vmess"
+    server: 173.232.201.8
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "03 | 21ms | 173.232.201.26:1270 | vmess"
+    server: 173.232.201.26
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "04 | 21ms | 173.232.201.36:19999 | ss"
+    server: 173.232.201.36
     port: 19999
     type: ss
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "03 | 10ms | 5.161.18.186:443 | vless"
-    server: 5.161.18.186
-    port: 443
+  - name: "05 | 22ms | 173.232.201.44:1270 | vmess"
+    server: 173.232.201.44
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "06 | 22ms | 45.86.50.9:19999 | ss"
+    server: 45.86.50.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "07 | 22ms | 173.232.201.27:19999 | ss"
+    server: 173.232.201.27
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "08 | 23ms | 173.232.201.62:1270 | vmess"
+    server: 173.232.201.62
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "09 | 23ms | 45.86.50.17:1270 | vmess"
+    server: 45.86.50.17
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "10 | 24ms | 45.86.50.7:52014 | vless"
+    server: 45.86.50.7
+    port: 52014
     type: vless
-    uuid: 3c86ce8d-764e-4268-8271-2b6315919a4c
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     udp: true
     flow: xtls-rprx-vision
     tls: true
-    servername: www.ya.ru
+    servername: cloudflare.com
     client-fingerprint: chrome
     reality-opts:
-      public-key: TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M
-      short-id: 82ac653a007b1ae8
-  - name: "04 | 11ms | 142.202.49.69:19999 | ss"
-    server: 142.202.49.69
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "05 | 11ms | 172.111.38.71:19999 | ss"
-    server: 172.111.38.71
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "06 | 11ms | 45.86.51.15:11371 | vmess"
-    server: 45.86.51.15
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+  - name: "11 | 24ms | 45.86.50.6:11371 | vmess"
+    server: 45.86.50.6
     port: 11371
     type: vmess
     uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -61,8 +111,8 @@ proxies:
     udp: true
     tls: true
     servername: xmfhlpy.com
-  - name: "07 | 11ms | 142.202.49.106:11371 | vmess"
-    server: 142.202.49.106
+  - name: "12 | 25ms | 173.232.201.6:11371 | vmess"
+    server: 173.232.201.6
     port: 11371
     type: vmess
     uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -71,33 +121,8 @@ proxies:
     udp: true
     tls: true
     servername: xmfhlpy.com
-  - name: "08 | 11ms | 38.107.226.242:19999 | ss"
-    server: 38.107.226.242
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "09 | 12ms | 45.86.51.17:1270 | vmess"
-    server: 45.86.51.17
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: 45.86.51.17
-    skip-cert-verify: true
-  - name: "10 | 12ms | 45.86.51.18:19999 | ss"
-    server: 45.86.51.18
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "11 | 12ms | 185.230.230.6:11371 | vmess"
-    server: 185.230.230.6
+  - name: "13 | 25ms | 173.232.201.15:11371 | vmess"
+    server: 173.232.201.15
     port: 11371
     type: vmess
     uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -106,51 +131,22 @@ proxies:
     udp: true
     tls: true
     servername: xmfhlpy.com
-    skip-cert-verify: true
-  - name: "12 | 12ms | 142.202.49.105:19999 | ss"
-    server: 142.202.49.105
+  - name: "14 | 27ms | 45.86.50.18:19999 | ss"
+    server: 45.86.50.18
     port: 19999
     type: ss
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "13 | 12ms | 38.107.226.37:19999 | ss"
-    server: 38.107.226.37
+  - name: "15 | 27ms | 173.232.201.63:19999 | ss"
+    server: 173.232.201.63
     port: 19999
     type: ss
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "14 | 12ms | 23.154.136.113:19999 | ss"
-    server: 23.154.136.113
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "15 | 12ms | 172.111.38.47:19999 | ss"
-    server: 172.111.38.47
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "16 | 12ms | 216.106.176.123:19999 | ss"
-    server: 216.106.176.123
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "17 | 12ms | 172.111.38.114:19999 | ss"
-    server: 172.111.38.114
-    port: 19999
-    type: ss
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "18 | 12ms | 142.202.49.103:1270 | vmess"
-    server: 142.202.49.103
+  - name: "16 | 28ms | 45.86.50.8:1270 | vmess"
+    server: 45.86.50.8
     port: 1270
     type: vmess
     uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -159,18 +155,41 @@ proxies:
     udp: true
     tls: true
     servername: xmfhlpy.com
-  - name: "19 | 12ms | 67.220.95.246:1270 | vmess"
-    server: 67.220.95.246
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
+  - name: "17 | 32ms | 38.143.66.204:19999 | ss"
+    server: 38.143.66.204
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
+  - name: "18 | 38ms | 15.204.97.216:23576 | vless"
+    server: 15.204.97.216
+    port: 23576
+    type: vless
+    uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+    udp: true
+    flow: xtls-rprx-vision
     tls: true
-    servername: xmfhlpy.com
-  - name: "20 | 12ms | 172.111.38.161:19999 | ss"
-    server: 172.111.38.161
+    servername: fuck.rkn
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+      short-id: 01
+  - name: "19 | 38ms | 15.204.97.219:23576 | vless"
+    server: 15.204.97.219
+    port: 23576
+    type: vless
+    uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: fuck.rkn
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+      short-id: 01
+  - name: "20 | 39ms | 15.204.106.185:19999 | ss"
+    server: 15.204.106.185
     port: 19999
     type: ss
     cipher: aes-256-gcm
@@ -181,49 +200,49 @@ proxy-groups:
     type: select
     proxies:
       - 自动选择
-      - "01 | 10ms | 67.220.95.169:19999 | ss"
-      - "02 | 10ms | 38.107.226.88:19999 | ss"
-      - "03 | 10ms | 5.161.18.186:443 | vless"
-      - "04 | 11ms | 142.202.49.69:19999 | ss"
-      - "05 | 11ms | 172.111.38.71:19999 | ss"
-      - "06 | 11ms | 45.86.51.15:11371 | vmess"
-      - "07 | 11ms | 142.202.49.106:11371 | vmess"
-      - "08 | 11ms | 38.107.226.242:19999 | ss"
-      - "09 | 12ms | 45.86.51.17:1270 | vmess"
-      - "10 | 12ms | 45.86.51.18:19999 | ss"
-      - "11 | 12ms | 185.230.230.6:11371 | vmess"
-      - "12 | 12ms | 142.202.49.105:19999 | ss"
-      - "13 | 12ms | 38.107.226.37:19999 | ss"
-      - "14 | 12ms | 23.154.136.113:19999 | ss"
-      - "15 | 12ms | 172.111.38.47:19999 | ss"
-      - "16 | 12ms | 216.106.176.123:19999 | ss"
-      - "17 | 12ms | 172.111.38.114:19999 | ss"
-      - "18 | 12ms | 142.202.49.103:1270 | vmess"
-      - "19 | 12ms | 67.220.95.246:1270 | vmess"
-      - "20 | 12ms | 172.111.38.161:19999 | ss"
+      - "01 | 20ms | 173.232.201.54:19999 | ss"
+      - "02 | 21ms | 173.232.201.8:1270 | vmess"
+      - "03 | 21ms | 173.232.201.26:1270 | vmess"
+      - "04 | 21ms | 173.232.201.36:19999 | ss"
+      - "05 | 22ms | 173.232.201.44:1270 | vmess"
+      - "06 | 22ms | 45.86.50.9:19999 | ss"
+      - "07 | 22ms | 173.232.201.27:19999 | ss"
+      - "08 | 23ms | 173.232.201.62:1270 | vmess"
+      - "09 | 23ms | 45.86.50.17:1270 | vmess"
+      - "10 | 24ms | 45.86.50.7:52014 | vless"
+      - "11 | 24ms | 45.86.50.6:11371 | vmess"
+      - "12 | 25ms | 173.232.201.6:11371 | vmess"
+      - "13 | 25ms | 173.232.201.15:11371 | vmess"
+      - "14 | 27ms | 45.86.50.18:19999 | ss"
+      - "15 | 27ms | 173.232.201.63:19999 | ss"
+      - "16 | 28ms | 45.86.50.8:1270 | vmess"
+      - "17 | 32ms | 38.143.66.204:19999 | ss"
+      - "18 | 38ms | 15.204.97.216:23576 | vless"
+      - "19 | 38ms | 15.204.97.219:23576 | vless"
+      - "20 | 39ms | 15.204.106.185:19999 | ss"
   - name: 自动选择
     type: url-test
     proxies:
-      - "01 | 10ms | 67.220.95.169:19999 | ss"
-      - "02 | 10ms | 38.107.226.88:19999 | ss"
-      - "03 | 10ms | 5.161.18.186:443 | vless"
-      - "04 | 11ms | 142.202.49.69:19999 | ss"
-      - "05 | 11ms | 172.111.38.71:19999 | ss"
-      - "06 | 11ms | 45.86.51.15:11371 | vmess"
-      - "07 | 11ms | 142.202.49.106:11371 | vmess"
-      - "08 | 11ms | 38.107.226.242:19999 | ss"
-      - "09 | 12ms | 45.86.51.17:1270 | vmess"
-      - "10 | 12ms | 45.86.51.18:19999 | ss"
-      - "11 | 12ms | 185.230.230.6:11371 | vmess"
-      - "12 | 12ms | 142.202.49.105:19999 | ss"
-      - "13 | 12ms | 38.107.226.37:19999 | ss"
-      - "14 | 12ms | 23.154.136.113:19999 | ss"
-      - "15 | 12ms | 172.111.38.47:19999 | ss"
-      - "16 | 12ms | 216.106.176.123:19999 | ss"
-      - "17 | 12ms | 172.111.38.114:19999 | ss"
-      - "18 | 12ms | 142.202.49.103:1270 | vmess"
-      - "19 | 12ms | 67.220.95.246:1270 | vmess"
-      - "20 | 12ms | 172.111.38.161:19999 | ss"
+      - "01 | 20ms | 173.232.201.54:19999 | ss"
+      - "02 | 21ms | 173.232.201.8:1270 | vmess"
+      - "03 | 21ms | 173.232.201.26:1270 | vmess"
+      - "04 | 21ms | 173.232.201.36:19999 | ss"
+      - "05 | 22ms | 173.232.201.44:1270 | vmess"
+      - "06 | 22ms | 45.86.50.9:19999 | ss"
+      - "07 | 22ms | 173.232.201.27:19999 | ss"
+      - "08 | 23ms | 173.232.201.62:1270 | vmess"
+      - "09 | 23ms | 45.86.50.17:1270 | vmess"
+      - "10 | 24ms | 45.86.50.7:52014 | vless"
+      - "11 | 24ms | 45.86.50.6:11371 | vmess"
+      - "12 | 25ms | 173.232.201.6:11371 | vmess"
+      - "13 | 25ms | 173.232.201.15:11371 | vmess"
+      - "14 | 27ms | 45.86.50.18:19999 | ss"
+      - "15 | 27ms | 173.232.201.63:19999 | ss"
+      - "16 | 28ms | 45.86.50.8:1270 | vmess"
+      - "17 | 32ms | 38.143.66.204:19999 | ss"
+      - "18 | 38ms | 15.204.97.216:23576 | vless"
+      - "19 | 38ms | 15.204.97.219:23576 | vless"
+      - "20 | 39ms | 15.204.106.185:19999 | ss"
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     tolerance: 80

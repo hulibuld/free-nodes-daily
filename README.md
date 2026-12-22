@@ -3,7 +3,7 @@
 订阅里**只有 20 个节点**，是从 32 个公开源、300 条候选里实测筛出来的最快那批。
 在任何设备上导入下面的 raw 链接，拿到的就是这 20 个，不会塞给你几百个死节点。
 
-最近更新：**2026-12-22 11:23:31 UTC**
+最近更新：**2026-12-22 12:05:32 UTC**
 
 ## 一键导入
 
@@ -23,26 +23,26 @@ https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml
 
 | # | 延迟 | 协议 | 地址 | 备注 |
 | --- | --- | --- | --- | --- |
-| 1 | 10 ms | ss | `67.220.95.169:19999` | 🇺🇸US_1341/1.2MB/s/A004-260 |
-| 2 | 10 ms | ss | `38.107.226.88:19999` | 🇺🇸US_288/1.2MB/s/A004-2606 |
-| 3 | 10 ms | vless | `5.161.18.186:443` | US 🇺🇸 / @Raydikalx / A1E32 |
-| 4 | 11 ms | ss | `142.202.49.69:19999` | 🇺🇸US_1799/1.0MB/s/A004-260 |
-| 5 | 11 ms | ss | `172.111.38.71:19999` | 🇺🇸US_734/788KB/s/F003-2606 |
-| 6 | 11 ms | vmess | `45.86.51.15:11371` | 🇺🇸US_1894/1.0MB/s/A001-260 |
-| 7 | 11 ms | vmess | `142.202.49.106:11371` | 🇺🇸US_1569/1.0MB/s/M003-260 |
-| 8 | 11 ms | ss | `38.107.226.242:19999` | 🇺🇸US_1302/1.1MB/s/A004-260 |
-| 9 | 12 ms | vmess | `45.86.51.17:1270` | 捷克 003 [5eb0a937b04861d2] |
-| 10 | 12 ms | ss | `45.86.51.18:19999` | 🇺🇸US-45.86.51.18-0168 / 19 |
-| 11 | 12 ms | vmess | `185.230.230.6:11371` | 🇺🇸 美国 / USA 12 |
-| 12 | 12 ms | ss | `142.202.49.105:19999` | 🇺🇸US_1338/1.2MB/s/A004-260 |
-| 13 | 12 ms | ss | `38.107.226.37:19999` | 🇺🇸US_632/1.3MB/s/A004-2606 |
-| 14 | 12 ms | ss | `23.154.136.113:19999` | 🇺🇸US_1576/1.2MB/s/P002-260 |
-| 15 | 12 ms | ss | `172.111.38.47:19999` | 🇺🇸US_1682/1.1MB/s/A001-260 |
-| 16 | 12 ms | ss | `216.106.176.123:19999` | 🇺🇸US_747/1.2MB/s/F003-2606 |
-| 17 | 12 ms | ss | `172.111.38.114:19999` | 🇺🇸US_743/1.2MB/s/F003-2606 |
-| 18 | 12 ms | vmess | `142.202.49.103:1270` | 🇺🇸US_1567/1.0MB/s/M003-260 |
-| 19 | 12 ms | vmess | `67.220.95.246:1270` | 🇺🇸US_1510/1.1MB/s/A004-260 |
-| 20 | 12 ms | ss | `172.111.38.161:19999` | 🇺🇸US_767/1.2MB/s/F003-2606 |
+| 1 | 20 ms | ss | `173.232.201.54:19999` | ⚡16 / ⚡Telegram = t.me/ex_ |
+| 2 | 21 ms | vmess | `173.232.201.8:1270` | 🇺🇸US_1904/1.8MB/s/A004-260 |
+| 3 | 21 ms | vmess | `173.232.201.26:1270` | 🇺🇸US_1995/2.0MB/s/A004-260 |
+| 4 | 21 ms | ss | `173.232.201.36:19999` | ⚡06 / ⚡Telegram = t.me/ex_ |
+| 5 | 22 ms | vmess | `173.232.201.44:1270` | 🇺🇸US_1980/1.6MB/s/A004-260 |
+| 6 | 22 ms | ss | `45.86.50.9:19999` | 🇺🇸US_690/2.2MB/s/F003-2606 |
+| 7 | 22 ms | ss | `173.232.201.27:19999` | ⚡15 / ⚡Telegram = t.me/ex_ |
+| 8 | 23 ms | vmess | `173.232.201.62:1270` | 🇺🇸US_1640/1.8MB/s/A004-260 |
+| 9 | 23 ms | vmess | `45.86.50.17:1270` | 🇺🇸 United States, Seattle  |
+| 10 | 24 ms | vless | `45.86.50.7:52014` | @proxy_online_net |
+| 11 | 24 ms | vmess | `45.86.50.6:11371` | 🇺🇸 United States, Seattle  |
+| 12 | 25 ms | vmess | `173.232.201.6:11371` | 🇺🇸US_1700/2.0MB/s/A004-260 |
+| 13 | 25 ms | vmess | `173.232.201.15:11371` | 🇺🇸US_1747/1.5MB/s/A004-260 |
+| 14 | 27 ms | ss | `45.86.50.18:19999` | 🇺🇸US_689/2.3MB/s/F003-2606 |
+| 15 | 27 ms | ss | `173.232.201.63:19999` | US 🇺🇸 / @Raydikalx / 2FDC4 |
+| 16 | 28 ms | vmess | `45.86.50.8:1270` | 🇺🇸US_1720/1.7MB/s/A004-260 |
+| 17 | 32 ms | ss | `38.143.66.204:19999` | 🇺🇸US_688/1.5MB/s/F003-2606 |
+| 18 | 38 ms | vless | `15.204.97.216:23576` | US 🇺🇸 / @Raydikalx / 66830 |
+| 19 | 38 ms | vless | `15.204.97.219:23576` | US 🇺🇸 / @Raydikalx / 1EC5C |
+| 20 | 39 ms | ss | `15.204.106.185:19999` | 🇺🇸US_714/1.6MB/s/F003-2606 |
 
 ## 采集源
 
@@ -52,17 +52,17 @@ https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml
 | Pawdroid/Free-servers | 20511 | github | 12 |
 | free-nodes/clashfree | 17817 | github | 1 |
 | free-nodes/v2rayfree | 16052 | github | 61 |
-| gitlab:igareck/vpn-configs-for-russia | 10139 | gitlab | 748 |
+| gitlab:igareck/vpn-configs-for-russia | 10139 | gitlab | 796 |
 | ermaozi/get_subscribe | 9765 | github | 851 |
 | awesome-vpn/awesome-vpn | 7231 | github | 46 |
 | free18/v2ray | 6251 | github | 4 |
 | VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy | 5927 | github | 2943 |
 | mahdibland/V2RayAggregator | 4065 | github | 401 |
 | anaer/Sub | 3710 | github | 2563 |
-| peasoft/NoMoreWalls | 3689 | github | 636 |
+| peasoft/NoMoreWalls | 3689 | github | 1351 |
 | Barabama/FreeNodes | 3587 | github | 2914 |
-| github:zieng2/wl | 3087 | github | 66 |
-| barry-far/V2ray-Config | 2918 | github | 3475 |
+| github:zieng2/wl | 3087 | github | 52 |
+| barry-far/V2ray-Config | 2918 | github | 7998 |
 | ripaojiedian/freenode | 2486 | github | 46 |
 | snakem982/proxypool | 2368 | github | 124 |
 | xrayfree/free-ssr-ss-v2ray-vpn-clash | 1936 | github | 不可用 |
@@ -92,6 +92,18 @@ https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml
 
 - 全量 300 条在 `output/full_clash.yaml`，仅供排查，不建议导入。
 - 生成后会自检：base64 回读节点数、Clash 回读 proxy 数、sing-box `check` 全过才提交。
+
+## 跟上上游更新
+
+每次运行都是重新抓取上游，所以上游更新后，本仓库下一次运行就接上最新的一版。
+
+上游换链接也不会断，三层兜底：
+
+1. 日期占位符：按日期命名的文件（如 clash20261222.yml）每次自动换成当天；
+2. 目录自动发现：整源拉到 0 节点时，去仓库列出所有文件，按关键词加日期排序挑最像订阅的再试；
+3. README 反查：还找不到就从仓库 README 里挖订阅地址，连仓库换域名也能捡回来。
+
+命中新地址后会写回 scripts/sources.json，下次直接用。
 
 ## 自动化
 
