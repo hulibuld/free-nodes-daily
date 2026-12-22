@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22 12:41:14 UTC",
-  "updated_unix": 1797943274,
+  "updated_at": "2026-12-22 12:51:03 UTC",
+  "updated_unix": 1797943863,
   "nodes_in_subscription": 20,
   "nodes_measured_total": 300,
   "sources_total": 33,
@@ -8,163 +8,163 @@
   "top": [
     {
       "rank": 1,
-      "delay_ms": 10,
-      "proto": "vmess",
-      "server": "185.230.230.6",
-      "port": 11371,
-      "name": "🇺🇸 美国 | USA 12"
+      "delay_ms": 31,
+      "proto": "ss",
+      "server": "216.106.178.234",
+      "port": 19999,
+      "name": "🇺🇸US_1275|581KB/s|A004-260618 [0470e6e0e417]"
     },
     {
       "rank": 2,
-      "delay_ms": 11,
+      "delay_ms": 31,
       "proto": "ss",
-      "server": "23.154.136.86",
+      "server": "216.106.178.221",
       "port": 19999,
-      "name": "🇺🇸US_481|946KB/s|A001-260618 [3166f2aef279]"
+      "name": "🇺🇸US_823|1.3MB/s|A004-260618 [e242b3c83a3b]"
     },
     {
       "rank": 3,
-      "delay_ms": 11,
+      "delay_ms": 32,
       "proto": "ss",
-      "server": "172.111.38.47",
+      "server": "38.64.138.103",
       "port": 19999,
-      "name": "🇺🇸US_1682|1.1MB/s|A001-260618 [644561da8a75]"
+      "name": "🇺🇸US_1274|1.3MB/s|A004-260618 [095e3053ea97]"
     },
     {
       "rank": 4,
-      "delay_ms": 11,
-      "proto": "vless",
-      "server": "5.161.18.186",
-      "port": 443,
-      "name": "US 🇺🇸 | @Raydikalx | A1E329"
+      "delay_ms": 32,
+      "proto": "ss",
+      "server": "162.251.60.125",
+      "port": 19999,
+      "name": "🇺🇸US_696|1.1MB/s|F003-260618 [d1d8fb3f47eb]"
     },
     {
       "rank": 5,
-      "delay_ms": 12,
-      "proto": "vmess",
-      "server": "45.86.51.17",
-      "port": 1270,
-      "name": "捷克 003 [5eb0a937b04861d2]"
+      "delay_ms": 33,
+      "proto": "ss",
+      "server": "173.232.182.90",
+      "port": 19999,
+      "name": "🇺🇸US_545|1.9MB/s|A004-260618 [5d39acbab5ea]"
     },
     {
       "rank": 6,
-      "delay_ms": 12,
-      "proto": "vmess",
-      "server": "67.220.95.49",
-      "port": 1270,
-      "name": "🇺🇸US_166|1.1MB/s|A004-260618 [188e2d47922d]"
+      "delay_ms": 33,
+      "proto": "ss",
+      "server": "67.220.73.222",
+      "port": 19999,
+      "name": "🇺🇸US_1038|1.2MB/s|A004-260618 [a56523986231]"
     },
     {
       "rank": 7,
-      "delay_ms": 12,
-      "proto": "ss",
-      "server": "38.107.226.140",
-      "port": 19999,
-      "name": "🇺🇸US_129|1.2MB/s|B007-260618 [6c4f87f38525]"
+      "delay_ms": 34,
+      "proto": "vmess",
+      "server": "173.232.182.152",
+      "port": 1270,
+      "name": "美国 433 [13576c95584d36a9]"
     },
     {
       "rank": 8,
-      "delay_ms": 12,
+      "delay_ms": 34,
       "proto": "ss",
-      "server": "38.86.135.125",
+      "server": "173.232.182.162",
       "port": 19999,
-      "name": "🇺🇸US_1791|1.2MB/s|A004-260618 [810589e62592]"
+      "name": "🇺🇸US_999|2.1MB/s|A004-260618 [18c2446e8252]"
     },
     {
       "rank": 9,
-      "delay_ms": 12,
-      "proto": "vmess",
-      "server": "142.202.49.103",
-      "port": 1270,
-      "name": "🇺🇸US_1567|1.0MB/s|M003-260806 [9211d6965268]"
+      "delay_ms": 34,
+      "proto": "ss",
+      "server": "67.220.73.139",
+      "port": 19999,
+      "name": "🇺🇸US_1278|1.2MB/s|A004-260618 [7e543d76d8fc]"
     },
     {
       "rank": 10,
-      "delay_ms": 12,
+      "delay_ms": 34,
       "proto": "ss",
-      "server": "172.111.38.161",
+      "server": "173.232.182.45",
       "port": 19999,
-      "name": "🇺🇸US_767|1.2MB/s|F003-260618 [ebdc348dc166]"
+      "name": "🇺🇸US_998|2.2MB/s|A004-260618 [c1091b303803]"
     },
     {
       "rank": 11,
-      "delay_ms": 12,
-      "proto": "ss",
-      "server": "172.111.38.130",
-      "port": 19999,
-      "name": "🇺🇸US_1318|763KB/s|A004-260618 [f9ab72e703b6]"
+      "delay_ms": 34,
+      "proto": "vmess",
+      "server": "173.232.182.24",
+      "port": 11371,
+      "name": "US 🇺🇸 | @Raydikalx | E46FCF"
     },
     {
       "rank": 12,
-      "delay_ms": 12,
-      "proto": "vless",
-      "server": "67.220.95.205",
-      "port": 52014,
-      "name": "🇺🇸US(AzadNet.t.me)"
+      "delay_ms": 35,
+      "proto": "vmess",
+      "server": "173.232.182.114",
+      "port": 11371,
+      "name": "美国 V2CROSS.COM"
     },
     {
       "rank": 13,
-      "delay_ms": 13,
+      "delay_ms": 35,
       "proto": "vmess",
-      "server": "185.230.230.8",
+      "server": "173.232.182.44",
       "port": 1270,
-      "name": "罗马尼亚 011 [2342d712acf95f91]"
+      "name": "🇺🇸 美国 | USA 17"
     },
     {
       "rank": 14,
-      "delay_ms": 13,
-      "proto": "ss",
-      "server": "185.230.230.18",
-      "port": 19999,
-      "name": "🇺🇸US-185.230.230.18-0154 | 211.8MB"
+      "delay_ms": 35,
+      "proto": "vless",
+      "server": "173.232.182.169",
+      "port": 52014,
+      "name": "United States/Dallas [TG]"
     },
     {
       "rank": 15,
-      "delay_ms": 13,
-      "proto": "ss",
-      "server": "23.154.136.130",
-      "port": 19999,
-      "name": "🇺🇸US-23.154.136.130-0201 | 85.708MB"
+      "delay_ms": 35,
+      "proto": "vmess",
+      "server": "173.232.182.42",
+      "port": 11371,
+      "name": "美国 383 [cb273d7130dee100]"
     },
     {
       "rank": 16,
-      "delay_ms": 13,
-      "proto": "ss",
-      "server": "172.111.38.237",
-      "port": 19999,
-      "name": "🇺🇸US_1421|1.2MB/s|F003-260618 [0ad1c39d35db]"
+      "delay_ms": 35,
+      "proto": "vmess",
+      "server": "173.232.182.107",
+      "port": 1270,
+      "name": "美国 384 [f4e9ac005af41390]"
     },
     {
       "rank": 17,
-      "delay_ms": 13,
-      "proto": "ss",
-      "server": "142.202.49.105",
-      "port": 19999,
-      "name": "🇺🇸US_1338|1.2MB/s|A004-260618 [18463d7999e7]"
+      "delay_ms": 35,
+      "proto": "vmess",
+      "server": "173.232.182.134",
+      "port": 1270,
+      "name": "美国 385 [77e037ef6e6db4ec]"
     },
     {
       "rank": 18,
-      "delay_ms": 13,
-      "proto": "ss",
-      "server": "172.111.38.103",
-      "port": 19999,
-      "name": "🇺🇸US_1429|1.2MB/s|F003-260618 [5677cad0b5c2]"
+      "delay_ms": 35,
+      "proto": "vmess",
+      "server": "173.232.182.116",
+      "port": 1270,
+      "name": "美国 432 [4d63eddbcd7cc128]"
     },
     {
       "rank": 19,
-      "delay_ms": 13,
+      "delay_ms": 35,
       "proto": "ss",
-      "server": "172.111.38.143",
+      "server": "38.68.134.94",
       "port": 19999,
-      "name": "🇺🇸US_766|1.2MB/s|F003-260618 [5e1f33cc4cd8]"
+      "name": "🇺🇸US-38.68.134.94-0215 | 83.936MB"
     },
     {
       "rank": 20,
-      "delay_ms": 13,
+      "delay_ms": 35,
       "proto": "vmess",
-      "server": "142.202.49.105",
+      "server": "67.220.73.139",
       "port": 1270,
-      "name": "🇺🇸US_1568|1021KB/s|M003-260806 [5eeaf15fa42d]"
+      "name": "🇺🇸US_1060|1.2MB/s|A004-260618 [580345886d6c]"
     }
   ],
   "sources": [
@@ -256,9 +256,10 @@
       "platform": "github",
       "stars": 3689,
       "live": true,
-      "nodes": 327,
+      "nodes": 575,
       "urls_ok": [
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml"
       ]
     },
     {
@@ -277,9 +278,10 @@
       "platform": "github",
       "stars": 2918,
       "live": true,
-      "nodes": 3000,
+      "nodes": 3478,
       "urls_ok": [
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt"
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt"
       ]
     },
     {
@@ -298,9 +300,10 @@
       "platform": "github",
       "stars": 2368,
       "live": true,
-      "nodes": 62,
+      "nodes": 124,
       "urls_ok": [
-        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"
       ]
     },
     {
@@ -408,7 +411,7 @@
       "platform": "gitlab",
       "stars": 10139,
       "live": true,
-      "nodes": 796,
+      "nodes": 766,
       "urls_ok": [
         "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
         "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt"

@@ -3,7 +3,7 @@
 订阅里**只有 20 个节点**，是从 32 个公开源、300 条候选里实测筛出来的最快那批。
 在任何设备上导入下面的 raw 链接，拿到的就是这 20 个，不会塞给你几百个死节点。
 
-最近更新：**2026-12-22 12:41:14 UTC**
+最近更新：**2026-12-22 12:51:03 UTC**
 
 ## 一键导入
 
@@ -23,26 +23,26 @@ https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml
 
 | # | 延迟 | 协议 | 地址 | 备注 |
 | --- | --- | --- | --- | --- |
-| 1 | 10 ms | vmess | `185.230.230.6:11371` | 🇺🇸 美国 / USA 12 |
-| 2 | 11 ms | ss | `23.154.136.86:19999` | 🇺🇸US_481/946KB/s/A001-2606 |
-| 3 | 11 ms | ss | `172.111.38.47:19999` | 🇺🇸US_1682/1.1MB/s/A001-260 |
-| 4 | 11 ms | vless | `5.161.18.186:443` | US 🇺🇸 / @Raydikalx / A1E32 |
-| 5 | 12 ms | vmess | `45.86.51.17:1270` | 捷克 003 [5eb0a937b04861d2] |
-| 6 | 12 ms | vmess | `67.220.95.49:1270` | 🇺🇸US_166/1.1MB/s/A004-2606 |
-| 7 | 12 ms | ss | `38.107.226.140:19999` | 🇺🇸US_129/1.2MB/s/B007-2606 |
-| 8 | 12 ms | ss | `38.86.135.125:19999` | 🇺🇸US_1791/1.2MB/s/A004-260 |
-| 9 | 12 ms | vmess | `142.202.49.103:1270` | 🇺🇸US_1567/1.0MB/s/M003-260 |
-| 10 | 12 ms | ss | `172.111.38.161:19999` | 🇺🇸US_767/1.2MB/s/F003-2606 |
-| 11 | 12 ms | ss | `172.111.38.130:19999` | 🇺🇸US_1318/763KB/s/A004-260 |
-| 12 | 12 ms | vless | `67.220.95.205:52014` | 🇺🇸US(AzadNet.t.me) |
-| 13 | 13 ms | vmess | `185.230.230.8:1270` | 罗马尼亚 011 [2342d712acf95f91 |
-| 14 | 13 ms | ss | `185.230.230.18:19999` | 🇺🇸US-185.230.230.18-0154 / |
-| 15 | 13 ms | ss | `23.154.136.130:19999` | 🇺🇸US-23.154.136.130-0201 / |
-| 16 | 13 ms | ss | `172.111.38.237:19999` | 🇺🇸US_1421/1.2MB/s/F003-260 |
-| 17 | 13 ms | ss | `142.202.49.105:19999` | 🇺🇸US_1338/1.2MB/s/A004-260 |
-| 18 | 13 ms | ss | `172.111.38.103:19999` | 🇺🇸US_1429/1.2MB/s/F003-260 |
-| 19 | 13 ms | ss | `172.111.38.143:19999` | 🇺🇸US_766/1.2MB/s/F003-2606 |
-| 20 | 13 ms | vmess | `142.202.49.105:1270` | 🇺🇸US_1568/1021KB/s/M003-26 |
+| 1 | 31 ms | ss | `216.106.178.234:19999` | 🇺🇸US_1275/581KB/s/A004-260 |
+| 2 | 31 ms | ss | `216.106.178.221:19999` | 🇺🇸US_823/1.3MB/s/A004-2606 |
+| 3 | 32 ms | ss | `38.64.138.103:19999` | 🇺🇸US_1274/1.3MB/s/A004-260 |
+| 4 | 32 ms | ss | `162.251.60.125:19999` | 🇺🇸US_696/1.1MB/s/F003-2606 |
+| 5 | 33 ms | ss | `173.232.182.90:19999` | 🇺🇸US_545/1.9MB/s/A004-2606 |
+| 6 | 33 ms | ss | `67.220.73.222:19999` | 🇺🇸US_1038/1.2MB/s/A004-260 |
+| 7 | 34 ms | vmess | `173.232.182.152:1270` | 美国 433 [13576c95584d36a9] |
+| 8 | 34 ms | ss | `173.232.182.162:19999` | 🇺🇸US_999/2.1MB/s/A004-2606 |
+| 9 | 34 ms | ss | `67.220.73.139:19999` | 🇺🇸US_1278/1.2MB/s/A004-260 |
+| 10 | 34 ms | ss | `173.232.182.45:19999` | 🇺🇸US_998/2.2MB/s/A004-2606 |
+| 11 | 34 ms | vmess | `173.232.182.24:11371` | US 🇺🇸 / @Raydikalx / E46FC |
+| 12 | 35 ms | vmess | `173.232.182.114:11371` | 美国 V2CROSS.COM |
+| 13 | 35 ms | vmess | `173.232.182.44:1270` | 🇺🇸 美国 / USA 17 |
+| 14 | 35 ms | vless | `173.232.182.169:52014` | United States/Dallas [TG] |
+| 15 | 35 ms | vmess | `173.232.182.42:11371` | 美国 383 [cb273d7130dee100] |
+| 16 | 35 ms | vmess | `173.232.182.107:1270` | 美国 384 [f4e9ac005af41390] |
+| 17 | 35 ms | vmess | `173.232.182.134:1270` | 美国 385 [77e037ef6e6db4ec] |
+| 18 | 35 ms | vmess | `173.232.182.116:1270` | 美国 432 [4d63eddbcd7cc128] |
+| 19 | 35 ms | ss | `38.68.134.94:19999` | 🇺🇸US-38.68.134.94-0215 / 8 |
+| 20 | 35 ms | vmess | `67.220.73.139:1270` | 🇺🇸US_1060/1.2MB/s/A004-260 |
 
 ## 采集源
 
@@ -52,19 +52,19 @@ https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml
 | Pawdroid/Free-servers | 20511 | github | 12 |
 | free-nodes/clashfree | 17817 | github | 1 |
 | free-nodes/v2rayfree | 16052 | github | 61 |
-| gitlab:igareck/vpn-configs-for-russia | 10139 | gitlab | 796 |
+| gitlab:igareck/vpn-configs-for-russia | 10139 | gitlab | 766 |
 | ermaozi/get_subscribe | 9765 | github | 824 |
 | awesome-vpn/awesome-vpn | 7231 | github | 46 |
 | free18/v2ray | 6251 | github | 4 |
 | VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy | 5927 | github | 2943 |
 | mahdibland/V2RayAggregator | 4065 | github | 401 |
 | anaer/Sub | 3710 | github | 2563 |
-| peasoft/NoMoreWalls | 3689 | github | 327 |
+| peasoft/NoMoreWalls | 3689 | github | 575 |
 | Barabama/FreeNodes | 3587 | github | 2914 |
 | github:zieng2/wl | 3087 | github | 52 |
-| barry-far/V2ray-Config | 2918 | github | 3000 |
+| barry-far/V2ray-Config | 2918 | github | 3478 |
 | ripaojiedian/freenode | 2486 | github | 46 |
-| snakem982/proxypool | 2368 | github | 62 |
+| snakem982/proxypool | 2368 | github | 124 |
 | xrayfree/free-ssr-ss-v2ray-vpn-clash | 1936 | github | 不可用 |
 | Leon406/SubCrawler | 1585 | github | 339 |
 | 0xRadikal/Free-v2ray-Configs | 1021 | github | 3000 |
