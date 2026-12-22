@@ -28,73 +28,66 @@ dns:
     - 240.0.0.0/4
     - 127.0.0.1
 proxies:
-- name: 01 | 🇺🇸US | 37ms | vless
-  server: 5.161.18.186
+- name: 01 | 🇹🇼TW | 1ms | vmess
+  server: 136.176.200.17
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 02 | 🇹🇼TW | 1ms | ss
+  server: 136.176.200.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 03 | 🇯🇵JP | 1ms | vless
+  server: 139.162.91.137
   port: 443
   udp: true
   type: vless
-  uuid: 3c86ce8d-764e-4268-8271-2b6315919a4c
-  flow: xtls-rprx-vision
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
   tls: true
-  servername: www.ya.ru
+  servername: itunes.apple.com
   reality-opts:
-    public-key: TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M
-    short-id: 82ac653a007b1ae8
-  client-fingerprint: firefox
-- name: 02 | 🇺🇸US | 38ms | vless
-  server: 185.18.250.2
-  port: 443
-  udp: true
-  type: vless
-  uuid: b792e0ce-39c4-4d50-b83f-9080139bf3e0
-  tls: true
-  servername: worker3.najefe48575.workers.dev
-  client-fingerprint: firefox
+    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
+    short-id: 0c0c806b
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /ZSwEHuFy9lC7zgDp
+    path: /ws
     headers:
-      Host: worker3.najefe48575.workers.dev
-- name: 03 | 🇺🇸US | 38ms | ss
-  server: 172.111.38.103
+      Host: itunes.apple.com
+- name: 04 | 🇯🇵JP | 1ms | ss
+  server: 149.88.103.207
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 04 | 🇺🇸US | 38ms | ss
-  server: 172.111.38.151
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 05 | 🇺🇸US | 38ms | vmess
-  server: 185.230.230.15
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  client-fingerprint: chrome
-- name: 06 | 🌐?? | 39ms | vless
-  server: 47.253.226.114
+- name: 05 | 🇯🇵JP | 1ms | vless
+  server: 139.162.91.235
   port: 443
   udp: true
   type: vless
-  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
-  flow: xtls-rprx-vision
+  uuid: df11261b-e25e-4dd5-8f41-752e00d53f00
   tls: true
-  servername: www.cloudflare.com
+  servername: itunes.apple.com
   reality-opts:
-    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
-    short-id: ''
+    public-key: HiRJjG4A3cKRjmd2bfWtnU0Z32DzWxsytqFc88pCsDQ
+    short-id: 04bc2d25
   client-fingerprint: chrome
-- name: 07 | 🇺🇸US | 39ms | vmess
-  server: 185.230.230.8
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 06 | 🇯🇵JP | 1ms | vmess
+  server: 163.8.44.8
   port: 1270
   udp: true
   type: vmess
@@ -102,166 +95,200 @@ proxies:
   alterId: 0
   cipher: auto
   tls: true
-  servername: 185.230.230.8
+  servername: xmfhlpy.com
+- name: 07 | 🇯🇵JP | 1ms | vless
+  server: 45.76.100.165
+  port: 443
+  udp: true
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 08 | 🇯🇵JP | 1ms | vless
+  server: 45.63.127.213
+  port: 443
+  udp: true
+  type: vless
+  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
+    short-id: b68f7194
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 09 | 🇭🇰HK | 1ms | hysteria2
+  server: 202.146.222.29
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
-- name: 08 | 🇺🇸US | 42ms | vless
-  server: 67.220.95.205
-  port: 52014
+  sni: 202.146.222.29
+- name: 10 | 🇯🇵JP | 1ms | trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  udp: true
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+- name: 11 | 🇯🇵JP | 2ms | hysteria2
+  server: 8.209.253.145
+  port: 16888
+  udp: true
+  type: hysteria2
+  password: Qgzr9bt3Mk1I7JBPePZa1Q==
+  skip-cert-verify: true
+  sni: 8.209.253.145
+- name: 12 | 🇯🇵JP | 2ms | vless
+  server: 172.105.197.24
+  port: 443
   udp: true
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
+  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
   tls: true
-  servername: cloudflare.com
+  servername: itunes.apple.com
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-- name: 09 | 🇺🇸US | 46ms | ss
-  server: 15.204.247.244
-  port: 4444
+    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
+    short-id: 772bef67
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 13 | 🇭🇰HK | 2ms | hysteria2
+  server: 202.146.222.89
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fclashv8
+- name: 14 | 🇯🇵JP | 3ms | ss
+  server: 8.216.18.167
+  port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
-- name: 10 | 🇺🇸US | 47ms | vmess
-  server: 67.220.95.3
-  port: 18000
+  password: '123456'
+- name: 15 | 🇯🇵JP | 3ms | hysteria2
+  server: 8.211.175.236
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+  skip-cert-verify: true
+  sni: 8.211.175.236,jp
+- name: 16 | 🇯🇵JP | 3ms | ss
+  server: 8.216.18.189
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 17 | 🇯🇵JP | 3ms | hysteria2
+  server: 185.184.223.135
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 9df5fd4683520f3ca1b87bf140efd3e3
+  skip-cert-verify: true
+- name: 18 | 🌐?? | 5ms | vmess
+  server: 172.111.146.64
+  port: 80
   udp: true
   type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
   alterId: 0
   cipher: auto
-- name: 11 | 🇺🇸US | 48ms | vless
-  server: 173.232.182.142
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-- name: 12 | 🇺🇸US | 48ms | ss
-  server: 135.148.42.13
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: itzvpn@321
-- name: 13 | 🇺🇸US | 52ms | ss
-  server: 108.181.88.2
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: zoom.us
+- name: 19 | 🌐?? | 7ms | ss
+  server: 84.247.155.196
   port: 443
   udp: true
   type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 6yzcGxLalx0T
-- name: 14 | 🇺🇸US | 53ms | ss
-  server: 40.160.86.43
-  port: 8388
-  udp: true
-  type: ss
   cipher: aes-256-gcm
-  password: itzvpn@321
-- name: 15 | 🇺🇸US | 38ms | ss
-  server: 23.154.136.231
-  port: 19999
+  password: 3eOFeNssde7PYYMv
+- name: 20 | 🇯🇵JP | 11ms | vless
+  server: 116.206.93.33
+  port: 443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 16 | 🇺🇸US | 39ms | ss
-  server: 23.154.136.86
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 17 | 🇺🇸US | 39ms | ss
-  server: 172.111.38.241
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 18 | 🇺🇸US | 39ms | vmess
-  server: 142.202.49.105
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  flow: xtls-rprx-vision
   tls: true
-  servername: xmfhlpy.com
-- name: 19 | 🇺🇸US | 39ms | vmess
-  server: 172.111.38.246
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: 20 | 🇺🇸US | 39ms | ss
-  server: 38.107.226.140
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  servername: www.apple.com
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  client-fingerprint: safari
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - 自动选择
-  - 01 | 🇺🇸US | 37ms | vless
-  - 02 | 🇺🇸US | 38ms | vless
-  - 03 | 🇺🇸US | 38ms | ss
-  - 04 | 🇺🇸US | 38ms | ss
-  - 05 | 🇺🇸US | 38ms | vmess
-  - 06 | 🌐?? | 39ms | vless
-  - 07 | 🇺🇸US | 39ms | vmess
-  - 08 | 🇺🇸US | 42ms | vless
-  - 09 | 🇺🇸US | 46ms | ss
-  - 10 | 🇺🇸US | 47ms | vmess
-  - 11 | 🇺🇸US | 48ms | vless
-  - 12 | 🇺🇸US | 48ms | ss
-  - 13 | 🇺🇸US | 52ms | ss
-  - 14 | 🇺🇸US | 53ms | ss
-  - 15 | 🇺🇸US | 38ms | ss
-  - 16 | 🇺🇸US | 39ms | ss
-  - 17 | 🇺🇸US | 39ms | ss
-  - 18 | 🇺🇸US | 39ms | vmess
-  - 19 | 🇺🇸US | 39ms | vmess
-  - 20 | 🇺🇸US | 39ms | ss
+  - 01 | 🇹🇼TW | 1ms | vmess
+  - 02 | 🇹🇼TW | 1ms | ss
+  - 03 | 🇯🇵JP | 1ms | vless
+  - 04 | 🇯🇵JP | 1ms | ss
+  - 05 | 🇯🇵JP | 1ms | vless
+  - 06 | 🇯🇵JP | 1ms | vmess
+  - 07 | 🇯🇵JP | 1ms | vless
+  - 08 | 🇯🇵JP | 1ms | vless
+  - 09 | 🇭🇰HK | 1ms | hysteria2
+  - 10 | 🇯🇵JP | 1ms | trojan
+  - 11 | 🇯🇵JP | 2ms | hysteria2
+  - 12 | 🇯🇵JP | 2ms | vless
+  - 13 | 🇭🇰HK | 2ms | hysteria2
+  - 14 | 🇯🇵JP | 3ms | ss
+  - 15 | 🇯🇵JP | 3ms | hysteria2
+  - 16 | 🇯🇵JP | 3ms | ss
+  - 17 | 🇯🇵JP | 3ms | hysteria2
+  - 18 | 🌐?? | 5ms | vmess
+  - 19 | 🌐?? | 7ms | ss
+  - 20 | 🇯🇵JP | 11ms | vless
 - name: 自动选择
   type: url-test
   proxies:
-  - 01 | 🇺🇸US | 37ms | vless
-  - 02 | 🇺🇸US | 38ms | vless
-  - 03 | 🇺🇸US | 38ms | ss
-  - 04 | 🇺🇸US | 38ms | ss
-  - 05 | 🇺🇸US | 38ms | vmess
-  - 06 | 🌐?? | 39ms | vless
-  - 07 | 🇺🇸US | 39ms | vmess
-  - 08 | 🇺🇸US | 42ms | vless
-  - 09 | 🇺🇸US | 46ms | ss
-  - 10 | 🇺🇸US | 47ms | vmess
-  - 11 | 🇺🇸US | 48ms | vless
-  - 12 | 🇺🇸US | 48ms | ss
-  - 13 | 🇺🇸US | 52ms | ss
-  - 14 | 🇺🇸US | 53ms | ss
-  - 15 | 🇺🇸US | 38ms | ss
-  - 16 | 🇺🇸US | 39ms | ss
-  - 17 | 🇺🇸US | 39ms | ss
-  - 18 | 🇺🇸US | 39ms | vmess
-  - 19 | 🇺🇸US | 39ms | vmess
-  - 20 | 🇺🇸US | 39ms | ss
+  - 01 | 🇹🇼TW | 1ms | vmess
+  - 02 | 🇹🇼TW | 1ms | ss
+  - 03 | 🇯🇵JP | 1ms | vless
+  - 04 | 🇯🇵JP | 1ms | ss
+  - 05 | 🇯🇵JP | 1ms | vless
+  - 06 | 🇯🇵JP | 1ms | vmess
+  - 07 | 🇯🇵JP | 1ms | vless
+  - 08 | 🇯🇵JP | 1ms | vless
+  - 09 | 🇭🇰HK | 1ms | hysteria2
+  - 10 | 🇯🇵JP | 1ms | trojan
+  - 11 | 🇯🇵JP | 2ms | hysteria2
+  - 12 | 🇯🇵JP | 2ms | vless
+  - 13 | 🇭🇰HK | 2ms | hysteria2
+  - 14 | 🇯🇵JP | 3ms | ss
+  - 15 | 🇯🇵JP | 3ms | hysteria2
+  - 16 | 🇯🇵JP | 3ms | ss
+  - 17 | 🇯🇵JP | 3ms | hysteria2
+  - 18 | 🌐?? | 5ms | vmess
+  - 19 | 🌐?? | 7ms | ss
+  - 20 | 🇯🇵JP | 11ms | vless
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
