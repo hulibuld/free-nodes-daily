@@ -1,170 +1,252 @@
 {
-  "updated_at": "2026-12-22 12:51:03 UTC",
-  "updated_unix": 1797943863,
+  "updated_at": "2026-12-22 17:28:00 UTC",
+  "updated_unix": 1797960480,
   "nodes_in_subscription": 20,
   "nodes_measured_total": 300,
-  "sources_total": 33,
+  "asia_measured_in_top": 0,
+  "asia_vantage_summary": "US-Fallback",
+  "sources_total": 32,
   "sources_live": 32,
   "top": [
     {
       "rank": 1,
-      "delay_ms": 31,
-      "proto": "ss",
-      "server": "216.106.178.234",
-      "port": 19999,
-      "name": "🇺🇸US_1275|581KB/s|A004-260618 [0470e6e0e417]"
+      "delay_ms": 37,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 37,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vless",
+      "server": "5.161.18.186",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | A1E329"
     },
     {
       "rank": 2,
-      "delay_ms": 31,
-      "proto": "ss",
-      "server": "216.106.178.221",
-      "port": 19999,
-      "name": "🇺🇸US_823|1.3MB/s|A004-260618 [e242b3c83a3b]"
+      "delay_ms": 38,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 38,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vless",
+      "server": "185.18.250.2",
+      "port": 443,
+      "name": "🇺🇸US_453|3.1MB/s|M003-260806 [03398e6c8573]"
     },
     {
       "rank": 3,
-      "delay_ms": 32,
+      "delay_ms": 38,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 38,
+      "vantage": "US-Fallback",
+      "country": "US",
       "proto": "ss",
-      "server": "38.64.138.103",
+      "server": "172.111.38.103",
       "port": 19999,
-      "name": "🇺🇸US_1274|1.3MB/s|A004-260618 [095e3053ea97]"
+      "name": "🇺🇸US_1429|1.2MB/s|F003-260618 [5677cad0b5c2]"
     },
     {
       "rank": 4,
-      "delay_ms": 32,
+      "delay_ms": 38,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 38,
+      "vantage": "US-Fallback",
+      "country": "US",
       "proto": "ss",
-      "server": "162.251.60.125",
+      "server": "172.111.38.151",
       "port": 19999,
-      "name": "🇺🇸US_696|1.1MB/s|F003-260618 [d1d8fb3f47eb]"
+      "name": "🇺🇸US_1299|1.2MB/s|A004-260618 [5d5a55f7cd30]"
     },
     {
       "rank": 5,
-      "delay_ms": 33,
-      "proto": "ss",
-      "server": "173.232.182.90",
-      "port": 19999,
-      "name": "🇺🇸US_545|1.9MB/s|A004-260618 [5d39acbab5ea]"
+      "delay_ms": 38,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 38,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vmess",
+      "server": "185.230.230.15",
+      "port": 11371,
+      "name": "US 🇺🇸 | @Raydikalx | 4B6512"
     },
     {
       "rank": 6,
-      "delay_ms": 33,
-      "proto": "ss",
-      "server": "67.220.73.222",
-      "port": 19999,
-      "name": "🇺🇸US_1038|1.2MB/s|A004-260618 [a56523986231]"
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "??",
+      "proto": "vless",
+      "server": "47.253.226.114",
+      "port": 443,
+      "name": "United States [GH:SoliSpirit/v2ray-configs]"
     },
     {
       "rank": 7,
-      "delay_ms": 34,
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "US",
       "proto": "vmess",
-      "server": "173.232.182.152",
+      "server": "185.230.230.8",
       "port": 1270,
-      "name": "美国 433 [13576c95584d36a9]"
+      "name": "罗马尼亚 011 [2342d712acf95f91]"
     },
     {
       "rank": 8,
-      "delay_ms": 34,
-      "proto": "ss",
-      "server": "173.232.182.162",
-      "port": 19999,
-      "name": "🇺🇸US_999|2.1MB/s|A004-260618 [18c2446e8252]"
+      "delay_ms": 42,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 42,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vless",
+      "server": "67.220.95.205",
+      "port": 52014,
+      "name": "🇺🇸US(AzadNet.t.me)"
     },
     {
       "rank": 9,
-      "delay_ms": 34,
+      "delay_ms": 46,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 46,
+      "vantage": "US-Fallback",
+      "country": "US",
       "proto": "ss",
-      "server": "67.220.73.139",
-      "port": 19999,
-      "name": "🇺🇸US_1278|1.2MB/s|A004-260618 [7e543d76d8fc]"
+      "server": "15.204.247.244",
+      "port": 4444,
+      "name": "🇺🇸US_211|1.0MB/s|A004-260618 [0267784556de]"
     },
     {
       "rank": 10,
-      "delay_ms": 34,
-      "proto": "ss",
-      "server": "173.232.182.45",
-      "port": 19999,
-      "name": "🇺🇸US_998|2.2MB/s|A004-260618 [c1091b303803]"
+      "delay_ms": 47,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 47,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vmess",
+      "server": "67.220.95.3",
+      "port": 18000,
+      "name": "🇺🇸US_261|1.0MB/s|B007-260618 [be958ab8d801]"
     },
     {
       "rank": 11,
-      "delay_ms": 34,
-      "proto": "vmess",
-      "server": "173.232.182.24",
-      "port": 11371,
-      "name": "US 🇺🇸 | @Raydikalx | E46FCF"
+      "delay_ms": 48,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 48,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vless",
+      "server": "173.232.182.142",
+      "port": 52014,
+      "name": "United States/Dallas [TG] #3"
     },
     {
       "rank": 12,
-      "delay_ms": 35,
-      "proto": "vmess",
-      "server": "173.232.182.114",
-      "port": 11371,
-      "name": "美国 V2CROSS.COM"
+      "delay_ms": 48,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 48,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "135.148.42.13",
+      "port": 8388,
+      "name": "🇺🇸US_161|1.0MB/s|B004-260618 [5ff338995af4]"
     },
     {
       "rank": 13,
-      "delay_ms": 35,
-      "proto": "vmess",
-      "server": "173.232.182.44",
-      "port": 1270,
-      "name": "🇺🇸 美国 | USA 17"
+      "delay_ms": 52,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 52,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "108.181.88.2",
+      "port": 443,
+      "name": "🇺🇸US_248|1.5MB/s|A004-260618 [62be9ab56a0e]"
     },
     {
       "rank": 14,
-      "delay_ms": 35,
-      "proto": "vless",
-      "server": "173.232.182.169",
-      "port": 52014,
-      "name": "United States/Dallas [TG]"
+      "delay_ms": 53,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 53,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "40.160.86.43",
+      "port": 8388,
+      "name": "🇺🇸US_4|1.1MB/s|B006-260618 [dab5aaba0964]"
     },
     {
       "rank": 15,
-      "delay_ms": 35,
-      "proto": "vmess",
-      "server": "173.232.182.42",
-      "port": 11371,
-      "name": "美国 383 [cb273d7130dee100]"
+      "delay_ms": 38,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 38,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "23.154.136.231",
+      "port": 19999,
+      "name": "🇺🇸US_1822|1.0MB/s|A004-260618 [6822a86ee78e]"
     },
     {
       "rank": 16,
-      "delay_ms": 35,
-      "proto": "vmess",
-      "server": "173.232.182.107",
-      "port": 1270,
-      "name": "美国 384 [f4e9ac005af41390]"
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "23.154.136.86",
+      "port": 19999,
+      "name": "🇺🇸US_481|946KB/s|A001-260618 [3166f2aef279]"
     },
     {
       "rank": 17,
-      "delay_ms": 35,
-      "proto": "vmess",
-      "server": "173.232.182.134",
-      "port": 1270,
-      "name": "美国 385 [77e037ef6e6db4ec]"
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "172.111.38.241",
+      "port": 19999,
+      "name": "🇺🇸US_751|1.2MB/s|F003-260618 [487c342daf10]"
     },
     {
       "rank": 18,
-      "delay_ms": 35,
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "US",
       "proto": "vmess",
-      "server": "173.232.182.116",
+      "server": "142.202.49.105",
       "port": 1270,
-      "name": "美国 432 [4d63eddbcd7cc128]"
+      "name": "🇺🇸US_1568|1021KB/s|M003-260806 [5eeaf15fa42d]"
     },
     {
       "rank": 19,
-      "delay_ms": 35,
-      "proto": "ss",
-      "server": "38.68.134.94",
-      "port": 19999,
-      "name": "🇺🇸US-38.68.134.94-0215 | 83.936MB"
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "vmess",
+      "server": "172.111.38.246",
+      "port": 1270,
+      "name": "🇺🇸US_376|1.1MB/s|A004-260618 [603172a69165]"
     },
     {
       "rank": 20,
-      "delay_ms": 35,
-      "proto": "vmess",
-      "server": "67.220.73.139",
-      "port": 1270,
-      "name": "🇺🇸US_1060|1.2MB/s|A004-260618 [580345886d6c]"
+      "delay_ms": 39,
+      "asia_delay_ms": null,
+      "runner_delay_ms": 39,
+      "vantage": "US-Fallback",
+      "country": "US",
+      "proto": "ss",
+      "server": "38.107.226.140",
+      "port": 19999,
+      "name": "🇺🇸US_129|1.2MB/s|B007-260618 [6c4f87f38525]"
     }
   ],
   "sources": [
@@ -183,7 +265,7 @@
       "platform": "github",
       "stars": 20511,
       "live": true,
-      "nodes": 12,
+      "nodes": 3,
       "urls_ok": [
         "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
       ]
@@ -213,10 +295,9 @@
       "platform": "github",
       "stars": 9765,
       "live": true,
-      "nodes": 824,
+      "nodes": 450,
       "urls_ok": [
-        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
-        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"
       ]
     },
     {
@@ -224,10 +305,9 @@
       "platform": "github",
       "stars": 7231,
       "live": true,
-      "nodes": 46,
+      "nodes": 24,
       "urls_ok": [
-        "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/all",
-        "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"
+        "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/all"
       ]
     },
     {
@@ -235,7 +315,7 @@
       "platform": "github",
       "stars": 5927,
       "live": true,
-      "nodes": 2943,
+      "nodes": 2500,
       "urls_ok": [
         "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"
       ]
@@ -245,10 +325,9 @@
       "platform": "github",
       "stars": 4065,
       "live": true,
-      "nodes": 401,
+      "nodes": 200,
       "urls_ok": [
-        "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml",
-        "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.txt"
+        "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml"
       ]
     },
     {
@@ -256,10 +335,9 @@
       "platform": "github",
       "stars": 3689,
       "live": true,
-      "nodes": 575,
+      "nodes": 341,
       "urls_ok": [
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml"
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"
       ]
     },
     {
@@ -267,10 +345,9 @@
       "platform": "github",
       "stars": 3587,
       "live": true,
-      "nodes": 2914,
+      "nodes": 2500,
       "urls_ok": [
-        "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
-        "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/oneclash.txt"
+        "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml"
       ]
     },
     {
@@ -278,10 +355,9 @@
       "platform": "github",
       "stars": 2918,
       "live": true,
-      "nodes": 3478,
+      "nodes": 2500,
       "urls_ok": [
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt"
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt"
       ]
     },
     {
@@ -289,10 +365,9 @@
       "platform": "github",
       "stars": 2486,
       "live": true,
-      "nodes": 46,
+      "nodes": 23,
       "urls_ok": [
-        "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
-        "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"
+        "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"
       ]
     },
     {
@@ -300,19 +375,10 @@
       "platform": "github",
       "stars": 2368,
       "live": true,
-      "nodes": 124,
+      "nodes": 54,
       "urls_ok": [
-        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
-        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
       ]
-    },
-    {
-      "repo": "xrayfree/free-ssr-ss-v2ray-vpn-clash",
-      "platform": "github",
-      "stars": 1936,
-      "live": false,
-      "nodes": 0,
-      "urls_ok": []
     },
     {
       "repo": "Leon406/SubCrawler",
@@ -329,7 +395,7 @@
       "platform": "github",
       "stars": 1021,
       "live": true,
-      "nodes": 3000,
+      "nodes": 2500,
       "urls_ok": [
         "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt"
       ]
@@ -339,7 +405,7 @@
       "platform": "github",
       "stars": 974,
       "live": true,
-      "nodes": 142,
+      "nodes": 131,
       "urls_ok": [
         "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY.txt"
       ]
@@ -349,10 +415,9 @@
       "platform": "github",
       "stars": 939,
       "live": true,
-      "nodes": 447,
+      "nodes": 267,
       "urls_ok": [
-        "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
-        "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub.yaml"
+        "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub"
       ]
     },
     {
@@ -360,10 +425,9 @@
       "platform": "github",
       "stars": 849,
       "live": true,
-      "nodes": 283,
+      "nodes": 66,
       "urls_ok": [
-        "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/v2ray",
-        "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml"
+        "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/v2ray"
       ]
     },
     {
@@ -371,7 +435,7 @@
       "platform": "github",
       "stars": 723,
       "live": true,
-      "nodes": 200,
+      "nodes": 196,
       "urls_ok": [
         "https://raw.githubusercontent.com/ts-sf/fly/main/clash"
       ]
@@ -391,7 +455,7 @@
       "platform": "github",
       "stars": 380,
       "live": true,
-      "nodes": 3000,
+      "nodes": 2500,
       "urls_ok": [
         "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt"
       ]
@@ -407,14 +471,13 @@
       ]
     },
     {
-      "repo": "gitlab:igareck/vpn-configs-for-russia",
-      "platform": "gitlab",
+      "repo": "igareck/vpn-configs-for-russia",
+      "platform": "github",
       "stars": 10139,
       "live": true,
-      "nodes": 766,
+      "nodes": 25,
       "urls_ok": [
-        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
-        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt"
+        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt"
       ]
     },
     {
@@ -422,15 +485,14 @@
       "platform": "codeberg",
       "stars": 0,
       "live": true,
-      "nodes": 3428,
+      "nodes": 1617,
       "urls_ok": [
-        "https://codeberg.org/VALCHIK/bypass-rkn-blocks/raw/branch/main/configs/obhod_WL",
-        "https://codeberg.org/VALCHIK/bypass-rkn-blocks/raw/branch/main/configs/obhod_BL"
+        "https://codeberg.org/VALCHIK/bypass-rkn-blocks/raw/branch/main/configs/obhod_WL"
       ]
     },
     {
-      "repo": "gitverse:faafix/AetrisVPN",
-      "platform": "gitverse",
+      "repo": "flaafix/AetrisVPN",
+      "platform": "github",
       "stars": 0,
       "live": true,
       "nodes": 395,
@@ -453,7 +515,7 @@
       "platform": "gitverse",
       "stars": 0,
       "live": true,
-      "nodes": 933,
+      "nodes": 926,
       "urls_ok": [
         "https://gitverse.ru/api/repos/ru-wbl/wl/raw/branch/master/KvRuVPN/KvRuVPN.txt"
       ]
@@ -463,7 +525,7 @@
       "platform": "github",
       "stars": 3087,
       "live": true,
-      "nodes": 52,
+      "nodes": 38,
       "urls_ok": [
         "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt"
       ]
@@ -473,10 +535,9 @@
       "platform": "github",
       "stars": 13,
       "live": true,
-      "nodes": 1874,
+      "nodes": 303,
       "urls_ok": [
-        "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteListChecked.txt",
-        "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/BlackListChecked.txt"
+        "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteListChecked.txt"
       ]
     },
     {
@@ -484,7 +545,7 @@
       "platform": "github",
       "stars": 3710,
       "live": true,
-      "nodes": 2563,
+      "nodes": 1770,
       "urls_ok": [
         "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
       ]
@@ -515,28 +576,21 @@
     "clash": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/clash.yaml",
       "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvY2xhc2gueWFtbA==",
       "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fclash.yaml",
       "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fclash.yaml"
     },
     "base64": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/base64.txt",
       "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/base64.txt",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYmFzZTY0LnR4dA==",
-      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fbase64.txt",
-      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fbase64.txt"
+      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYmFzZTY0LnR4dA=="
     },
     "singbox": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/singbox.json",
-      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/singbox.json",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvc2luZ2JveC5qc29u",
-      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fsingbox.json",
-      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fsingbox.json"
+      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/singbox.json"
     },
     "full_clash": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/full_clash.yaml",
       "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/full_clash.yaml",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvZnVsbF9jbGFzaC55YW1s",
       "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Ffull_clash.yaml",
       "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Ffull_clash.yaml"
     }
