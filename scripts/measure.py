@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import nodes as N
 import convert as C
+import resolve as R
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
 
@@ -38,38 +39,72 @@ def fetch(url: str, timeout=25, retries=4) -> str:
     return ""
 
 
+def _pull(item, per_source_cap):
+    s, u = item
+    txt = fetch(u)
+    if not txt:
+        return s["name"], u, []
+    return s["name"], u, N.extract(txt)[:per_source_cap]
+
+
 def collect(sources_path: str, per_source_cap=3000):
-    """并发拉所有源，返回 (节点列表, 每源统计)。"""
+    """并发拉所有源；写死的地址失效时自动去仓库里找当前订阅文件。
+
+    返回 (节点列表, 每源统计, 自愈记录)。
+    """
     cfg = json.load(open(sources_path))
     srcs = cfg["sources"]
     today = time.strftime("%Y%m%d", time.gmtime())
-    jobs = []
-    for s in srcs:
-        for u in s["urls"]:
-            jobs.append((s, u.replace("{date}", today)))
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
-    def work(item):
-        s, u = item
-        txt = fetch(u)
-        if not txt:
-            return s["name"], u, []
-        ns = N.extract(txt)
-        return s["name"], u, ns[:per_source_cap]
+    jobs = [(s, u.replace("{date}", today)) for s in srcs for u in s["urls"]]
 
     got = {}
+    worked = {}
     with ThreadPoolExecutor(max_workers=10) as ex:
-        for name, u, ns in ex.map(work, jobs):
+        for name, u, ns in ex.map(lambda it: _pull(it, per_source_cap), jobs):
             if ns:
                 got.setdefault(name, []).extend(ns)
+                worked.setdefault(name, []).append(u)
+
+    # —— 自愈：整源零节点时，重新发现地址再试 ——
+    healed = []
+    dead = [s for s in srcs if not got.get(s["name"])]
+    if dead:
+        print(f"  [自愈] {len(dead)} 个源失效，尝试重新发现地址...", flush=True)
+
+        def rediscover(s):
+            try:
+                cand = R.candidates(s, token)
+            except Exception:
+                cand = []
+            return s["name"], cand[:8]
+
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            cand_map = dict(ex.map(rediscover, dead))
+
+        retry_jobs = [(s, u) for s in dead for u in cand_map.get(s["name"], [])]
+        if retry_jobs:
+            with ThreadPoolExecutor(max_workers=10) as ex:
+                for name, u, ns in ex.map(lambda it: _pull(it, per_source_cap), retry_jobs):
+                    if ns:
+                        got.setdefault(name, []).extend(ns)
+                        worked.setdefault(name, []).append(u)
+
+        for s in dead:
+            if got.get(s["name"]):
+                healed.append({"repo": s["name"], "new_url": worked[s["name"]][0]})
+                print(f"    [自愈成功] {s['name']} -> {worked[s['name']][0][:80]}", flush=True)
 
     all_nodes = []
     stats = []
     for s in srcs:
         ns = got.get(s["name"], [])
         stats.append({"repo": s["name"], "platform": s.get("platform"), "stars": s.get("stars", 0),
-                      "live": bool(ns), "nodes": len(ns)})
+                      "live": bool(ns), "nodes": len(ns),
+                      "urls_ok": worked.get(s["name"], [])})
         all_nodes.extend(ns)
-    return all_nodes, stats
+    return all_nodes, stats, healed
 
 
 def dedupe(ns):

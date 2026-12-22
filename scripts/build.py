@@ -135,7 +135,7 @@ def mk_links(repo, branch, path):
 def human_ts(ts=None):
     return time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(ts))
 
-def write_outputs(top, full, stats, outdir, repo, branch="main", started=None):
+def write_outputs(top, full, stats, outdir, repo, branch="main", started=None, healed=None):
     """主订阅只含延迟前 20，任何设备导入 raw 后就是 20 个节点。全量另存备查。"""
     os.makedirs(outdir, exist_ok=True)
     ts = human_ts(started)
@@ -176,6 +176,7 @@ def write_outputs(top, full, stats, outdir, repo, branch="main", started=None):
                  "server": n["server"], "port": n["port"], "name": n.get("name", "")}
                 for i, n in enumerate(top, 1)],
         "sources": stats,
+        "healed": healed or [],
         "links": {
             "clash": mk_links(repo, branch, "output/clash.yaml"),
             "base64": mk_links(repo, branch, "output/base64.txt"),
@@ -247,6 +248,18 @@ def write_readme(meta, top, stats, outdir, repo, branch):
     a("- 全量 %d 条在 `output/full_clash.yaml`，仅供排查，不建议导入。" % meta["nodes_measured_total"])
     a("- 生成后会自检：base64 回读节点数、Clash 回读 proxy 数、sing-box `check` 全过才提交。")
     a("")
+    a("## 跟上上游更新")
+    a("")
+    a("每次运行都是重新抓取上游，所以上游更新后，本仓库下一次运行就接上最新的一版。")
+    a("")
+    a("上游换链接也不会断，三层兜底：")
+    a("")
+    a("1. 日期占位符：按日期命名的文件（如 clash20261222.yml）每次自动换成当天；")
+    a("2. 目录自动发现：整源拉到 0 节点时，去仓库列出所有文件，按关键词加日期排序挑最像订阅的再试；")
+    a("3. README 反查：还找不到就从仓库 README 里挖订阅地址，连仓库换域名也能捡回来。")
+    a("")
+    a("命中新地址后会写回 scripts/sources.json，下次直接用。")
+    a("")
     a("## 自动化")
     a("")
     a("全部在 GitHub Actions 云端跑，每天 **00:00 / 12:00**（UTC+9）各一次，结果自动提交回本仓库。")
@@ -255,6 +268,25 @@ def write_readme(meta, top, stats, outdir, repo, branch):
     a("> 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。")
     with open(os.path.join(outdir, "..", "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
+
+
+def persist_healed(sources_path, healed):
+    """把自愈发现的新地址写回 sources.json，下次直接用，不再重复发现。"""
+    try:
+        cfg = json.load(open(sources_path, encoding="utf-8"))
+    except Exception:
+        return
+    by_name = {h["repo"]: h["new_url"] for h in healed}
+    changed = 0
+    for s in cfg["sources"]:
+        u = by_name.get(s["name"])
+        if u and u not in s.get("urls", []):
+            s["urls"] = [u] + [x for x in s.get("urls", []) if x != u][:3]
+            changed += 1
+    if changed:
+        with open(sources_path, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+        print("  已把 %d 个新地址写回 sources.json" % changed, flush=True)
 
 
 def validate(outdir, expect):
@@ -290,7 +322,10 @@ def main():
     started = time.time()
 
     print("[1/5] 抓取源...", flush=True)
-    ns, stats = M.collect(args.sources)
+    ns, stats, healed = M.collect(args.sources)
+    if healed:
+        print("  自愈 %d 个源" % len(healed), flush=True)
+        persist_healed(args.sources, healed)
     for s in stats:
         print("  %s %-46s %6d" % ("OK  " if s["live"] else "FAIL", s["repo"], s["nodes"]), flush=True)
     print("  合计 %d 条" % len(ns), flush=True)
@@ -312,7 +347,7 @@ def main():
     print("[5/5] 生成订阅...", flush=True)
     top = measured[:args.top]
     full = measured[:args.keep]
-    meta = write_outputs(top, full, stats, args.out, args.repo, args.branch, started)
+    meta = write_outputs(top, full, stats, args.out, args.repo, args.branch, started, healed)
     print("  主订阅 %d 个，最慢 %dms；全量 %d 个备查"
           % (meta["nodes_in_subscription"], top[-1]["delay"], len(full)), flush=True)
     print("完成，用时 %.1fs" % (time.time() - started), flush=True)

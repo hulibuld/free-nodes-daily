@@ -38,6 +38,7 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd scripts
           python3 build.py --top 20 --keep 300
@@ -46,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- README.md output/
+          git add -A -- README.md output/ scripts/sources.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
             exit 0
