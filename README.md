@@ -2,8 +2,8 @@
 
 订阅内仅保留 **20 个真实可用的高多样性节点**，从 32 个公开源、300 条端到端验活候选中筛选得出。
 
-- 最近更新：**2026-12-22 17:41:07 UTC**
-- 测速点位：**HK-ICMP / JP-ICMP / JP-TCP**（全云端自动测量，不再被美国 Runner 延迟带偏）
+- 最近更新：**2026-12-22 20:42:50 UTC**
+- 测速点位：**HK-ICMP / JP-ICMP / JP-TCP / TW-ICMP**（全云端自动测量，不再被美国 Runner 延迟带偏）
 - 多样性保障：强制分散 `/24` 网段、共享凭据与重复主机，杜绝单一节点池霸榜
 
 ## 订阅地址（复制导入）
@@ -22,59 +22,59 @@
 
 | # | 延迟 / 测速点 | 归属地 | 协议 | 地址 |
 | --- | --- | --- | --- | --- |
-| 1 | 1 ms (JP-TCP) | 🇹🇼 TW | vmess | `136.176.200.17:1270` |
-| 2 | 1 ms (JP-TCP) | 🇹🇼 TW | ss | `136.176.200.9:19999` |
-| 3 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.137:443` |
-| 4 | 1 ms (JP-TCP) | 🇯🇵 JP | ss | `149.88.103.207:19999` |
-| 5 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.235:443` |
-| 6 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `163.8.44.8:1270` |
-| 7 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `45.76.100.165:443` |
+| 1 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `136.176.200.6:11371` |
+| 2 | 1 ms (JP-TCP) | 🇹🇼 TW | ss | `136.176.200.18:19999` |
+| 3 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `45.76.100.165:443` |
+| 4 | 1 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `185.184.223.135:443` |
+| 5 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `172.105.197.24:443` |
+| 6 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.235:443` |
+| 7 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.137:443` |
 | 8 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `45.63.127.213:443` |
-| 9 | 1 ms (HK-ICMP) | 🇭🇰 HK | hysteria2 | `202.146.222.29:443` |
-| 10 | 1 ms (JP-TCP) | 🇯🇵 JP | trojan | `sclass-c2.catcat321.com:20003` |
-| 11 | 2 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.209.253.145:16888` |
-| 12 | 2 ms (JP-TCP) | 🇯🇵 JP | vless | `172.105.197.24:443` |
-| 13 | 2 ms (HK-ICMP) | 🇭🇰 HK | hysteria2 | `202.146.222.89:443` |
-| 14 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.216.18.167:5555` |
-| 15 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.211.175.236:8443` |
-| 16 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.216.18.189:5555` |
-| 17 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `185.184.223.135:443` |
-| 18 | 5 ms (JP-TCP) | 🌐 ?? | vmess | `172.111.146.64:80` |
-| 19 | 7 ms (JP-TCP) | 🌐 ?? | ss | `84.247.155.196:443` |
-| 20 | 11 ms (JP-TCP) | 🇯🇵 JP | vless | `116.206.93.33:443` |
+| 9 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `172.111.146.64:80` |
+| 10 | 1 ms (JP-TCP) | 🇯🇵 JP | ss | `163.8.44.18:19999` |
+| 11 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `82.47.148.8:1270` |
+| 12 | 1 ms (HK-ICMP) | 🇭🇰 HK | hysteria2 | `202.146.222.29:443` |
+| 13 | 2 ms (JP-TCP) | 🇯🇵 JP | trojan | `logical-kodiak.otter826.click:443` |
+| 14 | 2 ms (TW-ICMP) | 🇹🇼 TW | hysteria2 | `103.115.109.49:443` |
+| 15 | 3 ms (JP-TCP) | 🇯🇵 JP | vless | `116.206.93.33:443` |
+| 16 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.209.253.213:5555` |
+| 17 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.209.197.190:5555` |
+| 18 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.209.253.145:16888` |
+| 19 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.211.175.236:8443` |
+| 20 | 10 ms (JP-TCP) | 🇯🇵 JP | vmess | `161.33.20.255:8880` |
 
 ## 采集源状态
 
 | 仓库 | Stars | 平台 | 抓到 |
 | --- | --- | --- | --- |
 | freefq/free | 44163 | github | 14 |
-| Pawdroid/Free-servers | 20511 | github | 3 |
+| Pawdroid/Free-servers | 20511 | github | 2 |
 | free-nodes/clashfree | 17817 | github | 1 |
 | free-nodes/v2rayfree | 16052 | github | 61 |
-| igareck/vpn-configs-for-russia | 10139 | github | 25 |
+| igareck/vpn-configs-for-russia | 10139 | github | 10 |
 | ermaozi/get_subscribe | 9765 | github | 450 |
 | awesome-vpn/awesome-vpn | 7231 | github | 24 |
 | free18/v2ray | 6251 | github | 4 |
 | VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy | 5927 | github | 2500 |
-| mahdibland/V2RayAggregator | 4065 | github | 200 |
+| mahdibland/V2RayAggregator | 4065 | github | 201 |
 | anaer/Sub | 3710 | github | 1770 |
-| peasoft/NoMoreWalls | 3689 | github | 341 |
+| peasoft/NoMoreWalls | 3689 | github | 345 |
 | Barabama/FreeNodes | 3587 | github | 2500 |
-| github:zieng2/wl | 3087 | github | 38 |
+| github:zieng2/wl | 3087 | github | 31 |
 | barry-far/V2ray-Config | 2918 | github | 2500 |
 | ripaojiedian/freenode | 2486 | github | 23 |
 | snakem982/proxypool | 2368 | github | 54 |
 | Leon406/SubCrawler | 1585 | github | 339 |
 | 0xRadikal/Free-v2ray-Configs | 1021 | github | 2500 |
-| roosterkid/openproxylist | 974 | github | 131 |
-| mfuu/FreeProxies | 939 | github | 267 |
+| roosterkid/openproxylist | 974 | github | 135 |
+| mfuu/FreeProxies | 939 | github | 46 |
 | Ruk1ng001/freeSub | 849 | github | 66 |
 | ts-sf/fly | 723 | github | 196 |
 | vxiaov/free_proxies | 586 | github | 26 |
 | AzadNetCH/Clash | 465 | github | 1362 |
 | ALIILAPRO/v2rayNG-Config | 380 | github | 2500 |
 | Kwinshadow/TelegramV2rayCollector | 141 | github | 84 |
-| github:AmazingCoderA/PypsCFG | 13 | github | 303 |
+| github:AmazingCoderA/PypsCFG | 13 | github | 253 |
 | codeberg:VALCHIK/bypass-rkn-blocks | — | codeberg | 1617 |
 | flaafix/AetrisVPN | — | github | 395 |
 | gitverse:Pizduk/PizdukVPN | — | gitverse | 66 |
