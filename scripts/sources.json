@@ -1,0 +1,285 @@
+{
+  "note": "stars>100 verified on 2026-12-22; each source has multiple candidate URLs, first that yields nodes wins",
+  "sources": [
+    {
+      "name": "freefq/free",
+      "stars": 44163,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/freefq/free/master/v2"
+      ]
+    },
+    {
+      "name": "Pawdroid/Free-servers",
+      "stars": 20511,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+      ]
+    },
+    {
+      "name": "free-nodes/clashfree",
+      "stars": 17817,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash{date}.yml",
+        "https://raw.githubusercontent.com/free-nodes/clashfree/main/sub.yml"
+      ]
+    },
+    {
+      "name": "free-nodes/v2rayfree",
+      "stars": 16052,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"
+      ]
+    },
+    {
+      "name": "ermaozi/get_subscribe",
+      "stars": 9765,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
+        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+      ]
+    },
+    {
+      "name": "awesome-vpn/awesome-vpn",
+      "stars": 7231,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/all",
+        "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"
+      ]
+    },
+    {
+      "name": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
+      "stars": 5927,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"
+      ]
+    },
+    {
+      "name": "mahdibland/V2RayAggregator",
+      "stars": 4065,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml",
+        "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.txt"
+      ]
+    },
+    {
+      "name": "peasoft/NoMoreWalls",
+      "stars": 3689,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml",
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt"
+      ]
+    },
+    {
+      "name": "Barabama/FreeNodes",
+      "stars": 3587,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
+        "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/oneclash.txt"
+      ]
+    },
+    {
+      "name": "barry-far/V2ray-Config",
+      "stars": 2918,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt"
+      ]
+    },
+    {
+      "name": "ripaojiedian/freenode",
+      "stars": 2486,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
+        "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"
+      ]
+    },
+    {
+      "name": "snakem982/proxypool",
+      "stars": 2368,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt",
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
+      ]
+    },
+    {
+      "name": "xrayfree/free-ssr-ss-v2ray-vpn-clash",
+      "stars": 1936,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/xrayfree/free-ssr-ss-v2ray-vpn-clash/main/README.md"
+      ]
+    },
+    {
+      "name": "Leon406/SubCrawler",
+      "stars": 1585,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/all",
+        "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/v2"
+      ]
+    },
+    {
+      "name": "0xRadikal/Free-v2ray-Configs",
+      "stars": 1021,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt"
+      ]
+    },
+    {
+      "name": "roosterkid/openproxylist",
+      "stars": 974,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY.txt"
+      ]
+    },
+    {
+      "name": "mfuu/FreeProxies",
+      "stars": 939,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
+        "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub.yaml"
+      ]
+    },
+    {
+      "name": "Ruk1ng001/freeSub",
+      "stars": 849,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/v2ray",
+        "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml"
+      ]
+    },
+    {
+      "name": "ts-sf/fly",
+      "stars": 723,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/ts-sf/fly/main/clash"
+      ]
+    },
+    {
+      "name": "AzadNetCH/Clash",
+      "stars": 465,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/AzadNetCH/Clash/main/AzadNet.txt"
+      ]
+    },
+    {
+      "name": "ALIILAPRO/v2rayNG-Config",
+      "stars": 380,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt"
+      ]
+    },
+    {
+      "name": "Kwinshadow/TelegramV2rayCollector",
+      "stars": 141,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/Kwinshadow/TelegramV2rayCollector/main/sublinks/mix.txt"
+      ]
+    },
+    {
+      "name": "gitlab:igareck/vpn-configs-for-russia",
+      "stars": 10139,
+      "platform": "gitlab",
+      "urls": [
+        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
+        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt",
+        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt"
+      ]
+    },
+    {
+      "name": "codeberg:VALCHIK/bypass-rkn-blocks",
+      "stars": 0,
+      "platform": "codeberg",
+      "urls": [
+        "https://codeberg.org/VALCHIK/bypass-rkn-blocks/raw/branch/main/configs/obhod_WL",
+        "https://codeberg.org/VALCHIK/bypass-rkn-blocks/raw/branch/main/configs/obhod_BL"
+      ]
+    },
+    {
+      "name": "gitverse:faafix/AetrisVPN",
+      "stars": 0,
+      "platform": "gitverse",
+      "urls": [
+        "https://raw.githubusercontent.com/flaafix/AetrisVPN/refs/heads/main/AetrisVPN.txt"
+      ]
+    },
+    {
+      "name": "gitverse:Pizduk/PizdukVPN",
+      "stars": 0,
+      "platform": "gitverse",
+      "urls": [
+        "https://gitverse.ru/api/repos/Pizduk/PizdukVPN/raw/branch/master/sub.txt"
+      ]
+    },
+    {
+      "name": "gitverse:ru-wbl/wl",
+      "stars": 0,
+      "platform": "gitverse",
+      "urls": [
+        "https://gitverse.ru/api/repos/ru-wbl/wl/raw/branch/master/KvRuVPN/KvRuVPN.txt"
+      ]
+    },
+    {
+      "name": "github:zieng2/wl",
+      "stars": 3087,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt"
+      ]
+    },
+    {
+      "name": "github:AmazingCoderA/PypsCFG",
+      "stars": 13,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteListChecked.txt",
+        "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/BlackListChecked.txt"
+      ]
+    },
+    {
+      "name": "anaer/Sub",
+      "stars": 3710,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+      ]
+    },
+    {
+      "name": "vxiaov/free_proxies",
+      "stars": 586,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/vxiaov/free_proxies/main/clash/clash.provider.yaml"
+      ]
+    },
+    {
+      "name": "free18/v2ray",
+      "stars": 6251,
+      "platform": "github",
+      "urls": [
+        "https://raw.githubusercontent.com/free18/v2ray/main/c.yaml"
+      ]
+    }
+  ]
+}

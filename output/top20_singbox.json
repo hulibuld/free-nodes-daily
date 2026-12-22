@@ -1,0 +1,389 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "ali",
+        "type": "udp",
+        "server": "223.5.5.5",
+        "detour": "direct"
+      },
+      {
+        "tag": "proxy-dns",
+        "type": "https",
+        "server": "1.1.1.1",
+        "detour": "PROXY"
+      }
+    ],
+    "final": "proxy-dns"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 7890
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "01 | 442ms | 147.136.86.7:52014 | vless",
+      "server": "147.136.86.7",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "02 | 517ms | 82.47.148.8:1270 | vmess",
+      "server": "82.47.148.8",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "03 | 565ms | 136.176.200.15:11371 | vmess",
+      "server": "136.176.200.15",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "04 | 574ms | 147.136.86.16:52014 | vless",
+      "server": "147.136.86.16",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "05 | 638ms | 129.225.181.46:8443 | hysteria2",
+      "server": "129.225.181.46",
+      "server_port": 8443,
+      "password": "oracle_hy2_pass_2026",
+      "tls": {
+        "enabled": true,
+        "server_name": "off%2cjp%2cjp",
+        "insecure": true
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "06 | 659ms | 8.216.19.169:5555 | ss",
+      "server": "8.216.19.169",
+      "server_port": 5555,
+      "method": "aes-256-gcm",
+      "password": "123456"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "07 | 660ms | 8.211.175.236:8443 | hysteria2",
+      "server": "8.211.175.236",
+      "server_port": 8443,
+      "password": "u63SxILNwtrQZ7Y1ZrFaZfsA",
+      "tls": {
+        "enabled": true,
+        "server_name": "bing.com,jp,jp",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "08 | 669ms | 136.176.200.8:1270 | vmess",
+      "server": "136.176.200.8",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "09 | 674ms | 163.8.44.8:1270 | vmess",
+      "server": "163.8.44.8",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "10 | 676ms | 169.197.142.126:52014 | vless",
+      "server": "169.197.142.126",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "11 | 687ms | 149.88.107.38:1270 | vmess",
+      "server": "149.88.107.38",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "12 | 689ms | 50.3.39.43:52014 | vless",
+      "server": "50.3.39.43",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "13 | 695ms | 82.47.148.6:11371 | vmess",
+      "server": "82.47.148.6",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "14 | 697ms | 168.110.63.247:8081 | vmess",
+      "server": "168.110.63.247",
+      "server_port": 8081,
+      "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
+      "security": "auto",
+      "alter_id": 0,
+      "transport": {
+        "type": "ws",
+        "path": "/vless"
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "15 | 703ms | 82.47.148.15:11371 | vmess",
+      "server": "82.47.148.15",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "16 | 709ms | 132.226.226.189:50160 | hysteria2",
+      "server": "132.226.226.189",
+      "server_port": 50160,
+      "password": "1671a252e2a97dc2bda4e515475931da",
+      "tls": {
+        "enabled": true,
+        "server_name": "132.226.226.189%2ckr%2ckr",
+        "insecure": true
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "17 | 733ms | 8.209.221.183:5555 | ss",
+      "server": "8.209.221.183",
+      "server_port": 5555,
+      "method": "aes-256-gcm",
+      "password": "123456"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "18 | 738ms | 138.2.73.238:50160 | hysteria2",
+      "server": "138.2.73.238",
+      "server_port": 50160,
+      "password": "f87376e17da040ed04c9665ce8972930",
+      "tls": {
+        "enabled": true,
+        "server_name": "off",
+        "insecure": true
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "19 | 749ms | 163.8.44.18:19999 | ss",
+      "server": "163.8.44.18",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vmess",
+      "tag": "20 | 755ms | 120.48.133.162:10086 | vmess",
+      "server": "120.48.133.162",
+      "server_port": 10086,
+      "uuid": "c2739007-0b45-4799-8c8f-63265965d926",
+      "security": "auto",
+      "alter_id": 0,
+      "transport": {
+        "type": "ws",
+        "path": "/"
+      }
+    },
+    {
+      "type": "selector",
+      "tag": "PROXY",
+      "outbounds": [
+        "自动选择",
+        "01 | 442ms | 147.136.86.7:52014 | vless",
+        "02 | 517ms | 82.47.148.8:1270 | vmess",
+        "03 | 565ms | 136.176.200.15:11371 | vmess",
+        "04 | 574ms | 147.136.86.16:52014 | vless",
+        "05 | 638ms | 129.225.181.46:8443 | hysteria2",
+        "06 | 659ms | 8.216.19.169:5555 | ss",
+        "07 | 660ms | 8.211.175.236:8443 | hysteria2",
+        "08 | 669ms | 136.176.200.8:1270 | vmess",
+        "09 | 674ms | 163.8.44.8:1270 | vmess",
+        "10 | 676ms | 169.197.142.126:52014 | vless",
+        "11 | 687ms | 149.88.107.38:1270 | vmess",
+        "12 | 689ms | 50.3.39.43:52014 | vless",
+        "13 | 695ms | 82.47.148.6:11371 | vmess",
+        "14 | 697ms | 168.110.63.247:8081 | vmess",
+        "15 | 703ms | 82.47.148.15:11371 | vmess",
+        "16 | 709ms | 132.226.226.189:50160 | hysteria2",
+        "17 | 733ms | 8.209.221.183:5555 | ss",
+        "18 | 738ms | 138.2.73.238:50160 | hysteria2",
+        "19 | 749ms | 163.8.44.18:19999 | ss",
+        "20 | 755ms | 120.48.133.162:10086 | vmess"
+      ],
+      "default": "自动选择"
+    },
+    {
+      "type": "urltest",
+      "tag": "自动选择",
+      "outbounds": [
+        "01 | 442ms | 147.136.86.7:52014 | vless",
+        "02 | 517ms | 82.47.148.8:1270 | vmess",
+        "03 | 565ms | 136.176.200.15:11371 | vmess",
+        "04 | 574ms | 147.136.86.16:52014 | vless",
+        "05 | 638ms | 129.225.181.46:8443 | hysteria2",
+        "06 | 659ms | 8.216.19.169:5555 | ss",
+        "07 | 660ms | 8.211.175.236:8443 | hysteria2",
+        "08 | 669ms | 136.176.200.8:1270 | vmess",
+        "09 | 674ms | 163.8.44.8:1270 | vmess",
+        "10 | 676ms | 169.197.142.126:52014 | vless",
+        "11 | 687ms | 149.88.107.38:1270 | vmess",
+        "12 | 689ms | 50.3.39.43:52014 | vless",
+        "13 | 695ms | 82.47.148.6:11371 | vmess",
+        "14 | 697ms | 168.110.63.247:8081 | vmess",
+        "15 | 703ms | 82.47.148.15:11371 | vmess",
+        "16 | 709ms | 132.226.226.189:50160 | hysteria2",
+        "17 | 733ms | 8.209.221.183:5555 | ss",
+        "18 | 738ms | 138.2.73.238:50160 | hysteria2",
+        "19 | 749ms | 163.8.44.18:19999 | ss",
+        "20 | 755ms | 120.48.133.162:10086 | vmess"
+      ],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 80
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "default_domain_resolver": "ali",
+    "rules": [
+      {
+        "action": "route",
+        "ip_is_private": true,
+        "outbound": "direct"
+      }
+    ],
+    "final": "PROXY"
+  }
+}
