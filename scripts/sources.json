@@ -74,6 +74,7 @@
       "stars": 3689,
       "platform": "github",
       "urls": [
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
         "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/gone-file.txt"
       ]
     },
@@ -91,6 +92,7 @@
       "stars": 2918,
       "platform": "github",
       "urls": [
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
         "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/OLD_Sub.txt"
       ]
     },
@@ -108,6 +110,7 @@
       "stars": 2368,
       "platform": "github",
       "urls": [
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
         "https://raw.githubusercontent.com/snakem982/proxypool/main/source/moved.txt"
       ]
     },

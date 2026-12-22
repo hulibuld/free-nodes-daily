@@ -31,190 +31,54 @@
   "outbounds": [
     {
       "type": "shadowsocks",
-      "tag": "01 | 20ms | 173.232.201.54:19999 | ss",
-      "server": "173.232.201.54",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "vmess",
-      "tag": "02 | 21ms | 173.232.201.8:1270 | vmess",
-      "server": "173.232.201.8",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "03 | 21ms | 173.232.201.26:1270 | vmess",
-      "server": "173.232.201.26",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "04 | 21ms | 173.232.201.36:19999 | ss",
-      "server": "173.232.201.36",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "vmess",
-      "tag": "05 | 22ms | 173.232.201.44:1270 | vmess",
-      "server": "173.232.201.44",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "06 | 22ms | 45.86.50.9:19999 | ss",
-      "server": "45.86.50.9",
+      "tag": "01 | 15ms | 38.128.66.21:19999 | ss",
+      "server": "38.128.66.21",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "shadowsocks",
-      "tag": "07 | 22ms | 173.232.201.27:19999 | ss",
-      "server": "173.232.201.27",
+      "tag": "02 | 15ms | 162.251.61.205:19999 | ss",
+      "server": "162.251.61.205",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "vmess",
-      "tag": "08 | 23ms | 173.232.201.62:1270 | vmess",
-      "server": "173.232.201.62",
+      "tag": "03 | 16ms | 38.128.66.249:1270 | vmess",
+      "server": "38.128.66.249",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
       "alter_id": 0,
       "tls": {
         "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "09 | 23ms | 45.86.50.17:1270 | vmess",
-      "server": "45.86.50.17",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "10 | 24ms | 45.86.50.7:52014 | vless",
-      "server": "45.86.50.7",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": false,
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "11 | 24ms | 45.86.50.6:11371 | vmess",
-      "server": "45.86.50.6",
-      "server_port": 11371,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "12 | 25ms | 173.232.201.6:11371 | vmess",
-      "server": "173.232.201.6",
-      "server_port": 11371,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "13 | 25ms | 173.232.201.15:11371 | vmess",
-      "server": "173.232.201.15",
-      "server_port": 11371,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
+        "server_name": "38.128.66.249",
+        "insecure": true
       }
     },
     {
       "type": "shadowsocks",
-      "tag": "14 | 27ms | 45.86.50.18:19999 | ss",
-      "server": "45.86.50.18",
+      "tag": "04 | 16ms | 38.114.121.53:19999 | ss",
+      "server": "38.114.121.53",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "shadowsocks",
-      "tag": "15 | 27ms | 173.232.201.63:19999 | ss",
-      "server": "173.232.201.63",
+      "tag": "05 | 16ms | 162.251.60.45:19999 | ss",
+      "server": "162.251.60.45",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "vmess",
-      "tag": "16 | 28ms | 45.86.50.8:1270 | vmess",
-      "server": "45.86.50.8",
+      "tag": "06 | 16ms | 162.251.61.46:1270 | vmess",
+      "server": "162.251.61.46",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -227,60 +91,118 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "17 | 32ms | 38.143.66.204:19999 | ss",
-      "server": "38.143.66.204",
+      "tag": "07 | 16ms | 216.106.178.177:19999 | ss",
+      "server": "216.106.178.177",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
-      "type": "vless",
-      "tag": "18 | 38ms | 15.204.97.216:23576 | vless",
-      "server": "15.204.97.216",
-      "server_port": 23576,
-      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "fuck.rkn",
-        "insecure": false,
-        "reality": {
-          "enabled": true,
-          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
-          "short_id": "01"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
+      "type": "shadowsocks",
+      "tag": "08 | 16ms | 162.251.60.26:19999 | ss",
+      "server": "162.251.60.26",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
-      "type": "vless",
-      "tag": "19 | 38ms | 15.204.97.219:23576 | vless",
-      "server": "15.204.97.219",
-      "server_port": 23576,
-      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
-      "flow": "xtls-rprx-vision",
+      "type": "shadowsocks",
+      "tag": "09 | 16ms | 216.106.178.169:19999 | ss",
+      "server": "216.106.178.169",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "10 | 16ms | 216.152.155.204:19999 | ss",
+      "server": "216.152.155.204",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "11 | 16ms | 38.128.66.93:19999 | ss",
+      "server": "38.128.66.93",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vmess",
+      "tag": "12 | 16ms | 216.152.155.212:1270 | vmess",
+      "server": "216.152.155.212",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
       "tls": {
         "enabled": true,
-        "server_name": "fuck.rkn",
-        "insecure": false,
-        "reality": {
-          "enabled": true,
-          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
-          "short_id": "01"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
+        "server_name": "xmfhlpy.com",
+        "insecure": true
       }
     },
     {
       "type": "shadowsocks",
-      "tag": "20 | 39ms | 15.204.106.185:19999 | ss",
-      "server": "15.204.106.185",
+      "tag": "13 | 16ms | 216.106.178.242:19999 | ss",
+      "server": "216.106.178.242",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "14 | 16ms | 162.251.60.117:19999 | ss",
+      "server": "162.251.60.117",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "15 | 16ms | 38.128.66.32:19999 | ss",
+      "server": "38.128.66.32",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "16 | 16ms | 38.128.66.26:19999 | ss",
+      "server": "38.128.66.26",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "17 | 16ms | 38.83.113.73:19999 | ss",
+      "server": "38.83.113.73",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "18 | 16ms | 38.128.66.100:19999 | ss",
+      "server": "38.128.66.100",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "19 | 17ms | 162.251.61.162:19999 | ss",
+      "server": "162.251.61.162",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "20 | 17ms | 38.64.138.146:19999 | ss",
+      "server": "38.64.138.146",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -290,26 +212,26 @@
       "tag": "PROXY",
       "outbounds": [
         "自动选择",
-        "01 | 20ms | 173.232.201.54:19999 | ss",
-        "02 | 21ms | 173.232.201.8:1270 | vmess",
-        "03 | 21ms | 173.232.201.26:1270 | vmess",
-        "04 | 21ms | 173.232.201.36:19999 | ss",
-        "05 | 22ms | 173.232.201.44:1270 | vmess",
-        "06 | 22ms | 45.86.50.9:19999 | ss",
-        "07 | 22ms | 173.232.201.27:19999 | ss",
-        "08 | 23ms | 173.232.201.62:1270 | vmess",
-        "09 | 23ms | 45.86.50.17:1270 | vmess",
-        "10 | 24ms | 45.86.50.7:52014 | vless",
-        "11 | 24ms | 45.86.50.6:11371 | vmess",
-        "12 | 25ms | 173.232.201.6:11371 | vmess",
-        "13 | 25ms | 173.232.201.15:11371 | vmess",
-        "14 | 27ms | 45.86.50.18:19999 | ss",
-        "15 | 27ms | 173.232.201.63:19999 | ss",
-        "16 | 28ms | 45.86.50.8:1270 | vmess",
-        "17 | 32ms | 38.143.66.204:19999 | ss",
-        "18 | 38ms | 15.204.97.216:23576 | vless",
-        "19 | 38ms | 15.204.97.219:23576 | vless",
-        "20 | 39ms | 15.204.106.185:19999 | ss"
+        "01 | 15ms | 38.128.66.21:19999 | ss",
+        "02 | 15ms | 162.251.61.205:19999 | ss",
+        "03 | 16ms | 38.128.66.249:1270 | vmess",
+        "04 | 16ms | 38.114.121.53:19999 | ss",
+        "05 | 16ms | 162.251.60.45:19999 | ss",
+        "06 | 16ms | 162.251.61.46:1270 | vmess",
+        "07 | 16ms | 216.106.178.177:19999 | ss",
+        "08 | 16ms | 162.251.60.26:19999 | ss",
+        "09 | 16ms | 216.106.178.169:19999 | ss",
+        "10 | 16ms | 216.152.155.204:19999 | ss",
+        "11 | 16ms | 38.128.66.93:19999 | ss",
+        "12 | 16ms | 216.152.155.212:1270 | vmess",
+        "13 | 16ms | 216.106.178.242:19999 | ss",
+        "14 | 16ms | 162.251.60.117:19999 | ss",
+        "15 | 16ms | 38.128.66.32:19999 | ss",
+        "16 | 16ms | 38.128.66.26:19999 | ss",
+        "17 | 16ms | 38.83.113.73:19999 | ss",
+        "18 | 16ms | 38.128.66.100:19999 | ss",
+        "19 | 17ms | 162.251.61.162:19999 | ss",
+        "20 | 17ms | 38.64.138.146:19999 | ss"
       ],
       "default": "自动选择"
     },
@@ -317,26 +239,26 @@
       "type": "urltest",
       "tag": "自动选择",
       "outbounds": [
-        "01 | 20ms | 173.232.201.54:19999 | ss",
-        "02 | 21ms | 173.232.201.8:1270 | vmess",
-        "03 | 21ms | 173.232.201.26:1270 | vmess",
-        "04 | 21ms | 173.232.201.36:19999 | ss",
-        "05 | 22ms | 173.232.201.44:1270 | vmess",
-        "06 | 22ms | 45.86.50.9:19999 | ss",
-        "07 | 22ms | 173.232.201.27:19999 | ss",
-        "08 | 23ms | 173.232.201.62:1270 | vmess",
-        "09 | 23ms | 45.86.50.17:1270 | vmess",
-        "10 | 24ms | 45.86.50.7:52014 | vless",
-        "11 | 24ms | 45.86.50.6:11371 | vmess",
-        "12 | 25ms | 173.232.201.6:11371 | vmess",
-        "13 | 25ms | 173.232.201.15:11371 | vmess",
-        "14 | 27ms | 45.86.50.18:19999 | ss",
-        "15 | 27ms | 173.232.201.63:19999 | ss",
-        "16 | 28ms | 45.86.50.8:1270 | vmess",
-        "17 | 32ms | 38.143.66.204:19999 | ss",
-        "18 | 38ms | 15.204.97.216:23576 | vless",
-        "19 | 38ms | 15.204.97.219:23576 | vless",
-        "20 | 39ms | 15.204.106.185:19999 | ss"
+        "01 | 15ms | 38.128.66.21:19999 | ss",
+        "02 | 15ms | 162.251.61.205:19999 | ss",
+        "03 | 16ms | 38.128.66.249:1270 | vmess",
+        "04 | 16ms | 38.114.121.53:19999 | ss",
+        "05 | 16ms | 162.251.60.45:19999 | ss",
+        "06 | 16ms | 162.251.61.46:1270 | vmess",
+        "07 | 16ms | 216.106.178.177:19999 | ss",
+        "08 | 16ms | 162.251.60.26:19999 | ss",
+        "09 | 16ms | 216.106.178.169:19999 | ss",
+        "10 | 16ms | 216.152.155.204:19999 | ss",
+        "11 | 16ms | 38.128.66.93:19999 | ss",
+        "12 | 16ms | 216.152.155.212:1270 | vmess",
+        "13 | 16ms | 216.106.178.242:19999 | ss",
+        "14 | 16ms | 162.251.60.117:19999 | ss",
+        "15 | 16ms | 38.128.66.32:19999 | ss",
+        "16 | 16ms | 38.128.66.26:19999 | ss",
+        "17 | 16ms | 38.83.113.73:19999 | ss",
+        "18 | 16ms | 38.128.66.100:19999 | ss",
+        "19 | 17ms | 162.251.61.162:19999 | ss",
+        "20 | 17ms | 38.64.138.146:19999 | ss"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "5m",
