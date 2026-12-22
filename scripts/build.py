@@ -290,10 +290,12 @@ def main() -> None:
     print("[5/6] 亚洲云端测速 (JP/HK/TW) + 批量 GeoIP...", flush=True)
     regions = tuple(r.strip().upper() for r in args.asia_regions.split(",") if r.strip())
     asia_map = P.measure_asia_rtt(verified, regions=regions, max_targets=args.asia_max_targets)
-    geo_map = P.lookup_geoip([n for n, _ in verified[:args.keep]])
+    geo_map = P.lookup_geoip([n for n, _ in verified])
 
+    # 注意：亚洲测速的目标是从全部验活节点里挑的（亚洲标签优先 + 网段轮转），
+    # 不是 runner 最快的 N 个，所以这里必须遍历全部 verified，否则亚洲结果全丢。
     records = []
-    for n, r_ms in verified[:args.keep]:
+    for n, r_ms in verified:
         a_res = asia_map.get((n.server, n.port))
         a_ms, vantage = a_res if a_res else (None, "US-Fallback")
         records.append({
@@ -307,7 +309,8 @@ def main() -> None:
 
     print("[6/6] 多样性筛选 + 生成订阅...", flush=True)
     top = P.select_diverse(records, top_n=args.top)
-    full = sorted(records, key=lambda r: (r["asia_delay"] is None, r["delay"]))
+    # 全量备份优先亚洲实测过的，再按延迟
+    full = sorted(records, key=lambda r: (r["asia_delay"] is None, r["delay"]))[: args.keep]
     meta = write_outputs(top, full, stats, args.out, args.repo, args.branch, started, healed)
     print(
         f"完成：精选 {meta['nodes_in_subscription']} 个（亚洲实测 {meta['asia_measured_in_top']} 个），"
