@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22 12:16:22 UTC",
-  "updated_unix": 1797941782,
+  "updated_at": "2026-12-22 12:41:14 UTC",
+  "updated_unix": 1797943274,
   "nodes_in_subscription": 20,
   "nodes_measured_total": 300,
   "sources_total": 33,
@@ -8,163 +8,163 @@
   "top": [
     {
       "rank": 1,
-      "delay_ms": 15,
-      "proto": "ss",
-      "server": "38.128.66.21",
-      "port": 19999,
-      "name": "🇺🇸US_1287|1.2MB/s|A004-260618 [2725417f6790]"
+      "delay_ms": 10,
+      "proto": "vmess",
+      "server": "185.230.230.6",
+      "port": 11371,
+      "name": "🇺🇸 美国 | USA 12"
     },
     {
       "rank": 2,
-      "delay_ms": 15,
+      "delay_ms": 11,
       "proto": "ss",
-      "server": "162.251.61.205",
+      "server": "23.154.136.86",
       "port": 19999,
-      "name": "🇺🇸US_1266|1.1MB/s|A004-260618 [f51bc73f5ec7]"
+      "name": "🇺🇸US_481|946KB/s|A001-260618 [3166f2aef279]"
     },
     {
       "rank": 3,
-      "delay_ms": 16,
-      "proto": "vmess",
-      "server": "38.128.66.249",
-      "port": 1270,
-      "name": "美国 457 [b7273ae0b0be510d]"
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "172.111.38.47",
+      "port": 19999,
+      "name": "🇺🇸US_1682|1.1MB/s|A001-260618 [644561da8a75]"
     },
     {
       "rank": 4,
-      "delay_ms": 16,
-      "proto": "ss",
-      "server": "38.114.121.53",
-      "port": 19999,
-      "name": "🇺🇸US_870|1.3MB/s|A004-260618 [15762aa9e736]"
+      "delay_ms": 11,
+      "proto": "vless",
+      "server": "5.161.18.186",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | A1E329"
     },
     {
       "rank": 5,
-      "delay_ms": 16,
-      "proto": "ss",
-      "server": "162.251.60.45",
-      "port": 19999,
-      "name": "🇺🇸US_190|1.2MB/s|A004-260618 [38d083c0a893]"
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "45.86.51.17",
+      "port": 1270,
+      "name": "捷克 003 [5eb0a937b04861d2]"
     },
     {
       "rank": 6,
-      "delay_ms": 16,
+      "delay_ms": 12,
       "proto": "vmess",
-      "server": "162.251.61.46",
+      "server": "67.220.95.49",
       "port": 1270,
-      "name": "🇺🇸US_623|1.1MB/s|A004-260618 [5845bd00ef7f]"
+      "name": "🇺🇸US_166|1.1MB/s|A004-260618 [188e2d47922d]"
     },
     {
       "rank": 7,
-      "delay_ms": 16,
+      "delay_ms": 12,
       "proto": "ss",
-      "server": "216.106.178.177",
+      "server": "38.107.226.140",
       "port": 19999,
-      "name": "🇺🇸US_1306|1.0MB/s|A004-260618 [5d74bebf17e5]"
+      "name": "🇺🇸US_129|1.2MB/s|B007-260618 [6c4f87f38525]"
     },
     {
       "rank": 8,
-      "delay_ms": 16,
+      "delay_ms": 12,
       "proto": "ss",
-      "server": "162.251.60.26",
+      "server": "38.86.135.125",
       "port": 19999,
-      "name": "🇺🇸US_832|1.2MB/s|A004-260618 [60107f0249cb]"
+      "name": "🇺🇸US_1791|1.2MB/s|A004-260618 [810589e62592]"
     },
     {
       "rank": 9,
-      "delay_ms": 16,
-      "proto": "ss",
-      "server": "216.106.178.169",
-      "port": 19999,
-      "name": "🇺🇸US_15|1.3MB/s|B007-260618 [6984b460cf2a]"
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "142.202.49.103",
+      "port": 1270,
+      "name": "🇺🇸US_1567|1.0MB/s|M003-260806 [9211d6965268]"
     },
     {
       "rank": 10,
-      "delay_ms": 16,
+      "delay_ms": 12,
       "proto": "ss",
-      "server": "216.152.155.204",
+      "server": "172.111.38.161",
       "port": 19999,
-      "name": "🇺🇸US_827|1.2MB/s|A004-260618 [7135abf00fe2]"
+      "name": "🇺🇸US_767|1.2MB/s|F003-260618 [ebdc348dc166]"
     },
     {
       "rank": 11,
-      "delay_ms": 16,
+      "delay_ms": 12,
       "proto": "ss",
-      "server": "38.128.66.93",
+      "server": "172.111.38.130",
       "port": 19999,
-      "name": "🇺🇸US_1466|1.3MB/s|A004-260618 [98379fc8c6a7]"
+      "name": "🇺🇸US_1318|763KB/s|A004-260618 [f9ab72e703b6]"
     },
     {
       "rank": 12,
-      "delay_ms": 16,
-      "proto": "vmess",
-      "server": "216.152.155.212",
-      "port": 1270,
-      "name": "🇺🇸US_305|950KB/s|C001-260618 [acee4b26768f]"
+      "delay_ms": 12,
+      "proto": "vless",
+      "server": "67.220.95.205",
+      "port": 52014,
+      "name": "🇺🇸US(AzadNet.t.me)"
     },
     {
       "rank": 13,
-      "delay_ms": 16,
-      "proto": "ss",
-      "server": "216.106.178.242",
-      "port": 19999,
-      "name": "🇺🇸US_730|1.3MB/s|F003-260618 [b51188b5cb7d]"
+      "delay_ms": 13,
+      "proto": "vmess",
+      "server": "185.230.230.8",
+      "port": 1270,
+      "name": "罗马尼亚 011 [2342d712acf95f91]"
     },
     {
       "rank": 14,
-      "delay_ms": 16,
+      "delay_ms": 13,
       "proto": "ss",
-      "server": "162.251.60.117",
+      "server": "185.230.230.18",
       "port": 19999,
-      "name": "🇺🇸US_966|1.3MB/s|M003-260806 [d4fb83001579]"
+      "name": "🇺🇸US-185.230.230.18-0154 | 211.8MB"
     },
     {
       "rank": 15,
-      "delay_ms": 16,
+      "delay_ms": 13,
       "proto": "ss",
-      "server": "38.128.66.32",
+      "server": "23.154.136.130",
       "port": 19999,
-      "name": "🇺🇸US_27|1.3MB/s|A001-260618 [d7492c1481b3]"
+      "name": "🇺🇸US-23.154.136.130-0201 | 85.708MB"
     },
     {
       "rank": 16,
-      "delay_ms": 16,
+      "delay_ms": 13,
       "proto": "ss",
-      "server": "38.128.66.26",
+      "server": "172.111.38.237",
       "port": 19999,
-      "name": "🇺🇸US_1280|1.3MB/s|A004-260618 [d78fe8daf981]"
+      "name": "🇺🇸US_1421|1.2MB/s|F003-260618 [0ad1c39d35db]"
     },
     {
       "rank": 17,
-      "delay_ms": 16,
+      "delay_ms": 13,
       "proto": "ss",
-      "server": "38.83.113.73",
+      "server": "142.202.49.105",
       "port": 19999,
-      "name": "🇺🇸US_1252|1.3MB/s|A004-260618 [e9c15dd6fbcc]"
+      "name": "🇺🇸US_1338|1.2MB/s|A004-260618 [18463d7999e7]"
     },
     {
       "rank": 18,
-      "delay_ms": 16,
+      "delay_ms": 13,
       "proto": "ss",
-      "server": "38.128.66.100",
+      "server": "172.111.38.103",
       "port": 19999,
-      "name": "@filembad"
+      "name": "🇺🇸US_1429|1.2MB/s|F003-260618 [5677cad0b5c2]"
     },
     {
       "rank": 19,
-      "delay_ms": 17,
+      "delay_ms": 13,
       "proto": "ss",
-      "server": "162.251.61.162",
+      "server": "172.111.38.143",
       "port": 19999,
-      "name": "🇺🇸US_1928|913KB/s|M003-260806 [092ad4dc4084]"
+      "name": "🇺🇸US_766|1.2MB/s|F003-260618 [5e1f33cc4cd8]"
     },
     {
       "rank": 20,
-      "delay_ms": 17,
-      "proto": "ss",
-      "server": "38.64.138.146",
-      "port": 19999,
-      "name": "🇺🇸US_1469|755KB/s|A004-260618 [1bde5832ab38]"
+      "delay_ms": 13,
+      "proto": "vmess",
+      "server": "142.202.49.105",
+      "port": 1270,
+      "name": "🇺🇸US_1568|1021KB/s|M003-260806 [5eeaf15fa42d]"
     }
   ],
   "sources": [
@@ -256,12 +256,9 @@
       "platform": "github",
       "stars": 3689,
       "live": true,
-      "nodes": 1351,
+      "nodes": 327,
       "urls_ok": [
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml",
-        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt"
+        "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"
       ]
     },
     {
@@ -280,14 +277,9 @@
       "platform": "github",
       "stars": 2918,
       "live": true,
-      "nodes": 7998,
+      "nodes": 3000,
       "urls_ok": [
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_base64_Sub.txt",
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub10_base64.txt",
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub11_base64.txt",
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub12_base64.txt",
-        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub13_base64.txt"
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt"
       ]
     },
     {
@@ -306,10 +298,9 @@
       "platform": "github",
       "stars": 2368,
       "live": true,
-      "nodes": 124,
+      "nodes": 62,
       "urls_ok": [
-        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
-        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt"
+        "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
       ]
     },
     {
@@ -355,7 +346,7 @@
       "platform": "github",
       "stars": 939,
       "live": true,
-      "nodes": 431,
+      "nodes": 447,
       "urls_ok": [
         "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub",
         "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub.yaml"
@@ -516,20 +507,7 @@
       ]
     }
   ],
-  "healed": [
-    {
-      "repo": "peasoft/NoMoreWalls",
-      "new_url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"
-    },
-    {
-      "repo": "barry-far/V2ray-Config",
-      "new_url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt"
-    },
-    {
-      "repo": "snakem982/proxypool",
-      "new_url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
-    }
-  ],
+  "healed": [],
   "links": {
     "clash": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/clash.yaml",
