@@ -3,3 +3,5 @@ output/*.yaml  merge=ours
 output/*.txt   merge=ours
 output/*.json  merge=ours
 README.md      merge=ours
+# 自愈回写由 Action 负责，人工提交时不参与冲突协商
+scripts/sources.json merge=ours

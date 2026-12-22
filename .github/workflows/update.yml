@@ -14,6 +14,9 @@ concurrency:
   group: update-nodes
   cancel-in-progress: false
 
+env:
+  SING_BOX_VERSION: "1.14.10"
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -25,13 +28,29 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Python dependencies
+        run: pip install --quiet pyyaml
+
+      - name: Cache sing-box binary
+        id: sb-cache
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/bin/sing-box
+          key: sing-box-linux-amd64-${{ env.SING_BOX_VERSION }}
+
       - name: Install sing-box
+        if: steps.sb-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          VER=$(curl -sL https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep -oP '"tag_name":\s*"v\K[^"]+')
-          echo "sing-box v$VER"
-          curl -sL -o sb.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v$VER/sing-box-$VER-linux-amd64.tar.gz"
+          VER="${SING_BOX_VERSION}"
+          echo "Installing sing-box v${VER}"
+          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            -o sb.tar.gz \
+            "https://github.com/SagerNet/sing-box/releases/download/v${VER}/sing-box-${VER}-linux-amd64.tar.gz"
           tar -xzf sb.tar.gz
-          sudo install -m755 "sing-box-$VER-linux-amd64/sing-box" /usr/local/bin/sing-box
+          sudo install -m755 "sing-box-${VER}-linux-amd64/sing-box" /usr/local/bin/sing-box
+          rm -rf sb.tar.gz "sing-box-${VER}-linux-amd64"
           sing-box version
 
       - name: Build subscription
@@ -39,15 +58,18 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
+          ASIA_PROBE_URL: ${{ vars.ASIA_PROBE_URL }}
+          ASIA_PROBE_TOKEN: ${{ secrets.ASIA_PROBE_TOKEN }}
+          GEOIP_BATCH_URL: ${{ vars.GEOIP_BATCH_URL }}
         run: |
-          cd scripts
-          python3 build.py --top 20 --keep 300
+          python3 scripts/build.py --top 20 --keep 300 --asia-regions JP,HK,TW
 
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- README.md output/
+          git add -A -- README.md output/ scripts/sources.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
             exit 0

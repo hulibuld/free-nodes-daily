@@ -1,28 +1,38 @@
-"""主流程：抓取 -> 去重 -> 预筛 -> 实测延迟 -> 只保留前 N -> 生成订阅与 README。"""
+"""主流程编排：抓取 -> 去重 -> 预筛 -> sing-box 验活 -> 亚洲(JP/HK/TW)云端测速 -> 多样性筛选 -> 导出与自检。"""
+from __future__ import annotations
+
 import argparse
 import base64
 import json
 import os
-import re
-import sys
+import subprocess
 import time
 import urllib.parse as up
 
-import nodes as N
-import convert as C
-import measure as M
+import yaml
 
-TOP_N = 20
-KEEP_N = 100
-TEST_URL = "http://www.gstatic.com/generate_204"
+import probe as P
+import sources as S
+from node import Node, extract
+
+TEST_URL = "https://www.gstatic.com/generate_204"
+SAGERNET_GEOSITE_CN = "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs"
+SAGERNET_GEOIP_CN = "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
 
 
-def build_clash(ns):
-    proxies = []
-    names = []
-    for i, n in enumerate(ns, 1):
-        name = f"{i:02d} | {n['delay']}ms | {n['server']}:{n['port']} | {n['proto']}"
-        c = C.clash_proxy(n, name)
+def _node_label(rank: int, rec: dict) -> str:
+    n: Node = rec["node"]
+    cc = rec["country"]
+    flag = P.country_flag(cc)
+    ms = rec["delay"]
+    return f"{rank:02d} | {flag}{cc} | {ms}ms | {n.proto}"
+
+
+def build_clash(records: list[dict]) -> str:
+    proxies, names = [], []
+    for i, r in enumerate(records, 1):
+        name = _node_label(i, r)
+        c = r["node"].to_clash(name)
         if c:
             proxies.append(c)
             names.append(name)
@@ -30,330 +40,280 @@ def build_clash(ns):
         "mixed-port": 7890,
         "allow-lan": False,
         "mode": "rule",
-        "log-level": "info",
+        "log-level": "warning",
+        "ipv6": False,
         "external-controller": "127.0.0.1:9090",
         "dns": {
             "enable": True,
-            "ipv6": False,
-            "nameserver": ["223.5.5.5", "119.29.29.29"],
+            "enhanced-mode": "fake-ip",
+            "fake-ip-range": "198.18.0.1/16",
+            "respect-rules": True,
+            "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+            "proxy-server-nameserver": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+            "nameserver": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+            "fallback": ["https://1.1.1.1/dns-query", "https://dns.google/dns-query"],
+            "fallback-filter": {"geoip": True, "geoip-code": "CN", "ipcidr": ["240.0.0.0/4", "127.0.0.1"]},
         },
         "proxies": proxies,
         "proxy-groups": [
             {"name": "PROXY", "type": "select", "proxies": ["自动选择"] + names},
-            {"name": "自动选择", "type": "url-test", "proxies": names,
-             "url": TEST_URL, "interval": 300, "tolerance": 80},
+            {"name": "自动选择", "type": "url-test", "proxies": names, "url": TEST_URL, "interval": 300, "tolerance": 50},
         ],
-        "rules": ["GEOIP,CN,DIRECT", "MATCH,PROXY"],
+        "rules": ["GEOIP,LAN,DIRECT", "GEOIP,CN,DIRECT", "MATCH,PROXY"],
     }
-    return yaml_dump(doc)
+    return yaml.safe_dump(doc, sort_keys=False, allow_unicode=True)
 
 
-def yaml_scalar(v):
-    if isinstance(v, bool):
-        return "true" if v else "false"
-    if isinstance(v, (int, float)):
-        return str(v)
-    if v is None:
-        return "null"
-    s = str(v)
-    if s == "" or re.search(r"[\\:#{}\[\],&*?|>%@`'\"]", s) or s != s.strip() or s in ("true", "false", "null", "yes", "no"):
-        return json.dumps(s, ensure_ascii=False)
-    return s
-
-
-def yaml_dump(obj, indent=0):
-    """够用的 YAML 输出，避免引入 PyYAML 依赖。"""
-    pad = "  " * indent
-    lines = []
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            if isinstance(v, (dict, list)) and v:
-                lines.append(f"{pad}{yaml_scalar(k)}:")
-                lines.append(yaml_dump(v, indent + 1))
-            elif isinstance(v, (dict, list)):
-                lines.append(f"{pad}{yaml_scalar(k)}: {'[]' if isinstance(v, list) else '{}'}")
-            else:
-                lines.append(f"{pad}{yaml_scalar(k)}: {yaml_scalar(v)}")
-    elif isinstance(obj, list):
-        for item in obj:
-            if isinstance(item, dict):
-                body = yaml_dump(item, indent + 1).splitlines()
-                body[0] = body[0].lstrip()
-                lines.append(f"{pad}- {body[0]}")
-                lines.extend(body[1:])
-            else:
-                lines.append(f"{pad}- {yaml_scalar(item)}")
-    return "\n".join(lines)
-
-
-def build_singbox(ns):
-    outs = []
-    names = []
-    for i, n in enumerate(ns, 1):
-        name = f"{i:02d} | {n['delay']}ms | {n['server']}:{n['port']} | {n['proto']}"
-        o = C.singbox_outbound(n, name)
+def build_singbox(records: list[dict]) -> dict:
+    outs, names = [], []
+    for i, r in enumerate(records, 1):
+        name = _node_label(i, r)
+        o = r["node"].to_singbox(name)
         if o:
             outs.append(o)
             names.append(name)
     return {
-        "log": {"level": "info", "timestamp": True},
+        "log": {"level": "warn", "timestamp": True},
         "dns": {
             "servers": [
-                {"tag": "ali", "type": "udp", "server": "223.5.5.5", "detour": "direct"},
-                {"tag": "proxy-dns", "type": "https", "server": "1.1.1.1", "detour": "PROXY"},
+                {"type": "udp", "tag": "local", "server": "223.5.5.5", "server_port": 53},
+                {"type": "https", "tag": "remote", "server": "1.1.1.1", "server_port": 443, "path": "/dns-query", "detour": "PROXY"},
             ],
-            "final": "proxy-dns",
+            "rules": [{"rule_set": "geosite-cn", "action": "route", "server": "local"}],
+            "final": "remote",
         },
         "inbounds": [{"type": "mixed", "tag": "mixed-in", "listen": "127.0.0.1", "listen_port": 7890}],
         "outbounds": outs + [
             {"type": "selector", "tag": "PROXY", "outbounds": ["自动选择"] + names, "default": "自动选择"},
-            {"type": "urltest", "tag": "自动选择", "outbounds": names, "url": TEST_URL,
-             "interval": "5m", "tolerance": 80},
-            {"type": "direct", "tag": "direct"},
+            {"type": "urltest", "tag": "自动选择", "outbounds": names, "url": TEST_URL, "interval": "5m", "tolerance": 50},
+            {"type": "direct", "tag": "DIRECT"},
         ],
         "route": {
-            "default_domain_resolver": "ali",
-            "rules": [{"action": "route", "ip_is_private": True, "outbound": "direct"}],
+            "default_domain_resolver": "local",
+            "auto_detect_interface": True,
+            "rule_set": [
+                {"type": "remote", "tag": "geosite-cn", "format": "binary", "url": SAGERNET_GEOSITE_CN, "download_detour": "DIRECT", "update_interval": "1d"},
+                {"type": "remote", "tag": "geoip-cn", "format": "binary", "url": SAGERNET_GEOIP_CN, "download_detour": "DIRECT", "update_interval": "1d"},
+            ],
+            "rules": [
+                {"action": "sniff"},
+                {"protocol": "dns", "action": "hijack-dns"},
+                {"ip_is_private": True, "action": "route", "outbound": "DIRECT"},
+                {"rule_set": ["geosite-cn", "geoip-cn"], "action": "route", "outbound": "DIRECT"},
+            ],
             "final": "PROXY",
         },
+        "experimental": {"cache_file": {"enabled": True, "store_dns": True}},
     }
 
 
-def mk_links(repo, branch, path):
+def _links(repo: str, branch: str, path: str, client: str) -> dict[str, str]:
     raw = f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
-    jsdelivr = f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/{path}"
-    sr_inner = base64.b64encode(raw.encode()).decode()
-    return {
-        "raw": raw,
-        "jsdelivr": jsdelivr,
-        "shadowrocket": "shadowrocket://add/sub://" + sr_inner,
-        "clash": "clash://install-config?url=" + up.quote(raw, safe=""),
-        "clash_jsdelivr": "clash://install-config?url=" + up.quote(jsdelivr, safe=""),
-    }
+    cdn = f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/{path}"
+    out = {"raw": raw, "jsdelivr": cdn}
+    if client == "clash":
+        out["clash"] = "clash://install-config?url=" + up.quote(raw, safe="")
+        out["clash_jsdelivr"] = "clash://install-config?url=" + up.quote(cdn, safe="")
+    elif client == "base64":
+        out["shadowrocket"] = "shadowrocket://add/sub://" + base64.b64encode(raw.encode()).decode()
+    return out
 
 
-def human_ts(ts=None):
-    return time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(ts))
+def render_readme(meta: dict, top: list[dict], stats: list[dict]) -> str:
+    lk = meta["links"]
+    n = meta["nodes_in_subscription"]
+    node_rows = "\n".join(
+        f"| {i} | {r['delay']} ms ({r['vantage']}) | {P.country_flag(r['country'])} {r['country']} | "
+        f"{r['node'].proto} | `{r['node'].server}:{r['node'].port}` |"
+        for i, r in enumerate(top, 1)
+    )
+    src_rows = "\n".join(
+        f"| {s['repo']} | {'—' if not s.get('stars') else s['stars']} | {s.get('platform', 'github')} | "
+        f"{s['nodes'] if s['live'] else '不可用'} |"
+        for s in sorted(stats, key=lambda x: (-x.get("stars", 0), x["repo"]))
+    )
+    return f"""# 免费节点订阅 · 亚洲测速精选 {n} 个
 
-def write_outputs(top, full, stats, outdir, repo, branch="main", started=None, healed=None):
-    """主订阅只含延迟前 20，任何设备导入 raw 后就是 20 个节点。全量另存备查。"""
+订阅内仅保留 **{n} 个真实可用的高多样性节点**，从 {meta['sources_live']} 个公开源、{meta['nodes_measured_total']} 条端到端验活候选中筛选得出。
+
+- 最近更新：**{meta['updated_at']}**
+- 测速点位：**{meta['asia_vantage_summary']}**（全云端自动测量，不再被美国 Runner 延迟带偏）
+- 多样性保障：强制分散 `/24` 网段、共享凭据与重复主机，杜绝单一节点池霸榜
+
+## 订阅地址（复制导入）
+
+| 客户端 | GitHub Raw | jsDelivr 加速（境内推荐） |
+| --- | --- | --- |
+| **Clash / Mihomo / Verge** | `{lk['clash']['raw']}` | `{lk['clash']['jsdelivr']}` |
+| **Shadowrocket / v2rayN (Base64)** | `{lk['base64']['raw']}` | `{lk['base64']['jsdelivr']}` |
+| **sing-box (v1.14+)** | `{lk['singbox']['raw']}` | `{lk['singbox']['jsdelivr']}` |
+
+> 快捷协议链接（复制到浏览器地址栏打开）：
+> - Clash: `{lk['clash']['clash']}`
+> - Shadowrocket: `{lk['base64']['shadowrocket']}`
+
+## 全部 {n} 个精选节点（按亚洲延迟升序）
+
+| # | 延迟 / 测速点 | 归属地 | 协议 | 地址 |
+| --- | --- | --- | --- | --- |
+{node_rows}
+
+## 采集源状态
+
+| 仓库 | Stars | 平台 | 抓到 |
+| --- | --- | --- | --- |
+{src_rows}
+
+## 两阶段全云端架构
+
+1. **抓取与自愈**：按 `sources.json` 候选顺序 `first-wins` 拉取（支持 UTC+8/UTC 日期模板），死源自动通过仓库目录树与 README 反查自愈并写回；
+2. **协议感知预筛**：仅对 TCP 协议做端口预筛，Hysteria2 / TUIC 等 UDP 协议直接放行，避免误杀；
+3. **sing-box 端到端验活**：通过 `sing-box`（v1.14.10）真实请求 `generate_204`，剔除假活与残缺节点；
+4. **亚洲云端测速**：对存活节点通过亚洲（日本/香港/台湾）云端探针测量真实网络 RTT（优先自定义亚洲探针，默认 Globalping API，限流自动降级 check-host）；
+5. **GeoIP 与多样性筛选**：批量查真实国家归属，限制同主机、同 `/24` 网段与同凭据配额，输出防 DNS 泄露的 Clash Meta 与 sing-box 分流配置。
+
+> 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。
+"""
+
+
+def validate(outdir: str, expect: int) -> None:
+    with open(os.path.join(outdir, "base64.txt"), encoding="utf-8") as f:
+        got = len(extract(base64.b64decode(f.read().strip()).decode("utf-8", "ignore")))
+    print(f"  自检 base64.txt: {got} 条", flush=True)
+    if got != expect:
+        raise SystemExit(f"自检失败：base64.txt 期望 {expect} 条，实际 {got} 条")
+
+    for fn in ("clash.yaml", "full_clash.yaml"):
+        with open(os.path.join(outdir, fn), encoding="utf-8") as f:
+            doc = yaml.safe_load(f)
+        cnt = len((doc or {}).get("proxies") or [])
+        print(f"  自检 {fn}: {cnt} 个 proxy", flush=True)
+        if cnt == 0:
+            raise SystemExit(f"自检失败：{fn} 回读为空")
+
+    if subprocess.run(["which", "sing-box"], capture_output=True).returncode == 0:
+        r = subprocess.run(["sing-box", "check", "-c", os.path.join(outdir, "singbox.json")], capture_output=True)
+        if r.returncode != 0:
+            raise SystemExit("自检失败：singbox.json " + r.stderr.decode("utf-8", "ignore")[:500])
+        print("  自检 singbox.json: check 通过", flush=True)
+
+
+def write_outputs(top: list[dict], full: list[dict], stats: list[dict], outdir: str, repo: str, branch: str, started: float, healed: list[dict]) -> dict:
     os.makedirs(outdir, exist_ok=True)
-    ts = human_ts(started)
+    ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(started))
 
-    def uris(seq):
-        out = []
-        for i, n in enumerate(seq, 1):
-            u = C.to_uri(n, f"{i:02d} | {n['delay']}ms | {n['proto']}")
-            if u:
-                out.append(u)
-        return out
+    def to_uris(seq: list[dict]) -> list[str]:
+        return [u for i, r in enumerate(seq, 1) if (u := r["node"].to_uri(_node_label(i, r)))]
 
-    top_uris = uris(top)
-    full_uris = uris(full)
+    top_uris = to_uris(top)
+    full_uris = to_uris(full)
 
-    def w(path, text):
-        with open(os.path.join(outdir, path), "w", encoding="utf-8") as f:
+    def w(name: str, text: str) -> None:
+        with open(os.path.join(outdir, name), "w", encoding="utf-8") as f:
             f.write(text)
 
-    # —— 主订阅（设备导入走这三个）——
     w("clash.yaml", build_clash(top))
     w("base64.txt", base64.b64encode("\n".join(top_uris).encode()).decode())
     w("singbox.json", json.dumps(build_singbox(top), ensure_ascii=False, indent=2))
     w("plain.txt", "\n".join(top_uris) + "\n")
-
-    # —— 全量（备查，不建议直接导入）——
     w("full_clash.yaml", build_clash(full))
     w("full_base64.txt", base64.b64encode("\n".join(full_uris).encode()).decode())
 
+    asia_hits = sum(1 for r in top if r["asia_delay"] is not None)
+    vantages = sorted({r["vantage"] for r in top})
     meta = {
         "updated_at": ts,
-        "updated_unix": int(started or time.time()),
+        "updated_unix": int(started),
         "nodes_in_subscription": len(top_uris),
         "nodes_measured_total": len(full),
+        "asia_measured_in_top": asia_hits,
+        "asia_vantage_summary": " / ".join(vantages) if vantages else "Runner Fallback",
         "sources_total": len(stats),
         "sources_live": sum(1 for s in stats if s["live"]),
-        "top": [{"rank": i, "delay_ms": n["delay"], "proto": n["proto"],
-                 "server": n["server"], "port": n["port"], "name": n.get("name", "")}
-                for i, n in enumerate(top, 1)],
+        "top": [
+            {
+                "rank": i, "delay_ms": r["delay"], "asia_delay_ms": r["asia_delay"],
+                "runner_delay_ms": r["runner_delay"], "vantage": r["vantage"],
+                "country": r["country"], "proto": r["node"].proto,
+                "server": r["node"].server, "port": r["node"].port, "name": r["node"].name,
+            }
+            for i, r in enumerate(top, 1)
+        ],
         "sources": stats,
-        "healed": healed or [],
+        "healed": healed,
         "links": {
-            "clash": mk_links(repo, branch, "output/clash.yaml"),
-            "base64": mk_links(repo, branch, "output/base64.txt"),
-            "singbox": mk_links(repo, branch, "output/singbox.json"),
-            "full_clash": mk_links(repo, branch, "output/full_clash.yaml"),
+            "clash": _links(repo, branch, "output/clash.yaml", "clash"),
+            "base64": _links(repo, branch, "output/base64.txt", "base64"),
+            "singbox": _links(repo, branch, "output/singbox.json", "singbox"),
+            "full_clash": _links(repo, branch, "output/full_clash.yaml", "clash"),
         },
     }
     w("meta.json", json.dumps(meta, ensure_ascii=False, indent=2))
-    write_readme(meta, top, stats, outdir, repo, branch)
+    with open(os.path.join(outdir, "..", "README.md"), "w", encoding="utf-8") as f:
+        f.write(render_readme(meta, top, stats))
     validate(outdir, len(top_uris))
     return meta
 
 
-def write_readme(meta, top, stats, outdir, repo, branch):
-    C_ = mk_links(repo, branch, "output/clash.yaml")
-    B_ = mk_links(repo, branch, "output/base64.txt")
-    J_ = mk_links(repo, branch, "output/singbox.json")
-    F_ = mk_links(repo, branch, "output/full_clash.yaml")
-    n = meta["nodes_in_subscription"]
-    L = []
-    a = L.append
-    a("# 免费节点订阅 · 延迟最低的 %d 个" % n)
-    a("")
-    a("订阅里**只有 %d 个节点**，是从 %d 个公开源、%d 条候选里实测筛出来的最快那批。"
-      % (n, meta["sources_live"], meta["nodes_measured_total"]))
-    a("在任何设备上导入下面的 raw 链接，拿到的就是这 %d 个，不会塞给你几百个死节点。" % n)
-    a("")
-    a("最近更新：**%s**" % meta["updated_at"])
-    a("")
-    a("## 一键导入")
-    a("")
-    a("| 客户端 | 直接点 | 手动粘贴的 raw 地址 |")
-    a("| --- | --- | --- |")
-    a("| **Shadowrocket / 小火箭** | `%s` | `%s` |" % (B_["shadowrocket"], B_["raw"]))
-    a("| **Clash / Mihomo / Verge** | `%s` | `%s` |" % (C_["clash"], C_["raw"]))
-    a("| **sing-box** | — | `%s` |" % J_["raw"])
-    a("")
-    a("raw 在境内访问不畅时，把域名换成 jsDelivr 加速：")
-    a("")
-    a("```text")
-    a(C_["jsdelivr"])
-    a("```")
-    a("")
-    a("## 全部 %d 个节点（按延迟升序）" % n)
-    a("")
-    a("| # | 延迟 | 协议 | 地址 | 备注 |")
-    a("| --- | --- | --- | --- | --- |")
-    for i, x in enumerate(top, 1):
-        nm = (x.get("name") or "").replace("|", "/")[:26]
-        a("| %d | %d ms | %s | `%s:%d` | %s |" % (i, x["delay"], x["proto"], x["server"], x["port"], nm))
-    a("")
-    a("## 采集源")
-    a("")
-    a("| 仓库 | Stars | 平台 | 抓到 |")
-    a("| --- | --- | --- | --- |")
-    for s in sorted(stats, key=lambda x: (-x.get("stars", 0), x["repo"])):
-        st = "—" if not s.get("stars") else str(s["stars"])
-        a("| %s | %s | %s | %s |" % (s["repo"], st, s.get("platform", "github"),
-                                      s["nodes"] if s["live"] else "不可用"))
-    a("")
-    a("## 怎么筛的")
-    a("")
-    a("1. 并发拉全部源，解析分享链接 / base64 / Clash YAML 三种形态；")
-    a("2. 按 `协议+服务器+端口+凭据` 去重；")
-    a("3. TCP 预筛砍掉死节点；")
-    a("4. 起 sing-box，通过 Clash API 对每个节点真实请求 `generate_204` 测延迟；")
-    a("5. 只留测通且有延迟值的，升序取前 %d。" % n)
-    a("")
-    a("- 全量 %d 条在 `output/full_clash.yaml`，仅供排查，不建议导入。" % meta["nodes_measured_total"])
-    a("- 生成后会自检：base64 回读节点数、Clash 回读 proxy 数、sing-box `check` 全过才提交。")
-    a("")
-    a("## 跟上上游更新")
-    a("")
-    a("每次运行都是重新抓取上游，所以上游更新后，本仓库下一次运行就接上最新的一版。")
-    a("")
-    a("上游换链接也不会断，三层兜底：")
-    a("")
-    a("1. 日期占位符：按日期命名的文件（如 clash20261222.yml）每次自动换成当天；")
-    a("2. 目录自动发现：整源拉到 0 节点时，去仓库列出所有文件，按关键词加日期排序挑最像订阅的再试；")
-    a("3. README 反查：还找不到就从仓库 README 里挖订阅地址，连仓库换域名也能捡回来。")
-    a("")
-    a("命中新地址后会写回 scripts/sources.json，下次直接用。")
-    a("")
-    a("## 自动化")
-    a("")
-    a("全部在 GitHub Actions 云端跑，每天 **00:00 / 12:00**（UTC+9）各一次，结果自动提交回本仓库。")
-    a("延迟由云端 runner 测出，反映的是 runner 所在网络到达各节点的速度。")
-    a("")
-    a("> 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。")
-    with open(os.path.join(outdir, "..", "README.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(L) + "\n")
-
-
-def persist_healed(sources_path, healed):
-    """把自愈发现的新地址写回 sources.json，下次直接用，不再重复发现。"""
-    try:
-        cfg = json.load(open(sources_path, encoding="utf-8"))
-    except Exception:
-        return
-    by_name = {h["repo"]: h["new_url"] for h in healed}
-    changed = 0
-    for s in cfg["sources"]:
-        u = by_name.get(s["name"])
-        if not u:
-            continue
-        if u not in s.get("urls", []):
-            # 新地址已实测可用，旧死链不必再留着
-            s["urls"] = [u]
-            changed += 1
-    if changed:
-        with open(sources_path, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-        print("  已把 %d 个新地址写回 sources.json" % changed, flush=True)
-
-
-def validate(outdir, expect):
-    """自检：主订阅必须正好解析出 expect 个节点，配置必须能被 sing-box 接受。"""
-    import subprocess
-    b64 = open(os.path.join(outdir, "base64.txt"), encoding="utf-8").read().strip()
-    got = len(N.extract(base64.b64decode(b64).decode()))
-    print("  自检 base64.txt: %d 条" % got, flush=True)
-    if got != expect:
-        raise SystemExit("自检失败：base64.txt 期望 %d 条，实际 %d 条" % (expect, got))
-    for f in ("clash.yaml", "full_clash.yaml"):
-        cnt = len(N.parse_clash_yaml(open(os.path.join(outdir, f), encoding="utf-8").read()))
-        print("  自检 %s: 回读 %d 个 proxy" % (f, cnt), flush=True)
-        if cnt == 0:
-            raise SystemExit("自检失败：%s 回读为空" % f)
-    if subprocess.run(["which", "sing-box"], capture_output=True).returncode == 0:
-        r = subprocess.run(["sing-box", "check", "-c", os.path.join(outdir, "singbox.json")],
-                           capture_output=True)
-        if r.returncode != 0:
-            raise SystemExit("自检失败：singbox.json  " + r.stderr.decode()[:500])
-        print("  自检 singbox.json: check 通过", flush=True)
-
-def main():
-    ap = argparse.ArgumentParser()
+def main() -> None:
     here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default=os.path.join(here, "sources.json"))
     ap.add_argument("--out", default=os.path.join(here, "..", "output"))
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "hulibuld/free-nodes-daily"))
     ap.add_argument("--branch", default=os.environ.get("GITHUB_REF_NAME", "main"))
-    ap.add_argument("--top", type=int, default=TOP_N)
-    ap.add_argument("--keep", type=int, default=KEEP_N)
+    ap.add_argument("--top", type=int, default=20)
+    ap.add_argument("--keep", type=int, default=300)
+    ap.add_argument("--asia-regions", default="JP,HK,TW")
+    ap.add_argument("--asia-max-targets", type=int, default=80)
     args = ap.parse_args()
     started = time.time()
 
-    print("[1/5] 抓取源...", flush=True)
-    ns, stats, healed = M.collect(args.sources)
-    if healed:
-        print("  自愈 %d 个源" % len(healed), flush=True)
-        persist_healed(args.sources, healed)
-    for s in stats:
-        print("  %s %-46s %6d" % ("OK  " if s["live"] else "FAIL", s["repo"], s["nodes"]), flush=True)
-    print("  合计 %d 条" % len(ns), flush=True)
+    print("[1/6] 抓取源（first-wins + 自愈）...", flush=True)
+    raw_nodes, stats, healed = S.collect(args.sources)
+    print(f"  存活源 {sum(s['live'] for s in stats)}/{len(stats)}，原始节点 {len(raw_nodes)}", flush=True)
 
-    print("[2/5] 去重...", flush=True)
-    uniq = M.dedupe(ns)
-    print("  去重后 %d" % len(uniq), flush=True)
+    print("[2/6] 去重...", flush=True)
+    uniq = S.dedupe(raw_nodes)
+    print(f"  去重后 {len(uniq)}", flush=True)
 
-    print("[3/5] TCP 预筛...", flush=True)
-    alive = M.prefilter(uniq)
-    print("  TCP 可达 %d" % len(alive), flush=True)
+    print("[3/6] 协议感知预筛（跳过 UDP 协议）...", flush=True)
+    alive_pre = P.prefilter(uniq)
+    print(f"  预筛通过 {len(alive_pre)}", flush=True)
 
-    print("[4/5] sing-box 实测延迟...", flush=True)
-    measured = M.measure(alive, test_url=TEST_URL)
-    print("  测通 %d" % len(measured), flush=True)
-    if not measured:
-        raise SystemExit("没有任何节点测通，放弃更新（保留上一版）")
+    print("[4/6] sing-box 端到端验活...", flush=True)
+    verified = P.verify_liveness(alive_pre, test_url=TEST_URL)
+    print(f"  验活通过 {len(verified)}", flush=True)
+    if not verified:
+        raise SystemExit("没有任何节点验活通过，放弃更新（保留上一版）")
 
-    print("[5/5] 生成订阅...", flush=True)
-    top = measured[:args.top]
-    full = measured[:args.keep]
+    print("[5/6] 亚洲云端测速 (JP/HK/TW) + 批量 GeoIP...", flush=True)
+    regions = tuple(r.strip().upper() for r in args.asia_regions.split(",") if r.strip())
+    asia_map = P.measure_asia_rtt(verified, regions=regions, max_targets=args.asia_max_targets)
+    geo_map = P.lookup_geoip([n for n, _ in verified[:args.keep]])
+
+    records = []
+    for n, r_ms in verified[:args.keep]:
+        a_res = asia_map.get((n.server, n.port))
+        a_ms, vantage = a_res if a_res else (None, "US-Fallback")
+        records.append({
+            "node": n,
+            "runner_delay": r_ms,
+            "asia_delay": a_ms,
+            "delay": a_ms if a_ms is not None else r_ms,
+            "vantage": vantage,
+            "country": geo_map.get(n.server, "??"),
+        })
+
+    print("[6/6] 多样性筛选 + 生成订阅...", flush=True)
+    top = P.select_diverse(records, top_n=args.top)
+    full = sorted(records, key=lambda r: (r["asia_delay"] is None, r["delay"]))
     meta = write_outputs(top, full, stats, args.out, args.repo, args.branch, started, healed)
-    print("  主订阅 %d 个，最慢 %dms；全量 %d 个备查"
-          % (meta["nodes_in_subscription"], top[-1]["delay"], len(full)), flush=True)
-    print("完成，用时 %.1fs" % (time.time() - started), flush=True)
+    print(
+        f"完成：精选 {meta['nodes_in_subscription']} 个（亚洲实测 {meta['asia_measured_in_top']} 个），"
+        f"全量 {len(full)} 个，用时 {time.time() - started:.1f}s",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

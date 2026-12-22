@@ -115,14 +115,6 @@
       ]
     },
     {
-      "name": "xrayfree/free-ssr-ss-v2ray-vpn-clash",
-      "stars": 1936,
-      "platform": "github",
-      "urls": [
-        "https://raw.githubusercontent.com/xrayfree/free-ssr-ss-v2ray-vpn-clash/main/README.md"
-      ]
-    },
-    {
       "name": "Leon406/SubCrawler",
       "stars": 1585,
       "platform": "github",
@@ -198,9 +190,9 @@
       ]
     },
     {
-      "name": "gitlab:igareck/vpn-configs-for-russia",
+      "name": "igareck/vpn-configs-for-russia",
       "stars": 10139,
-      "platform": "gitlab",
+      "platform": "github",
       "urls": [
         "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
         "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt",
@@ -217,9 +209,9 @@
       ]
     },
     {
-      "name": "gitverse:faafix/AetrisVPN",
+      "name": "flaafix/AetrisVPN",
       "stars": 0,
-      "platform": "gitverse",
+      "platform": "github",
       "urls": [
         "https://raw.githubusercontent.com/flaafix/AetrisVPN/refs/heads/main/AetrisVPN.txt"
       ]
