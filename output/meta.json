@@ -1,171 +1,171 @@
 {
-  "updated_at": "2026-12-22 10:21:13 UTC",
-  "updated_unix": 1797934873,
+  "updated_at": "2026-12-22 10:40:48 UTC",
+  "updated_unix": 1797936048,
   "sources_total": 33,
   "sources_live": 32,
-  "nodes_collected": 30589,
-  "nodes_after_prefilter": 300,
-  "nodes_in_subscription": 300,
+  "nodes_collected": 30613,
+  "nodes_after_prefilter": 200,
+  "nodes_in_subscription": 200,
   "top20": [
     {
       "rank": 1,
-      "delay_ms": 442,
-      "proto": "vless",
-      "server": "147.136.86.7",
-      "port": 52014,
-      "name": "NP 🇳🇵 | @Raydikalx | 8567FA"
+      "delay_ms": 11,
+      "proto": "vmess",
+      "server": "185.230.230.8",
+      "port": 1270,
+      "name": "罗马尼亚 011 [2342d712acf95f91]"
     },
     {
       "rank": 2,
-      "delay_ms": 517,
+      "delay_ms": 11,
       "proto": "vmess",
-      "server": "82.47.148.8",
+      "server": "67.220.95.24",
       "port": 1270,
-      "name": "🇯🇵JP_130|609KB/s|A004-260618 [68830f0a160f]"
+      "name": "美国 399 [cf170d6b4a36b285]"
     },
     {
       "rank": 3,
-      "delay_ms": 565,
-      "proto": "vmess",
-      "server": "136.176.200.15",
-      "port": 11371,
-      "name": "🇯🇵JP_56|647KB/s|A004-260618 [68abc71848dd]"
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "185.230.230.18",
+      "port": 19999,
+      "name": "🇺🇸US-185.230.230.18-0154 | 211.8MB"
     },
     {
       "rank": 4,
-      "delay_ms": 574,
-      "proto": "vless",
-      "server": "147.136.86.16",
-      "port": 52014,
-      "name": "NP 🇳🇵 | @Raydikalx | 060CE4"
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "142.202.49.106",
+      "port": 19999,
+      "name": "🇺🇸US_1291|1.2MB/s|A004-260618 [0ecbc8a3e251]"
     },
     {
       "rank": 5,
-      "delay_ms": 638,
-      "proto": "hysteria2",
-      "server": "129.225.181.46",
-      "port": 8443,
-      "name": "JP 🇯🇵 | @Raydikalx | CADA5C"
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "142.202.49.103",
+      "port": 19999,
+      "name": "US 🇺🇸 | @Raydikalx | 1751B9"
     },
     {
       "rank": 6,
-      "delay_ms": 659,
-      "proto": "ss",
-      "server": "8.216.19.169",
-      "port": 5555,
-      "name": "JP 🇯🇵 | @Raydikalx | 1306E4"
+      "delay_ms": 11,
+      "proto": "vless",
+      "server": "5.161.18.186",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | A1E329"
     },
     {
       "rank": 7,
-      "delay_ms": 660,
-      "proto": "hysteria2",
-      "server": "8.211.175.236",
-      "port": 8443,
-      "name": "JP 🇯🇵 | @Raydikalx | 48AE7A"
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "185.230.230.15",
+      "port": 11371,
+      "name": "罗马尼亚 012 [c89bf3a6b167c03e]"
     },
     {
       "rank": 8,
-      "delay_ms": 669,
-      "proto": "vmess",
-      "server": "136.176.200.8",
-      "port": 1270,
-      "name": "🇯🇵JP_87|645KB/s|A004-260618 [7164ca6b751c]"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "45.86.51.18",
+      "port": 19999,
+      "name": "🇺🇸US-45.86.51.18-0168 | 197.692MB"
     },
     {
       "rank": 9,
-      "delay_ms": 674,
-      "proto": "vmess",
-      "server": "163.8.44.8",
-      "port": 1270,
-      "name": "🇯🇵JP_44|618KB/s|A001-260618 [4a4bc39bc62e]"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "142.202.49.108",
+      "port": 19999,
+      "name": "🇺🇸US_1278|550KB/s|A004-260618 [14a5bb4fdec3]"
     },
     {
       "rank": 10,
-      "delay_ms": 676,
-      "proto": "vless",
-      "server": "169.197.142.126",
-      "port": 52014,
-      "name": "🇺🇸US(AzadNet.t.me)"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "23.154.136.86",
+      "port": 19999,
+      "name": "🇺🇸US_444|1.3MB/s|A001-260618 [3166f2aef279]"
     },
     {
       "rank": 11,
-      "delay_ms": 687,
-      "proto": "vmess",
-      "server": "149.88.107.38",
-      "port": 1270,
-      "name": "SG 🇸🇬 | @Raydikalx | A687B0"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "38.107.226.111",
+      "port": 19999,
+      "name": "🇺🇸US_1393|817KB/s|M003-260806 [7bec8677771d]"
     },
     {
       "rank": 12,
-      "delay_ms": 689,
-      "proto": "vless",
-      "server": "50.3.39.43",
-      "port": 52014,
-      "name": "🇩🇪DE(AzadNet.t.me)"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "67.220.95.38",
+      "port": 19999,
+      "name": "🇺🇸US_709|1.2MB/s|F003-260618 [98667a47387c]"
     },
     {
       "rank": 13,
-      "delay_ms": 695,
-      "proto": "vmess",
-      "server": "82.47.148.6",
-      "port": 11371,
-      "name": "🇯🇵JP_129|610KB/s|A004-260618 [876a29701107]"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "172.111.38.47",
+      "port": 19999,
+      "name": "US 🇺🇸 | @Raydikalx | 580DCF"
     },
     {
       "rank": 14,
-      "delay_ms": 697,
-      "proto": "vmess",
-      "server": "168.110.63.247",
-      "port": 8081,
-      "name": "🇺🇸US(AzadNet.t.me)"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "172.111.38.72",
+      "port": 19999,
+      "name": "US 🇺🇸 | @Raydikalx | 73736F"
     },
     {
       "rank": 15,
-      "delay_ms": 703,
+      "delay_ms": 12,
       "proto": "vmess",
-      "server": "82.47.148.15",
-      "port": 11371,
-      "name": "🇯🇵JP_133|610KB/s|A004-260618 [3aba00d81d76]"
+      "server": "142.202.49.103",
+      "port": 1270,
+      "name": "US 🇺🇸 | @Raydikalx | B14EB6"
     },
     {
       "rank": 16,
-      "delay_ms": 709,
-      "proto": "hysteria2",
-      "server": "132.226.226.189",
-      "port": 50160,
-      "name": "KR 🇰🇷 | @Raydikalx | A88C94"
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "45.86.51.15",
+      "port": 11371,
+      "name": ".𖥔 ݁ ˖ִ🛸༄˖°. | [BL]"
     },
     {
       "rank": 17,
-      "delay_ms": 733,
-      "proto": "ss",
-      "server": "8.209.221.183",
-      "port": 5555,
-      "name": "برای اتصال دائمی جوین شو👑 TelegramID ⌲Express_freevpn 🪩"
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "45.86.51.6",
+      "port": 11371,
+      "name": "🇺🇸 United States, Ashburn | [BL]"
     },
     {
       "rank": 18,
-      "delay_ms": 738,
-      "proto": "hysteria2",
-      "server": "138.2.73.238",
-      "port": 50160,
-      "name": "SG 🇸🇬 | @Raydikalx | 562461"
+      "delay_ms": 13,
+      "proto": "vless",
+      "server": "47.253.226.114",
+      "port": 443,
+      "name": "United States [GH:SoliSpirit/v2ray-configs]"
     },
     {
       "rank": 19,
-      "delay_ms": 749,
-      "proto": "ss",
-      "server": "163.8.44.18",
-      "port": 19999,
-      "name": "🇯🇵JP_95|783KB/s|A004-260618 [426d84de95a5]"
+      "delay_ms": 13,
+      "proto": "vmess",
+      "server": "45.86.51.17",
+      "port": 1270,
+      "name": "捷克 003 [5eb0a937b04861d2]"
     },
     {
       "rank": 20,
-      "delay_ms": 755,
+      "delay_ms": 13,
       "proto": "vmess",
-      "server": "120.48.133.162",
-      "port": 10086,
-      "name": "CN 🇨🇳 | @Raydikalx | 609498"
+      "server": "38.86.135.159",
+      "port": 1270,
+      "name": "美国 446 [992cabe82ee3664c]"
     }
   ],
   "sources": [
@@ -286,7 +286,7 @@
       "platform": "github",
       "stars": 974,
       "live": true,
-      "nodes": 117
+      "nodes": 141
     },
     {
       "repo": "mfuu/FreeProxies",

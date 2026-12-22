@@ -1,6 +1,6 @@
 # 免费节点聚合 · 每 12 小时实测延迟排序
 
-最近更新：**2026-12-22 10:21:13 UTC**　|　订阅内节点：**300**　| 采集源：**32/33** 个可用
+最近更新：**2026-12-22 10:40:48 UTC**　|　订阅内节点：**200**　| 采集源：**32/33** 个可用
 
 聚合多个公开仓库的节点，全部经 sing-box 逐节点实测 HTTP 延迟，只保留真实可用的，按延迟升序排列。
 
@@ -8,7 +8,7 @@
 
 | 客户端 | 说明 | 链接 |
 | --- | --- | --- |
-| **Shadowrocket** | 全量（300 节点，推荐） | `shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYWxsX2Jhc2U2NC50eHQ=` |
+| **Shadowrocket** | 全量（200 节点，推荐） | `shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYWxsX2Jhc2U2NC50eHQ=` |
 | **Shadowrocket** | 仅延迟前 20 | `shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvdG9wMjBfYmFzZTY0LnR4dA==` |
 | **Clash / Mihomo** | 全量 YAML | `clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fclash.yaml` |
 | **Clash / Mihomo** | 仅延迟前 20 | `clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Ftop20_clash.yaml` |
@@ -28,26 +28,26 @@ jsDelivr 加速 : https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/out
 
 | # | 延迟 | 协议 | 地址 | 地区提示 |
 | --- | --- | --- | --- | --- |
-| 1 | 442 ms | vless | `147.136.86.7:52014` | NP 🇳🇵 / @Raydikalx / 856 |
-| 2 | 517 ms | vmess | `82.47.148.8:1270` | 🇯🇵JP_130/609KB/s/A004-26 |
-| 3 | 565 ms | vmess | `136.176.200.15:11371` | 🇯🇵JP_56/647KB/s/A004-260 |
-| 4 | 574 ms | vless | `147.136.86.16:52014` | NP 🇳🇵 / @Raydikalx / 060 |
-| 5 | 638 ms | hysteria2 | `129.225.181.46:8443` | JP 🇯🇵 / @Raydikalx / CAD |
-| 6 | 659 ms | ss | `8.216.19.169:5555` | JP 🇯🇵 / @Raydikalx / 130 |
-| 7 | 660 ms | hysteria2 | `8.211.175.236:8443` | JP 🇯🇵 / @Raydikalx / 48A |
-| 8 | 669 ms | vmess | `136.176.200.8:1270` | 🇯🇵JP_87/645KB/s/A004-260 |
-| 9 | 674 ms | vmess | `163.8.44.8:1270` | 🇯🇵JP_44/618KB/s/A001-260 |
-| 10 | 676 ms | vless | `169.197.142.126:52014` | 🇺🇸US(AzadNet.t.me) |
-| 11 | 687 ms | vmess | `149.88.107.38:1270` | SG 🇸🇬 / @Raydikalx / A68 |
-| 12 | 689 ms | vless | `50.3.39.43:52014` | 🇩🇪DE(AzadNet.t.me) |
-| 13 | 695 ms | vmess | `82.47.148.6:11371` | 🇯🇵JP_129/610KB/s/A004-26 |
-| 14 | 697 ms | vmess | `168.110.63.247:8081` | 🇺🇸US(AzadNet.t.me) |
-| 15 | 703 ms | vmess | `82.47.148.15:11371` | 🇯🇵JP_133/610KB/s/A004-26 |
-| 16 | 709 ms | hysteria2 | `132.226.226.189:50160` | KR 🇰🇷 / @Raydikalx / A88 |
-| 17 | 733 ms | ss | `8.209.221.183:5555` | برای اتصال دائمی جوین شو |
-| 18 | 738 ms | hysteria2 | `138.2.73.238:50160` | SG 🇸🇬 / @Raydikalx / 562 |
-| 19 | 749 ms | ss | `163.8.44.18:19999` | 🇯🇵JP_95/783KB/s/A004-260 |
-| 20 | 755 ms | vmess | `120.48.133.162:10086` | CN 🇨🇳 / @Raydikalx / 609 |
+| 1 | 11 ms | vmess | `185.230.230.8:1270` | 罗马尼亚 011 [2342d712acf95f |
+| 2 | 11 ms | vmess | `67.220.95.24:1270` | 美国 399 [cf170d6b4a36b285 |
+| 3 | 11 ms | ss | `185.230.230.18:19999` | 🇺🇸US-185.230.230.18-0154 |
+| 4 | 11 ms | ss | `142.202.49.106:19999` | 🇺🇸US_1291/1.2MB/s/A004-2 |
+| 5 | 11 ms | ss | `142.202.49.103:19999` | US 🇺🇸 / @Raydikalx / 175 |
+| 6 | 11 ms | vless | `5.161.18.186:443` | US 🇺🇸 / @Raydikalx / A1E |
+| 7 | 12 ms | vmess | `185.230.230.15:11371` | 罗马尼亚 012 [c89bf3a6b167c0 |
+| 8 | 12 ms | ss | `45.86.51.18:19999` | 🇺🇸US-45.86.51.18-0168 /  |
+| 9 | 12 ms | ss | `142.202.49.108:19999` | 🇺🇸US_1278/550KB/s/A004-2 |
+| 10 | 12 ms | ss | `23.154.136.86:19999` | 🇺🇸US_444/1.3MB/s/A001-26 |
+| 11 | 12 ms | ss | `38.107.226.111:19999` | 🇺🇸US_1393/817KB/s/M003-2 |
+| 12 | 12 ms | ss | `67.220.95.38:19999` | 🇺🇸US_709/1.2MB/s/F003-26 |
+| 13 | 12 ms | ss | `172.111.38.47:19999` | US 🇺🇸 / @Raydikalx / 580 |
+| 14 | 12 ms | ss | `172.111.38.72:19999` | US 🇺🇸 / @Raydikalx / 737 |
+| 15 | 12 ms | vmess | `142.202.49.103:1270` | US 🇺🇸 / @Raydikalx / B14 |
+| 16 | 12 ms | vmess | `45.86.51.15:11371` | .𖥔 ݁ ˖ִ🛸༄˖°. / [BL] |
+| 17 | 12 ms | vmess | `45.86.51.6:11371` | 🇺🇸 United States, Ashbur |
+| 18 | 13 ms | vless | `47.253.226.114:443` | United States [GH:SoliSp |
+| 19 | 13 ms | vmess | `45.86.51.17:1270` | 捷克 003 [5eb0a937b04861d2 |
+| 20 | 13 ms | vmess | `38.86.135.159:1270` | 美国 446 [992cabe82ee3664c |
 
 ## 数据来源（GitHub 高星仓库优先）
 
@@ -73,7 +73,7 @@ jsDelivr 加速 : https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/out
 | xrayfree/free-ssr-ss-v2ray-vpn-clash | 1936 | github | 不可用 |
 | Leon406/SubCrawler | 1585 | github | 339 |
 | 0xRadikal/Free-v2ray-Configs | 1021 | github | 3000 |
-| roosterkid/openproxylist | 974 | github | 117 |
+| roosterkid/openproxylist | 974 | github | 141 |
 | mfuu/FreeProxies | 939 | github | 431 |
 | Ruk1ng001/freeSub | 849 | github | 283 |
 | ts-sf/fly | 723 | github | 200 |
