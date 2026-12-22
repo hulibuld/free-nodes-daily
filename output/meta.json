@@ -1,70 +1,85 @@
 {
-  "updated_at": "2026-12-22 10:40:48 UTC",
-  "updated_unix": 1797936048,
+  "updated_at": "2026-12-22 11:23:31 UTC",
+  "updated_unix": 1797938611,
+  "nodes_in_subscription": 20,
+  "nodes_measured_total": 300,
   "sources_total": 33,
   "sources_live": 32,
-  "nodes_collected": 30613,
-  "nodes_after_prefilter": 200,
-  "nodes_in_subscription": 200,
-  "top20": [
+  "top": [
     {
       "rank": 1,
-      "delay_ms": 11,
-      "proto": "vmess",
-      "server": "185.230.230.8",
-      "port": 1270,
-      "name": "罗马尼亚 011 [2342d712acf95f91]"
+      "delay_ms": 10,
+      "proto": "ss",
+      "server": "67.220.95.169",
+      "port": 19999,
+      "name": "🇺🇸US_1341|1.2MB/s|A004-260618 [b55fbcc6ff60]"
     },
     {
       "rank": 2,
-      "delay_ms": 11,
-      "proto": "vmess",
-      "server": "67.220.95.24",
-      "port": 1270,
-      "name": "美国 399 [cf170d6b4a36b285]"
+      "delay_ms": 10,
+      "proto": "ss",
+      "server": "38.107.226.88",
+      "port": 19999,
+      "name": "🇺🇸US_288|1.2MB/s|A004-260618 [c59b56d661d9]"
     },
     {
       "rank": 3,
-      "delay_ms": 11,
-      "proto": "ss",
-      "server": "185.230.230.18",
-      "port": 19999,
-      "name": "🇺🇸US-185.230.230.18-0154 | 211.8MB"
-    },
-    {
-      "rank": 4,
-      "delay_ms": 11,
-      "proto": "ss",
-      "server": "142.202.49.106",
-      "port": 19999,
-      "name": "🇺🇸US_1291|1.2MB/s|A004-260618 [0ecbc8a3e251]"
-    },
-    {
-      "rank": 5,
-      "delay_ms": 11,
-      "proto": "ss",
-      "server": "142.202.49.103",
-      "port": 19999,
-      "name": "US 🇺🇸 | @Raydikalx | 1751B9"
-    },
-    {
-      "rank": 6,
-      "delay_ms": 11,
+      "delay_ms": 10,
       "proto": "vless",
       "server": "5.161.18.186",
       "port": 443,
       "name": "US 🇺🇸 | @Raydikalx | A1E329"
     },
     {
-      "rank": 7,
-      "delay_ms": 12,
+      "rank": 4,
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "142.202.49.69",
+      "port": 19999,
+      "name": "🇺🇸US_1799|1.0MB/s|A004-260618 [66e70defeee1]"
+    },
+    {
+      "rank": 5,
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "172.111.38.71",
+      "port": 19999,
+      "name": "🇺🇸US_734|788KB/s|F003-260618 [8ae4765abc9b]"
+    },
+    {
+      "rank": 6,
+      "delay_ms": 11,
       "proto": "vmess",
-      "server": "185.230.230.15",
+      "server": "45.86.51.15",
       "port": 11371,
-      "name": "罗马尼亚 012 [c89bf3a6b167c03e]"
+      "name": "🇺🇸US_1894|1.0MB/s|A001-260618 [a25c206262f0]"
+    },
+    {
+      "rank": 7,
+      "delay_ms": 11,
+      "proto": "vmess",
+      "server": "142.202.49.106",
+      "port": 11371,
+      "name": "🇺🇸US_1569|1.0MB/s|M003-260806 [a3bf38a24c33]"
     },
     {
       "rank": 8,
+      "delay_ms": 11,
+      "proto": "ss",
+      "server": "38.107.226.242",
+      "port": 19999,
+      "name": "🇺🇸US_1302|1.1MB/s|A004-260618 [e542962eacb7]"
+    },
+    {
+      "rank": 9,
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "45.86.51.17",
+      "port": 1270,
+      "name": "捷克 003 [5eb0a937b04861d2]"
+    },
+    {
+      "rank": 10,
       "delay_ms": 12,
       "proto": "ss",
       "server": "45.86.51.18",
@@ -72,100 +87,84 @@
       "name": "🇺🇸US-45.86.51.18-0168 | 197.692MB"
     },
     {
-      "rank": 9,
-      "delay_ms": 12,
-      "proto": "ss",
-      "server": "142.202.49.108",
-      "port": 19999,
-      "name": "🇺🇸US_1278|550KB/s|A004-260618 [14a5bb4fdec3]"
-    },
-    {
-      "rank": 10,
-      "delay_ms": 12,
-      "proto": "ss",
-      "server": "23.154.136.86",
-      "port": 19999,
-      "name": "🇺🇸US_444|1.3MB/s|A001-260618 [3166f2aef279]"
-    },
-    {
       "rank": 11,
       "delay_ms": 12,
-      "proto": "ss",
-      "server": "38.107.226.111",
-      "port": 19999,
-      "name": "🇺🇸US_1393|817KB/s|M003-260806 [7bec8677771d]"
+      "proto": "vmess",
+      "server": "185.230.230.6",
+      "port": 11371,
+      "name": "🇺🇸 美国 | USA 12"
     },
     {
       "rank": 12,
       "delay_ms": 12,
       "proto": "ss",
-      "server": "67.220.95.38",
+      "server": "142.202.49.105",
       "port": 19999,
-      "name": "🇺🇸US_709|1.2MB/s|F003-260618 [98667a47387c]"
+      "name": "🇺🇸US_1338|1.2MB/s|A004-260618 [18463d7999e7]"
     },
     {
       "rank": 13,
       "delay_ms": 12,
       "proto": "ss",
-      "server": "172.111.38.47",
+      "server": "38.107.226.37",
       "port": 19999,
-      "name": "US 🇺🇸 | @Raydikalx | 580DCF"
+      "name": "🇺🇸US_632|1.3MB/s|A004-260618 [42e73a84a6ee]"
     },
     {
       "rank": 14,
       "delay_ms": 12,
       "proto": "ss",
-      "server": "172.111.38.72",
+      "server": "23.154.136.113",
       "port": 19999,
-      "name": "US 🇺🇸 | @Raydikalx | 73736F"
+      "name": "🇺🇸US_1576|1.2MB/s|P002-260618 [6314d4ac418f]"
     },
     {
       "rank": 15,
       "delay_ms": 12,
-      "proto": "vmess",
-      "server": "142.202.49.103",
-      "port": 1270,
-      "name": "US 🇺🇸 | @Raydikalx | B14EB6"
+      "proto": "ss",
+      "server": "172.111.38.47",
+      "port": 19999,
+      "name": "🇺🇸US_1682|1.1MB/s|A001-260618 [644561da8a75]"
     },
     {
       "rank": 16,
       "delay_ms": 12,
-      "proto": "vmess",
-      "server": "45.86.51.15",
-      "port": 11371,
-      "name": ".𖥔 ݁ ˖ִ🛸༄˖°. | [BL]"
+      "proto": "ss",
+      "server": "216.106.176.123",
+      "port": 19999,
+      "name": "🇺🇸US_747|1.2MB/s|F003-260618 [69cd6dfdf759]"
     },
     {
       "rank": 17,
       "delay_ms": 12,
-      "proto": "vmess",
-      "server": "45.86.51.6",
-      "port": 11371,
-      "name": "🇺🇸 United States, Ashburn | [BL]"
+      "proto": "ss",
+      "server": "172.111.38.114",
+      "port": 19999,
+      "name": "🇺🇸US_743|1.2MB/s|F003-260618 [7c6b5b840590]"
     },
     {
       "rank": 18,
-      "delay_ms": 13,
-      "proto": "vless",
-      "server": "47.253.226.114",
-      "port": 443,
-      "name": "United States [GH:SoliSpirit/v2ray-configs]"
+      "delay_ms": 12,
+      "proto": "vmess",
+      "server": "142.202.49.103",
+      "port": 1270,
+      "name": "🇺🇸US_1567|1.0MB/s|M003-260806 [9211d6965268]"
     },
     {
       "rank": 19,
-      "delay_ms": 13,
+      "delay_ms": 12,
       "proto": "vmess",
-      "server": "45.86.51.17",
+      "server": "67.220.95.246",
       "port": 1270,
-      "name": "捷克 003 [5eb0a937b04861d2]"
+      "name": "🇺🇸US_1510|1.1MB/s|A004-260618 [a7e590584cee]"
     },
     {
       "rank": 20,
-      "delay_ms": 13,
-      "proto": "vmess",
-      "server": "38.86.135.159",
-      "port": 1270,
-      "name": "美国 446 [992cabe82ee3664c]"
+      "delay_ms": 12,
+      "proto": "ss",
+      "server": "172.111.38.161",
+      "port": 19999,
+      "name": "🇺🇸US_767|1.2MB/s|F003-260618 [ebdc348dc166]"
     }
   ],
   "sources": [
@@ -237,7 +236,7 @@
       "platform": "github",
       "stars": 3587,
       "live": true,
-      "nodes": 3050
+      "nodes": 2914
     },
     {
       "repo": "barry-far/V2ray-Config",
@@ -286,7 +285,7 @@
       "platform": "github",
       "stars": 974,
       "live": true,
-      "nodes": 141
+      "nodes": 142
     },
     {
       "repo": "mfuu/FreeProxies",
@@ -370,7 +369,7 @@
       "platform": "github",
       "stars": 3087,
       "live": true,
-      "nodes": 76
+      "nodes": 66
     },
     {
       "repo": "github:AmazingCoderA/PypsCFG",
@@ -402,40 +401,33 @@
     }
   ],
   "links": {
-    "clash_yaml": {
+    "clash": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/clash.yaml",
       "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/clash.yaml",
       "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvY2xhc2gueWFtbA==",
       "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fclash.yaml",
       "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fclash.yaml"
     },
-    "clash_top20": {
-      "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/top20_clash.yaml",
-      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/top20_clash.yaml",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvdG9wMjBfY2xhc2gueWFtbA==",
-      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Ftop20_clash.yaml",
-      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Ftop20_clash.yaml"
+    "base64": {
+      "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/base64.txt",
+      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/base64.txt",
+      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYmFzZTY0LnR4dA==",
+      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fbase64.txt",
+      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fbase64.txt"
     },
-    "singbox_json": {
+    "singbox": {
       "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/singbox.json",
       "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/singbox.json",
       "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvc2luZ2JveC5qc29u",
       "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fsingbox.json",
       "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fsingbox.json"
     },
-    "v2ray_base64": {
-      "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/all_base64.txt",
-      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/all_base64.txt",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYWxsX2Jhc2U2NC50eHQ=",
-      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Fall_base64.txt",
-      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Fall_base64.txt"
-    },
-    "top20_base64": {
-      "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/top20_base64.txt",
-      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/top20_base64.txt",
-      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvdG9wMjBfYmFzZTY0LnR4dA==",
-      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Ftop20_base64.txt",
-      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Ftop20_base64.txt"
+    "full_clash": {
+      "raw": "https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/full_clash.yaml",
+      "jsdelivr": "https://cdn.jsdelivr.net/gh/hulibuld/free-nodes-daily@main/output/full_clash.yaml",
+      "shadowrocket": "shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvZnVsbF9jbGFzaC55YW1s",
+      "clash": "clash://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhulibuld%2Ffree-nodes-daily%2Fmain%2Foutput%2Ffull_clash.yaml",
+      "clash_jsdelivr": "clash://install-config?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fhulibuld%2Ffree-nodes-daily%40main%2Foutput%2Ffull_clash.yaml"
     }
   }
 }

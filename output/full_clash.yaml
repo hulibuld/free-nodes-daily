@@ -1,0 +1,2955 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: "127.0.0.1:9090"
+dns:
+  enable: true
+  ipv6: false
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+proxies:
+  - name: "01 | 10ms | 67.220.95.169:19999 | ss"
+    server: 67.220.95.169
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "02 | 10ms | 38.107.226.88:19999 | ss"
+    server: 38.107.226.88
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "03 | 10ms | 5.161.18.186:443 | vless"
+    server: 5.161.18.186
+    port: 443
+    type: vless
+    uuid: 3c86ce8d-764e-4268-8271-2b6315919a4c
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: www.ya.ru
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M
+      short-id: 82ac653a007b1ae8
+  - name: "04 | 11ms | 142.202.49.69:19999 | ss"
+    server: 142.202.49.69
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "05 | 11ms | 172.111.38.71:19999 | ss"
+    server: 172.111.38.71
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "06 | 11ms | 45.86.51.15:11371 | vmess"
+    server: 45.86.51.15
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "07 | 11ms | 142.202.49.106:11371 | vmess"
+    server: 142.202.49.106
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "08 | 11ms | 38.107.226.242:19999 | ss"
+    server: 38.107.226.242
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "09 | 12ms | 45.86.51.17:1270 | vmess"
+    server: 45.86.51.17
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 45.86.51.17
+    skip-cert-verify: true
+  - name: "10 | 12ms | 45.86.51.18:19999 | ss"
+    server: 45.86.51.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "11 | 12ms | 185.230.230.6:11371 | vmess"
+    server: 185.230.230.6
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "12 | 12ms | 142.202.49.105:19999 | ss"
+    server: 142.202.49.105
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "13 | 12ms | 38.107.226.37:19999 | ss"
+    server: 38.107.226.37
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "14 | 12ms | 23.154.136.113:19999 | ss"
+    server: 23.154.136.113
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "15 | 12ms | 172.111.38.47:19999 | ss"
+    server: 172.111.38.47
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "16 | 12ms | 216.106.176.123:19999 | ss"
+    server: 216.106.176.123
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "17 | 12ms | 172.111.38.114:19999 | ss"
+    server: 172.111.38.114
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "18 | 12ms | 142.202.49.103:1270 | vmess"
+    server: 142.202.49.103
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "19 | 12ms | 67.220.95.246:1270 | vmess"
+    server: 67.220.95.246
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "20 | 12ms | 172.111.38.161:19999 | ss"
+    server: 172.111.38.161
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "21 | 12ms | 66.163.122.95:19999 | ss"
+    server: 66.163.122.95
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "22 | 12ms | 172.111.38.72:19999 | ss"
+    server: 172.111.38.72
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "23 | 12ms | 23.154.136.45:19999 | ss"
+    server: 23.154.136.45
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "24 | 12ms | 67.220.95.227:19999 | ss"
+    server: 67.220.95.227
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "25 | 12ms | 172.111.38.133:19999 | ss"
+    server: 172.111.38.133
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "26 | 12ms | 67.220.95.205:52014 | vless"
+    server: 67.220.95.205
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: cloudflare.com
+    client-fingerprint: random
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+  - name: "27 | 13ms | 185.230.230.18:19999 | ss"
+    server: 185.230.230.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "28 | 13ms | 23.154.136.130:19999 | ss"
+    server: 23.154.136.130
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "29 | 13ms | 172.111.38.237:19999 | ss"
+    server: 172.111.38.237
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "30 | 13ms | 172.111.38.61:19999 | ss"
+    server: 172.111.38.61
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "31 | 13ms | 172.111.38.129:19999 | ss"
+    server: 172.111.38.129
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "32 | 13ms | 142.202.49.107:19999 | ss"
+    server: 142.202.49.107
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "33 | 13ms | 38.86.135.183:19999 | ss"
+    server: 38.86.135.183
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "34 | 13ms | 67.220.95.38:19999 | ss"
+    server: 67.220.95.38
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "35 | 13ms | 172.111.38.48:19999 | ss"
+    server: 172.111.38.48
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "36 | 13ms | 172.111.38.94:19999 | ss"
+    server: 172.111.38.94
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "37 | 13ms | 23.154.136.22:19999 | ss"
+    server: 23.154.136.22
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "38 | 13ms | 67.220.95.130:19999 | ss"
+    server: 67.220.95.130
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "39 | 13ms | 45.86.51.6:11371 | vmess"
+    server: 45.86.51.6
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "40 | 14ms | 185.230.230.15:11371 | vmess"
+    server: 185.230.230.15
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 185.230.230.15
+    skip-cert-verify: true
+  - name: "41 | 14ms | 38.86.135.159:1270 | vmess"
+    server: 38.86.135.159
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 38.86.135.159
+    skip-cert-verify: true
+  - name: "42 | 14ms | 142.202.49.108:19999 | ss"
+    server: 142.202.49.108
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "43 | 14ms | 38.107.226.5:1270 | vmess"
+    server: 38.107.226.5
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "44 | 14ms | 38.107.226.107:19999 | ss"
+    server: 38.107.226.107
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "45 | 14ms | 38.107.226.154:1270 | vmess"
+    server: 38.107.226.154
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "46 | 14ms | 172.111.38.112:19999 | ss"
+    server: 172.111.38.112
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "47 | 14ms | 172.111.38.211:19999 | ss"
+    server: 172.111.38.211
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "48 | 14ms | 172.111.38.45:19999 | ss"
+    server: 172.111.38.45
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "49 | 14ms | 172.111.38.151:19999 | ss"
+    server: 172.111.38.151
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "50 | 14ms | 172.111.38.143:19999 | ss"
+    server: 172.111.38.143
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "51 | 14ms | 172.111.38.206:19999 | ss"
+    server: 172.111.38.206
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "52 | 14ms | 38.107.226.173:19999 | ss"
+    server: 38.107.226.173
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "53 | 14ms | 38.107.226.11:19999 | ss"
+    server: 38.107.226.11
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "54 | 14ms | 38.107.226.194:19999 | ss"
+    server: 38.107.226.194
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "55 | 14ms | 172.111.38.130:19999 | ss"
+    server: 172.111.38.130
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "56 | 15ms | 47.253.226.114:443 | vless"
+    server: 47.253.226.114
+    port: 443
+    type: vless
+    uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: www.cloudflare.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
+      short-id: ""
+  - name: "57 | 15ms | 216.106.176.197:19999 | ss"
+    server: 216.106.176.197
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "58 | 15ms | 142.202.49.98:19999 | ss"
+    server: 142.202.49.98
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "59 | 15ms | 142.202.49.106:19999 | ss"
+    server: 142.202.49.106
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "60 | 15ms | 142.202.49.109:19999 | ss"
+    server: 142.202.49.109
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "61 | 15ms | 172.111.38.69:19999 | ss"
+    server: 172.111.38.69
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "62 | 15ms | 38.86.135.127:19999 | ss"
+    server: 38.86.135.127
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "63 | 15ms | 23.154.136.231:19999 | ss"
+    server: 23.154.136.231
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "64 | 15ms | 38.107.226.140:19999 | ss"
+    server: 38.107.226.140
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "65 | 15ms | 142.202.49.80:19999 | ss"
+    server: 142.202.49.80
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "66 | 15ms | 67.220.95.143:19999 | ss"
+    server: 67.220.95.143
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "67 | 15ms | 172.111.38.196:11371 | vmess"
+    server: 172.111.38.196
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "68 | 15ms | 67.220.95.127:19999 | ss"
+    server: 67.220.95.127
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "69 | 15ms | 67.220.95.205:11371 | vmess"
+    server: 67.220.95.205
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    client-fingerprint: chrome
+  - name: "70 | 16ms | 185.230.230.8:1270 | vmess"
+    server: 185.230.230.8
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 185.230.230.8
+    skip-cert-verify: true
+  - name: "71 | 16ms | 67.220.95.3:18000 | vmess"
+    server: 67.220.95.3
+    port: 18000
+    type: vmess
+    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+    alterId: 0
+    cipher: aes-128-gcm
+    udp: true
+  - name: "72 | 16ms | 38.107.226.17:1270 | vmess"
+    server: 38.107.226.17
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 38.107.226.17
+    skip-cert-verify: true
+  - name: "73 | 16ms | 172.111.38.241:19999 | ss"
+    server: 172.111.38.241
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "74 | 16ms | 38.107.226.205:1270 | vmess"
+    server: 38.107.226.205
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "75 | 16ms | 142.202.49.105:1270 | vmess"
+    server: 142.202.49.105
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "76 | 16ms | 142.202.49.69:1270 | vmess"
+    server: 142.202.49.69
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "77 | 16ms | 38.107.226.17:19999 | ss"
+    server: 38.107.226.17
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "78 | 16ms | 23.154.136.167:19999 | ss"
+    server: 23.154.136.167
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "79 | 16ms | 66.163.122.94:19999 | ss"
+    server: 66.163.122.94
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "80 | 16ms | 40.160.12.168:11371 | vmess"
+    server: 40.160.12.168
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "81 | 16ms | 216.106.176.109:19999 | ss"
+    server: 216.106.176.109
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "82 | 16ms | 172.111.38.55:19999 | ss"
+    server: 172.111.38.55
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "83 | 16ms | 23.154.136.57:19999 | ss"
+    server: 23.154.136.57
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "84 | 17ms | 67.220.95.24:1270 | vmess"
+    server: 67.220.95.24
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 67.220.95.24
+    skip-cert-verify: true
+  - name: "85 | 17ms | 172.111.38.93:19999 | ss"
+    server: 172.111.38.93
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "86 | 17ms | 38.107.226.124:19999 | ss"
+    server: 38.107.226.124
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "87 | 17ms | 172.111.38.103:19999 | ss"
+    server: 172.111.38.103
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "88 | 17ms | 172.111.38.246:1270 | vmess"
+    server: 172.111.38.246
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "89 | 17ms | 38.107.226.111:19999 | ss"
+    server: 38.107.226.111
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "90 | 17ms | 23.154.136.42:19999 | ss"
+    server: 23.154.136.42
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "91 | 17ms | 38.86.135.112:19999 | ss"
+    server: 38.86.135.112
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "92 | 17ms | 38.86.135.243:19999 | ss"
+    server: 38.86.135.243
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "93 | 17ms | 40.160.86.43:8388 | ss"
+    server: 40.160.86.43
+    port: 8388
+    type: ss
+    cipher: aes-256-gcm
+    password: "itzvpn@321"
+    udp: true
+  - name: "94 | 17ms | 172.111.38.170:19999 | ss"
+    server: 172.111.38.170
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "95 | 17ms | 142.202.49.103:19999 | ss"
+    server: 142.202.49.103
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "96 | 18ms | 38.107.226.45:19999 | ss"
+    server: 38.107.226.45
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "97 | 18ms | 172.111.38.55:1270 | vmess"
+    server: 172.111.38.55
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "98 | 18ms | 23.154.136.13:19999 | ss"
+    server: 23.154.136.13
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "99 | 19ms | 23.154.136.117:19999 | ss"
+    server: 23.154.136.117
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "100 | 19ms | 38.107.226.46:19999 | ss"
+    server: 38.107.226.46
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "101 | 19ms | 38.86.135.96:19999 | ss"
+    server: 38.86.135.96
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "102 | 19ms | 172.111.38.157:19999 | ss"
+    server: 172.111.38.157
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "103 | 20ms | 67.220.95.49:1270 | vmess"
+    server: 67.220.95.49
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "104 | 20ms | 38.107.226.39:19999 | ss"
+    server: 38.107.226.39
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "105 | 20ms | 142.202.49.94:19999 | ss"
+    server: 142.202.49.94
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "106 | 21ms | 38.107.226.133:19999 | ss"
+    server: 38.107.226.133
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "107 | 21ms | 23.154.136.86:19999 | ss"
+    server: 23.154.136.86
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "108 | 22ms | 15.204.247.244:443 | ss"
+    server: 15.204.247.244
+    port: 443
+    type: ss
+    cipher: aes-256-gcm
+    password: pKEW8JPByTVTLtM
+    udp: true
+  - name: "109 | 22ms | 108.181.133.138:443 | ss"
+    server: 108.181.133.138
+    port: 443
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: H12pAAJYL
+    udp: true
+  - name: "110 | 23ms | 38.86.135.113:19999 | ss"
+    server: 38.86.135.113
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "111 | 23ms | 38.86.135.125:1270 | vmess"
+    server: 38.86.135.125
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    client-fingerprint: chrome
+  - name: "112 | 24ms | 15.204.247.244:4444 | ss"
+    server: 15.204.247.244
+    port: 4444
+    type: ss
+    cipher: aes-256-gcm
+    password: pKEW8JPByTVTLtM
+    udp: true
+  - name: "113 | 24ms | 67.220.95.70:19999 | ss"
+    server: 67.220.95.70
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "114 | 25ms | 185.155.103.9:19999 | ss"
+    server: 185.155.103.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "115 | 25ms | 172.111.38.68:19999 | ss"
+    server: 172.111.38.68
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "116 | 26ms | 66.163.123.120:19999 | ss"
+    server: 66.163.123.120
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "117 | 26ms | 142.202.48.98:1270 | vmess"
+    server: 142.202.48.98
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "118 | 26ms | 135.148.42.13:8388 | ss"
+    server: 135.148.42.13
+    port: 8388
+    type: ss
+    cipher: aes-256-gcm
+    password: "itzvpn@321"
+    udp: true
+  - name: "119 | 26ms | 216.152.149.158:19999 | ss"
+    server: 216.152.149.158
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "120 | 26ms | 216.106.176.239:19999 | ss"
+    server: 216.106.176.239
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "121 | 26ms | 38.91.101.242:19999 | ss"
+    server: 38.91.101.242
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "122 | 26ms | 67.220.85.84:19999 | ss"
+    server: 67.220.85.84
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "123 | 26ms | 169.197.141.96:19999 | ss"
+    server: 169.197.141.96
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "124 | 27ms | 185.155.103.209:19999 | ss"
+    server: 185.155.103.209
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "125 | 27ms | 169.197.141.32:19999 | ss"
+    server: 169.197.141.32
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "126 | 27ms | 38.86.135.35:19999 | ss"
+    server: 38.86.135.35
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "127 | 27ms | 169.197.141.139:19999 | ss"
+    server: 169.197.141.139
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "128 | 27ms | 169.197.141.169:11371 | vmess"
+    server: 169.197.141.169
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "129 | 27ms | 169.197.141.57:19999 | ss"
+    server: 169.197.141.57
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "130 | 27ms | 38.91.100.162:19999 | ss"
+    server: 38.91.100.162
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "131 | 27ms | 169.197.141.213:19999 | ss"
+    server: 169.197.141.213
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "132 | 27ms | 169.197.141.183:19999 | ss"
+    server: 169.197.141.183
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "133 | 27ms | 176.116.33.15:11371 | vmess"
+    server: 176.116.33.15
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "134 | 27ms | 38.91.101.25:19999 | ss"
+    server: 38.91.101.25
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "135 | 27ms | 169.197.141.104:19999 | ss"
+    server: 169.197.141.104
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "136 | 27ms | 142.202.48.23:19999 | ss"
+    server: 142.202.48.23
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "137 | 27ms | 169.197.141.214:19999 | ss"
+    server: 169.197.141.214
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "138 | 27ms | 38.91.101.189:19999 | ss"
+    server: 38.91.101.189
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "139 | 28ms | 185.155.103.6:11371 | vmess"
+    server: 185.155.103.6
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 185.155.103.6
+    skip-cert-verify: true
+  - name: "140 | 28ms | 169.197.141.74:19999 | ss"
+    server: 169.197.141.74
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "141 | 28ms | 193.151.163.9:19999 | ss"
+    server: 193.151.163.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "142 | 28ms | 169.197.141.129:19999 | ss"
+    server: 169.197.141.129
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "143 | 28ms | 67.220.85.45:19999 | ss"
+    server: 67.220.85.45
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "144 | 28ms | 169.197.141.130:19999 | ss"
+    server: 169.197.141.130
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "145 | 28ms | 15.204.246.108:8881 | ss"
+    server: 15.204.246.108
+    port: 8881
+    type: ss
+    cipher: aes-256-gcm
+    password: kDWvXYZoTBcGkC4
+    udp: true
+  - name: "146 | 28ms | 38.91.101.238:19999 | ss"
+    server: 38.91.101.238
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "147 | 28ms | 176.116.33.9:19999 | ss"
+    server: 176.116.33.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "148 | 28ms | 38.91.101.177:19999 | ss"
+    server: 38.91.101.177
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "149 | 28ms | 38.86.135.125:19999 | ss"
+    server: 38.86.135.125
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "150 | 28ms | 38.99.82.48:19999 | ss"
+    server: 38.99.82.48
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "151 | 28ms | 138.197.89.234:28960 | ss"
+    server: 138.197.89.234
+    port: 28960
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: DZRy4Q3QH0jUGfKFl2jDCZ
+    udp: true
+  - name: "152 | 28ms | 151.245.168.3:11371 | vmess"
+    server: 151.245.168.3
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "153 | 28ms | 38.91.100.21:19999 | ss"
+    server: 38.91.100.21
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "154 | 28ms | 38.107.226.144:1270 | vmess"
+    server: 38.107.226.144
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "155 | 28ms | 38.91.100.39:19999 | ss"
+    server: 38.91.100.39
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "156 | 28ms | 169.197.141.182:19999 | ss"
+    server: 169.197.141.182
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "157 | 28ms | 38.91.100.224:19999 | ss"
+    server: 38.91.100.224
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "158 | 28ms | 167.17.69.247:19999 | ss"
+    server: 167.17.69.247
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "159 | 28ms | 38.91.101.201:19999 | ss"
+    server: 38.91.101.201
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "160 | 28ms | 38.91.101.98:19999 | ss"
+    server: 38.91.101.98
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "161 | 29ms | 45.144.112.55:443 | vless"
+    server: 45.144.112.55
+    port: 443
+    type: vless
+    uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: yahoo.com
+    reality-opts:
+      public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+      short-id: c39cc7310a
+  - name: "162 | 29ms | 159.89.87.21:28190 | vless"
+    server: 159.89.87.21
+    port: 28190
+    type: vless
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: aws.amazon.com
+    alpn:
+      - networld_vpn-channel
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+      short-id: ""
+  - name: "163 | 29ms | 173.232.186.24:11371 | vmess"
+    server: 173.232.186.24
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 173.232.186.24
+    skip-cert-verify: true
+  - name: "164 | 29ms | 216.152.149.176:19999 | ss"
+    server: 216.152.149.176
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "165 | 29ms | 38.91.100.67:19999 | ss"
+    server: 38.91.100.67
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "166 | 29ms | 38.91.100.110:19999 | ss"
+    server: 38.91.100.110
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "167 | 29ms | 38.99.82.160:19999 | ss"
+    server: 38.99.82.160
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "168 | 29ms | 173.232.186.9:19999 | ss"
+    server: 173.232.186.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "169 | 29ms | 38.91.101.116:19999 | ss"
+    server: 38.91.101.116
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "170 | 29ms | 38.91.101.4:19999 | ss"
+    server: 38.91.101.4
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "171 | 29ms | 38.91.100.114:19999 | ss"
+    server: 38.91.100.114
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "172 | 29ms | 169.197.141.126:19999 | ss"
+    server: 169.197.141.126
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "173 | 29ms | 216.106.183.140:19999 | ss"
+    server: 216.106.183.140
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "174 | 29ms | 38.91.100.144:19999 | ss"
+    server: 38.91.100.144
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "175 | 29ms | 67.220.85.175:19999 | ss"
+    server: 67.220.85.175
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "176 | 29ms | 176.116.33.18:19999 | ss"
+    server: 176.116.33.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "177 | 29ms | 142.202.48.64:19999 | ss"
+    server: 142.202.48.64
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "178 | 29ms | 38.91.100.16:1270 | vmess"
+    server: 38.91.100.16
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "179 | 29ms | 173.232.186.27:19999 | ss"
+    server: 173.232.186.27
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "180 | 29ms | 167.17.69.217:19999 | ss"
+    server: 167.17.69.217
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "181 | 29ms | 169.197.141.218:19999 | ss"
+    server: 169.197.141.218
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "182 | 29ms | 142.202.48.52:19999 | ss"
+    server: 142.202.48.52
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "183 | 29ms | 38.91.100.66:19999 | ss"
+    server: 38.91.100.66
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "184 | 29ms | 38.91.100.146:19999 | ss"
+    server: 38.91.100.146
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "185 | 29ms | 185.95.231.156:443 | vless"
+    server: 185.95.231.156
+    port: 443
+    type: vless
+    uuid: 1f8cf47a-b66a-4916-979f-26edfcf44eea
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: www.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
+      short-id: a3a578ab
+  - name: "186 | 29ms | 169.197.141.58:19999 | ss"
+    server: 169.197.141.58
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "187 | 30ms | 38.91.100.98:1270 | vmess"
+    server: 38.91.100.98
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "188 | 30ms | 169.197.141.160:19999 | ss"
+    server: 169.197.141.160
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "189 | 30ms | 169.197.141.143:19999 | ss"
+    server: 169.197.141.143
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "190 | 30ms | 173.232.186.36:19999 | ss"
+    server: 173.232.186.36
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "191 | 30ms | 38.91.100.228:19999 | ss"
+    server: 38.91.100.228
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "192 | 30ms | 38.91.100.73:19999 | ss"
+    server: 38.91.100.73
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "193 | 30ms | 67.220.85.8:19999 | ss"
+    server: 67.220.85.8
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "194 | 30ms | 38.99.82.231:19999 | ss"
+    server: 38.99.82.231
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "195 | 30ms | 169.197.141.174:19999 | ss"
+    server: 169.197.141.174
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "196 | 30ms | 38.91.100.42:11371 | vmess"
+    server: 38.91.100.42
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "197 | 30ms | 169.197.141.52:19999 | ss"
+    server: 169.197.141.52
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "198 | 30ms | 169.197.141.37:1270 | vmess"
+    server: 169.197.141.37
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "199 | 31ms | 193.151.163.18:19999 | ss"
+    server: 193.151.163.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "200 | 31ms | 38.91.101.90:19999 | ss"
+    server: 38.91.101.90
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "201 | 31ms | 38.91.101.65:19999 | ss"
+    server: 38.91.101.65
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "202 | 31ms | 169.197.141.65:19999 | ss"
+    server: 169.197.141.65
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "203 | 31ms | 38.91.100.216:19999 | ss"
+    server: 38.91.100.216
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "204 | 31ms | 169.197.141.62:19999 | ss"
+    server: 169.197.141.62
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "205 | 31ms | 169.197.141.193:19999 | ss"
+    server: 169.197.141.193
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "206 | 32ms | 38.99.82.25:11371 | vmess"
+    server: 38.99.82.25
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 38.99.82.25
+    skip-cert-verify: true
+  - name: "207 | 32ms | 142.202.48.81:19999 | ss"
+    server: 142.202.48.81
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "208 | 32ms | 38.99.82.154:19999 | ss"
+    server: 38.99.82.154
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "209 | 33ms | 193.151.161.15:11371 | vmess"
+    server: 193.151.161.15
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "210 | 33ms | 169.197.141.121:1270 | vmess"
+    server: 169.197.141.121
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "211 | 33ms | 169.197.141.27:1270 | vmess"
+    server: 169.197.141.27
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "212 | 33ms | 38.91.100.42:19999 | ss"
+    server: 38.91.100.42
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "213 | 33ms | 193.151.161.9:19999 | ss"
+    server: 193.151.161.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "214 | 33ms | 169.197.141.121:19999 | ss"
+    server: 169.197.141.121
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "215 | 33ms | 38.91.100.190:19999 | ss"
+    server: 38.91.100.190
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "216 | 34ms | 169.197.141.231:1270 | vmess"
+    server: 169.197.141.231
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "217 | 34ms | 38.91.101.225:19999 | ss"
+    server: 38.91.101.225
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "218 | 34ms | 169.197.141.81:19999 | ss"
+    server: 169.197.141.81
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "219 | 34ms | 38.99.82.34:443 | ss"
+    server: 38.99.82.34
+    port: 443
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: TyWIy6paiFUX
+    udp: true
+  - name: "220 | 34ms | 193.151.161.18:19999 | ss"
+    server: 193.151.161.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "221 | 34ms | 38.91.100.187:19999 | ss"
+    server: 38.91.100.187
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "222 | 35ms | 38.91.100.50:19999 | ss"
+    server: 38.91.100.50
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "223 | 35ms | 169.197.141.95:1270 | vmess"
+    server: 169.197.141.95
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "224 | 35ms | 98.98.79.198:8080 | ss"
+    server: 98.98.79.198
+    port: 8080
+    type: ss
+    cipher: rc4-md5
+    password: 14fFPrbezE3HDZzsMOr6
+    udp: true
+  - name: "225 | 35ms | 38.91.101.204:19999 | ss"
+    server: 38.91.101.204
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "226 | 35ms | 38.91.101.238:1270 | vmess"
+    server: 38.91.101.238
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "227 | 35ms | 38.91.100.30:19999 | ss"
+    server: 38.91.100.30
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "228 | 36ms | 38.86.135.38:19999 | ss"
+    server: 38.86.135.38
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "229 | 36ms | 67.220.85.240:19999 | ss"
+    server: 67.220.85.240
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "230 | 36ms | 38.91.101.150:19999 | ss"
+    server: 38.91.101.150
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "231 | 36ms | 193.151.161.6:11371 | vmess"
+    server: 193.151.161.6
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    client-fingerprint: chrome
+  - name: "232 | 37ms | 149.40.57.134:19999 | ss"
+    server: 149.40.57.134
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "233 | 37ms | 167.17.69.231:19999 | ss"
+    server: 167.17.69.231
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "234 | 37ms | 173.232.186.18:19999 | ss"
+    server: 173.232.186.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "235 | 38ms | 66.163.123.123:19999 | ss"
+    server: 66.163.123.123
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "236 | 38ms | 38.91.101.105:19999 | ss"
+    server: 38.91.101.105
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "237 | 38ms | 38.91.100.77:19999 | ss"
+    server: 38.91.100.77
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "238 | 38ms | 67.220.85.198:19999 | ss"
+    server: 67.220.85.198
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "239 | 38ms | 167.17.69.214:19999 | ss"
+    server: 167.17.69.214
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "240 | 39ms | 142.202.48.87:1270 | vmess"
+    server: 142.202.48.87
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 142.202.48.87
+    skip-cert-verify: true
+  - name: "241 | 39ms | 62.169.132.208:1270 | vmess"
+    server: 62.169.132.208
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: 62.169.132.208
+    skip-cert-verify: true
+  - name: "242 | 39ms | 151.245.168.8:19999 | ss"
+    server: 151.245.168.8
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "243 | 39ms | 169.197.141.94:19999 | ss"
+    server: 169.197.141.94
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "244 | 39ms | 38.99.82.22:19999 | ss"
+    server: 38.99.82.22
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "245 | 39ms | 216.152.149.160:11371 | vmess"
+    server: 216.152.149.160
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "246 | 39ms | 167.17.69.4:19999 | ss"
+    server: 167.17.69.4
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "247 | 39ms | 169.197.141.29:19999 | ss"
+    server: 169.197.141.29
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "248 | 39ms | 216.106.183.18:19999 | ss"
+    server: 216.106.183.18
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "249 | 40ms | 169.197.141.204:19999 | ss"
+    server: 169.197.141.204
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "250 | 40ms | 142.202.48.122:19999 | ss"
+    server: 142.202.48.122
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "251 | 40ms | 169.197.141.8:19999 | ss"
+    server: 169.197.141.8
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "252 | 40ms | 66.163.123.48:19999 | ss"
+    server: 66.163.123.48
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "253 | 40ms | 66.163.123.39:1270 | vmess"
+    server: 66.163.123.39
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "254 | 40ms | 67.220.85.197:19999 | ss"
+    server: 67.220.85.197
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "255 | 40ms | 142.202.48.28:19999 | ss"
+    server: 142.202.48.28
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "256 | 40ms | 142.202.48.120:19999 | ss"
+    server: 142.202.48.120
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "257 | 40ms | 38.91.101.42:19999 | ss"
+    server: 38.91.101.42
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "258 | 41ms | 38.91.100.225:19999 | ss"
+    server: 38.91.100.225
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "259 | 41ms | 38.91.100.149:19999 | ss"
+    server: 38.91.100.149
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "260 | 41ms | 142.202.48.52:1270 | vmess"
+    server: 142.202.48.52
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "261 | 41ms | 216.152.149.173:19999 | ss"
+    server: 216.152.149.173
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "262 | 41ms | 169.197.141.157:19999 | ss"
+    server: 169.197.141.157
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "263 | 41ms | 142.202.48.98:19999 | ss"
+    server: 142.202.48.98
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "264 | 41ms | 38.91.101.220:19999 | ss"
+    server: 38.91.101.220
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "265 | 42ms | 38.99.82.131:19999 | ss"
+    server: 38.99.82.131
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "266 | 42ms | 216.152.149.172:19999 | ss"
+    server: 216.152.149.172
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "267 | 42ms | 216.106.183.18:1270 | vmess"
+    server: 216.106.183.18
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "268 | 42ms | 66.163.123.20:19999 | ss"
+    server: 66.163.123.20
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "269 | 42ms | 38.91.101.50:19999 | ss"
+    server: 38.91.101.50
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "270 | 43ms | 169.197.141.189:1270 | vmess"
+    server: 169.197.141.189
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+  - name: "271 | 43ms | 149.40.57.133:19999 | ss"
+    server: 149.40.57.133
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "272 | 43ms | 216.106.183.123:19999 | ss"
+    server: 216.106.183.123
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "273 | 43ms | 38.91.100.83:19999 | ss"
+    server: 38.91.100.83
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "274 | 43ms | 169.197.141.238:19999 | ss"
+    server: 169.197.141.238
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "275 | 43ms | 216.106.183.96:19999 | ss"
+    server: 216.106.183.96
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "276 | 43ms | 169.197.141.53:19999 | ss"
+    server: 169.197.141.53
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "277 | 43ms | 169.197.141.137:19999 | ss"
+    server: 169.197.141.137
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "278 | 43ms | 200.102.179.179:8388 | ss"
+    server: 200.102.179.179
+    port: 8388
+    type: ss
+    cipher: aes-256-gcm
+    password: "itzvpn@321"
+    udp: true
+  - name: "279 | 43ms | 216.152.149.171:19999 | ss"
+    server: 216.152.149.171
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "280 | 44ms | 38.91.100.222:19999 | ss"
+    server: 38.91.100.222
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "281 | 44ms | 169.197.141.137:1270 | vmess"
+    server: 169.197.141.137
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "282 | 44ms | 67.220.85.149:19999 | ss"
+    server: 67.220.85.149
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "283 | 44ms | 66.163.123.121:19999 | ss"
+    server: 66.163.123.121
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "284 | 44ms | 216.106.183.189:19999 | ss"
+    server: 216.106.183.189
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "285 | 44ms | 149.22.94.213:19999 | ss"
+    server: 149.22.94.213
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "286 | 44ms | 216.219.92.181:25323 | vless"
+    server: 216.219.92.181
+    port: 25323
+    type: vless
+    uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: cdn-usa.peregrine-sub.net
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: MV2M8Vs3Gkznnm9OZXaPzkqU04IgY6j-a6bJBTy6Hl4
+      short-id: 9b4f3c3936a17085
+  - name: "287 | 44ms | 193.151.163.6:11371 | vmess"
+    server: 193.151.163.6
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+  - name: "288 | 45ms | 38.91.100.81:19999 | ss"
+    server: 38.91.100.81
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "289 | 45ms | 142.202.48.39:19999 | ss"
+    server: 142.202.48.39
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "290 | 45ms | 38.91.100.76:19999 | ss"
+    server: 38.91.100.76
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "291 | 45ms | 38.91.101.183:19999 | ss"
+    server: 38.91.101.183
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "292 | 45ms | 142.202.48.60:52014 | vless"
+    server: 142.202.48.60
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    flow: xtls-rprx-vision
+    tls: true
+    servername: cloudflare.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+  - name: "293 | 46ms | 169.197.141.210:19999 | ss"
+    server: 169.197.141.210
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "294 | 48ms | 67.220.85.46:18000 | vmess"
+    server: 67.220.85.46
+    port: 18000
+    type: vmess
+    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+    alterId: 0
+    cipher: aes-128-gcm
+    udp: true
+  - name: "295 | 48ms | 169.197.141.141:19999 | ss"
+    server: 169.197.141.141
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "296 | 49ms | 142.202.48.12:19999 | ss"
+    server: 142.202.48.12
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "297 | 50ms | 62.169.132.209:19999 | ss"
+    server: 62.169.132.209
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "298 | 50ms | 62.169.132.9:19999 | ss"
+    server: 62.169.132.9
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "299 | 50ms | 216.106.178.251:19999 | ss"
+    server: 216.106.178.251
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "300 | 50ms | 66.163.123.106:19999 | ss"
+    server: 66.163.123.106
+    port: 19999
+    type: ss
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - 自动选择
+      - "01 | 10ms | 67.220.95.169:19999 | ss"
+      - "02 | 10ms | 38.107.226.88:19999 | ss"
+      - "03 | 10ms | 5.161.18.186:443 | vless"
+      - "04 | 11ms | 142.202.49.69:19999 | ss"
+      - "05 | 11ms | 172.111.38.71:19999 | ss"
+      - "06 | 11ms | 45.86.51.15:11371 | vmess"
+      - "07 | 11ms | 142.202.49.106:11371 | vmess"
+      - "08 | 11ms | 38.107.226.242:19999 | ss"
+      - "09 | 12ms | 45.86.51.17:1270 | vmess"
+      - "10 | 12ms | 45.86.51.18:19999 | ss"
+      - "11 | 12ms | 185.230.230.6:11371 | vmess"
+      - "12 | 12ms | 142.202.49.105:19999 | ss"
+      - "13 | 12ms | 38.107.226.37:19999 | ss"
+      - "14 | 12ms | 23.154.136.113:19999 | ss"
+      - "15 | 12ms | 172.111.38.47:19999 | ss"
+      - "16 | 12ms | 216.106.176.123:19999 | ss"
+      - "17 | 12ms | 172.111.38.114:19999 | ss"
+      - "18 | 12ms | 142.202.49.103:1270 | vmess"
+      - "19 | 12ms | 67.220.95.246:1270 | vmess"
+      - "20 | 12ms | 172.111.38.161:19999 | ss"
+      - "21 | 12ms | 66.163.122.95:19999 | ss"
+      - "22 | 12ms | 172.111.38.72:19999 | ss"
+      - "23 | 12ms | 23.154.136.45:19999 | ss"
+      - "24 | 12ms | 67.220.95.227:19999 | ss"
+      - "25 | 12ms | 172.111.38.133:19999 | ss"
+      - "26 | 12ms | 67.220.95.205:52014 | vless"
+      - "27 | 13ms | 185.230.230.18:19999 | ss"
+      - "28 | 13ms | 23.154.136.130:19999 | ss"
+      - "29 | 13ms | 172.111.38.237:19999 | ss"
+      - "30 | 13ms | 172.111.38.61:19999 | ss"
+      - "31 | 13ms | 172.111.38.129:19999 | ss"
+      - "32 | 13ms | 142.202.49.107:19999 | ss"
+      - "33 | 13ms | 38.86.135.183:19999 | ss"
+      - "34 | 13ms | 67.220.95.38:19999 | ss"
+      - "35 | 13ms | 172.111.38.48:19999 | ss"
+      - "36 | 13ms | 172.111.38.94:19999 | ss"
+      - "37 | 13ms | 23.154.136.22:19999 | ss"
+      - "38 | 13ms | 67.220.95.130:19999 | ss"
+      - "39 | 13ms | 45.86.51.6:11371 | vmess"
+      - "40 | 14ms | 185.230.230.15:11371 | vmess"
+      - "41 | 14ms | 38.86.135.159:1270 | vmess"
+      - "42 | 14ms | 142.202.49.108:19999 | ss"
+      - "43 | 14ms | 38.107.226.5:1270 | vmess"
+      - "44 | 14ms | 38.107.226.107:19999 | ss"
+      - "45 | 14ms | 38.107.226.154:1270 | vmess"
+      - "46 | 14ms | 172.111.38.112:19999 | ss"
+      - "47 | 14ms | 172.111.38.211:19999 | ss"
+      - "48 | 14ms | 172.111.38.45:19999 | ss"
+      - "49 | 14ms | 172.111.38.151:19999 | ss"
+      - "50 | 14ms | 172.111.38.143:19999 | ss"
+      - "51 | 14ms | 172.111.38.206:19999 | ss"
+      - "52 | 14ms | 38.107.226.173:19999 | ss"
+      - "53 | 14ms | 38.107.226.11:19999 | ss"
+      - "54 | 14ms | 38.107.226.194:19999 | ss"
+      - "55 | 14ms | 172.111.38.130:19999 | ss"
+      - "56 | 15ms | 47.253.226.114:443 | vless"
+      - "57 | 15ms | 216.106.176.197:19999 | ss"
+      - "58 | 15ms | 142.202.49.98:19999 | ss"
+      - "59 | 15ms | 142.202.49.106:19999 | ss"
+      - "60 | 15ms | 142.202.49.109:19999 | ss"
+      - "61 | 15ms | 172.111.38.69:19999 | ss"
+      - "62 | 15ms | 38.86.135.127:19999 | ss"
+      - "63 | 15ms | 23.154.136.231:19999 | ss"
+      - "64 | 15ms | 38.107.226.140:19999 | ss"
+      - "65 | 15ms | 142.202.49.80:19999 | ss"
+      - "66 | 15ms | 67.220.95.143:19999 | ss"
+      - "67 | 15ms | 172.111.38.196:11371 | vmess"
+      - "68 | 15ms | 67.220.95.127:19999 | ss"
+      - "69 | 15ms | 67.220.95.205:11371 | vmess"
+      - "70 | 16ms | 185.230.230.8:1270 | vmess"
+      - "71 | 16ms | 67.220.95.3:18000 | vmess"
+      - "72 | 16ms | 38.107.226.17:1270 | vmess"
+      - "73 | 16ms | 172.111.38.241:19999 | ss"
+      - "74 | 16ms | 38.107.226.205:1270 | vmess"
+      - "75 | 16ms | 142.202.49.105:1270 | vmess"
+      - "76 | 16ms | 142.202.49.69:1270 | vmess"
+      - "77 | 16ms | 38.107.226.17:19999 | ss"
+      - "78 | 16ms | 23.154.136.167:19999 | ss"
+      - "79 | 16ms | 66.163.122.94:19999 | ss"
+      - "80 | 16ms | 40.160.12.168:11371 | vmess"
+      - "81 | 16ms | 216.106.176.109:19999 | ss"
+      - "82 | 16ms | 172.111.38.55:19999 | ss"
+      - "83 | 16ms | 23.154.136.57:19999 | ss"
+      - "84 | 17ms | 67.220.95.24:1270 | vmess"
+      - "85 | 17ms | 172.111.38.93:19999 | ss"
+      - "86 | 17ms | 38.107.226.124:19999 | ss"
+      - "87 | 17ms | 172.111.38.103:19999 | ss"
+      - "88 | 17ms | 172.111.38.246:1270 | vmess"
+      - "89 | 17ms | 38.107.226.111:19999 | ss"
+      - "90 | 17ms | 23.154.136.42:19999 | ss"
+      - "91 | 17ms | 38.86.135.112:19999 | ss"
+      - "92 | 17ms | 38.86.135.243:19999 | ss"
+      - "93 | 17ms | 40.160.86.43:8388 | ss"
+      - "94 | 17ms | 172.111.38.170:19999 | ss"
+      - "95 | 17ms | 142.202.49.103:19999 | ss"
+      - "96 | 18ms | 38.107.226.45:19999 | ss"
+      - "97 | 18ms | 172.111.38.55:1270 | vmess"
+      - "98 | 18ms | 23.154.136.13:19999 | ss"
+      - "99 | 19ms | 23.154.136.117:19999 | ss"
+      - "100 | 19ms | 38.107.226.46:19999 | ss"
+      - "101 | 19ms | 38.86.135.96:19999 | ss"
+      - "102 | 19ms | 172.111.38.157:19999 | ss"
+      - "103 | 20ms | 67.220.95.49:1270 | vmess"
+      - "104 | 20ms | 38.107.226.39:19999 | ss"
+      - "105 | 20ms | 142.202.49.94:19999 | ss"
+      - "106 | 21ms | 38.107.226.133:19999 | ss"
+      - "107 | 21ms | 23.154.136.86:19999 | ss"
+      - "108 | 22ms | 15.204.247.244:443 | ss"
+      - "109 | 22ms | 108.181.133.138:443 | ss"
+      - "110 | 23ms | 38.86.135.113:19999 | ss"
+      - "111 | 23ms | 38.86.135.125:1270 | vmess"
+      - "112 | 24ms | 15.204.247.244:4444 | ss"
+      - "113 | 24ms | 67.220.95.70:19999 | ss"
+      - "114 | 25ms | 185.155.103.9:19999 | ss"
+      - "115 | 25ms | 172.111.38.68:19999 | ss"
+      - "116 | 26ms | 66.163.123.120:19999 | ss"
+      - "117 | 26ms | 142.202.48.98:1270 | vmess"
+      - "118 | 26ms | 135.148.42.13:8388 | ss"
+      - "119 | 26ms | 216.152.149.158:19999 | ss"
+      - "120 | 26ms | 216.106.176.239:19999 | ss"
+      - "121 | 26ms | 38.91.101.242:19999 | ss"
+      - "122 | 26ms | 67.220.85.84:19999 | ss"
+      - "123 | 26ms | 169.197.141.96:19999 | ss"
+      - "124 | 27ms | 185.155.103.209:19999 | ss"
+      - "125 | 27ms | 169.197.141.32:19999 | ss"
+      - "126 | 27ms | 38.86.135.35:19999 | ss"
+      - "127 | 27ms | 169.197.141.139:19999 | ss"
+      - "128 | 27ms | 169.197.141.169:11371 | vmess"
+      - "129 | 27ms | 169.197.141.57:19999 | ss"
+      - "130 | 27ms | 38.91.100.162:19999 | ss"
+      - "131 | 27ms | 169.197.141.213:19999 | ss"
+      - "132 | 27ms | 169.197.141.183:19999 | ss"
+      - "133 | 27ms | 176.116.33.15:11371 | vmess"
+      - "134 | 27ms | 38.91.101.25:19999 | ss"
+      - "135 | 27ms | 169.197.141.104:19999 | ss"
+      - "136 | 27ms | 142.202.48.23:19999 | ss"
+      - "137 | 27ms | 169.197.141.214:19999 | ss"
+      - "138 | 27ms | 38.91.101.189:19999 | ss"
+      - "139 | 28ms | 185.155.103.6:11371 | vmess"
+      - "140 | 28ms | 169.197.141.74:19999 | ss"
+      - "141 | 28ms | 193.151.163.9:19999 | ss"
+      - "142 | 28ms | 169.197.141.129:19999 | ss"
+      - "143 | 28ms | 67.220.85.45:19999 | ss"
+      - "144 | 28ms | 169.197.141.130:19999 | ss"
+      - "145 | 28ms | 15.204.246.108:8881 | ss"
+      - "146 | 28ms | 38.91.101.238:19999 | ss"
+      - "147 | 28ms | 176.116.33.9:19999 | ss"
+      - "148 | 28ms | 38.91.101.177:19999 | ss"
+      - "149 | 28ms | 38.86.135.125:19999 | ss"
+      - "150 | 28ms | 38.99.82.48:19999 | ss"
+      - "151 | 28ms | 138.197.89.234:28960 | ss"
+      - "152 | 28ms | 151.245.168.3:11371 | vmess"
+      - "153 | 28ms | 38.91.100.21:19999 | ss"
+      - "154 | 28ms | 38.107.226.144:1270 | vmess"
+      - "155 | 28ms | 38.91.100.39:19999 | ss"
+      - "156 | 28ms | 169.197.141.182:19999 | ss"
+      - "157 | 28ms | 38.91.100.224:19999 | ss"
+      - "158 | 28ms | 167.17.69.247:19999 | ss"
+      - "159 | 28ms | 38.91.101.201:19999 | ss"
+      - "160 | 28ms | 38.91.101.98:19999 | ss"
+      - "161 | 29ms | 45.144.112.55:443 | vless"
+      - "162 | 29ms | 159.89.87.21:28190 | vless"
+      - "163 | 29ms | 173.232.186.24:11371 | vmess"
+      - "164 | 29ms | 216.152.149.176:19999 | ss"
+      - "165 | 29ms | 38.91.100.67:19999 | ss"
+      - "166 | 29ms | 38.91.100.110:19999 | ss"
+      - "167 | 29ms | 38.99.82.160:19999 | ss"
+      - "168 | 29ms | 173.232.186.9:19999 | ss"
+      - "169 | 29ms | 38.91.101.116:19999 | ss"
+      - "170 | 29ms | 38.91.101.4:19999 | ss"
+      - "171 | 29ms | 38.91.100.114:19999 | ss"
+      - "172 | 29ms | 169.197.141.126:19999 | ss"
+      - "173 | 29ms | 216.106.183.140:19999 | ss"
+      - "174 | 29ms | 38.91.100.144:19999 | ss"
+      - "175 | 29ms | 67.220.85.175:19999 | ss"
+      - "176 | 29ms | 176.116.33.18:19999 | ss"
+      - "177 | 29ms | 142.202.48.64:19999 | ss"
+      - "178 | 29ms | 38.91.100.16:1270 | vmess"
+      - "179 | 29ms | 173.232.186.27:19999 | ss"
+      - "180 | 29ms | 167.17.69.217:19999 | ss"
+      - "181 | 29ms | 169.197.141.218:19999 | ss"
+      - "182 | 29ms | 142.202.48.52:19999 | ss"
+      - "183 | 29ms | 38.91.100.66:19999 | ss"
+      - "184 | 29ms | 38.91.100.146:19999 | ss"
+      - "185 | 29ms | 185.95.231.156:443 | vless"
+      - "186 | 29ms | 169.197.141.58:19999 | ss"
+      - "187 | 30ms | 38.91.100.98:1270 | vmess"
+      - "188 | 30ms | 169.197.141.160:19999 | ss"
+      - "189 | 30ms | 169.197.141.143:19999 | ss"
+      - "190 | 30ms | 173.232.186.36:19999 | ss"
+      - "191 | 30ms | 38.91.100.228:19999 | ss"
+      - "192 | 30ms | 38.91.100.73:19999 | ss"
+      - "193 | 30ms | 67.220.85.8:19999 | ss"
+      - "194 | 30ms | 38.99.82.231:19999 | ss"
+      - "195 | 30ms | 169.197.141.174:19999 | ss"
+      - "196 | 30ms | 38.91.100.42:11371 | vmess"
+      - "197 | 30ms | 169.197.141.52:19999 | ss"
+      - "198 | 30ms | 169.197.141.37:1270 | vmess"
+      - "199 | 31ms | 193.151.163.18:19999 | ss"
+      - "200 | 31ms | 38.91.101.90:19999 | ss"
+      - "201 | 31ms | 38.91.101.65:19999 | ss"
+      - "202 | 31ms | 169.197.141.65:19999 | ss"
+      - "203 | 31ms | 38.91.100.216:19999 | ss"
+      - "204 | 31ms | 169.197.141.62:19999 | ss"
+      - "205 | 31ms | 169.197.141.193:19999 | ss"
+      - "206 | 32ms | 38.99.82.25:11371 | vmess"
+      - "207 | 32ms | 142.202.48.81:19999 | ss"
+      - "208 | 32ms | 38.99.82.154:19999 | ss"
+      - "209 | 33ms | 193.151.161.15:11371 | vmess"
+      - "210 | 33ms | 169.197.141.121:1270 | vmess"
+      - "211 | 33ms | 169.197.141.27:1270 | vmess"
+      - "212 | 33ms | 38.91.100.42:19999 | ss"
+      - "213 | 33ms | 193.151.161.9:19999 | ss"
+      - "214 | 33ms | 169.197.141.121:19999 | ss"
+      - "215 | 33ms | 38.91.100.190:19999 | ss"
+      - "216 | 34ms | 169.197.141.231:1270 | vmess"
+      - "217 | 34ms | 38.91.101.225:19999 | ss"
+      - "218 | 34ms | 169.197.141.81:19999 | ss"
+      - "219 | 34ms | 38.99.82.34:443 | ss"
+      - "220 | 34ms | 193.151.161.18:19999 | ss"
+      - "221 | 34ms | 38.91.100.187:19999 | ss"
+      - "222 | 35ms | 38.91.100.50:19999 | ss"
+      - "223 | 35ms | 169.197.141.95:1270 | vmess"
+      - "224 | 35ms | 98.98.79.198:8080 | ss"
+      - "225 | 35ms | 38.91.101.204:19999 | ss"
+      - "226 | 35ms | 38.91.101.238:1270 | vmess"
+      - "227 | 35ms | 38.91.100.30:19999 | ss"
+      - "228 | 36ms | 38.86.135.38:19999 | ss"
+      - "229 | 36ms | 67.220.85.240:19999 | ss"
+      - "230 | 36ms | 38.91.101.150:19999 | ss"
+      - "231 | 36ms | 193.151.161.6:11371 | vmess"
+      - "232 | 37ms | 149.40.57.134:19999 | ss"
+      - "233 | 37ms | 167.17.69.231:19999 | ss"
+      - "234 | 37ms | 173.232.186.18:19999 | ss"
+      - "235 | 38ms | 66.163.123.123:19999 | ss"
+      - "236 | 38ms | 38.91.101.105:19999 | ss"
+      - "237 | 38ms | 38.91.100.77:19999 | ss"
+      - "238 | 38ms | 67.220.85.198:19999 | ss"
+      - "239 | 38ms | 167.17.69.214:19999 | ss"
+      - "240 | 39ms | 142.202.48.87:1270 | vmess"
+      - "241 | 39ms | 62.169.132.208:1270 | vmess"
+      - "242 | 39ms | 151.245.168.8:19999 | ss"
+      - "243 | 39ms | 169.197.141.94:19999 | ss"
+      - "244 | 39ms | 38.99.82.22:19999 | ss"
+      - "245 | 39ms | 216.152.149.160:11371 | vmess"
+      - "246 | 39ms | 167.17.69.4:19999 | ss"
+      - "247 | 39ms | 169.197.141.29:19999 | ss"
+      - "248 | 39ms | 216.106.183.18:19999 | ss"
+      - "249 | 40ms | 169.197.141.204:19999 | ss"
+      - "250 | 40ms | 142.202.48.122:19999 | ss"
+      - "251 | 40ms | 169.197.141.8:19999 | ss"
+      - "252 | 40ms | 66.163.123.48:19999 | ss"
+      - "253 | 40ms | 66.163.123.39:1270 | vmess"
+      - "254 | 40ms | 67.220.85.197:19999 | ss"
+      - "255 | 40ms | 142.202.48.28:19999 | ss"
+      - "256 | 40ms | 142.202.48.120:19999 | ss"
+      - "257 | 40ms | 38.91.101.42:19999 | ss"
+      - "258 | 41ms | 38.91.100.225:19999 | ss"
+      - "259 | 41ms | 38.91.100.149:19999 | ss"
+      - "260 | 41ms | 142.202.48.52:1270 | vmess"
+      - "261 | 41ms | 216.152.149.173:19999 | ss"
+      - "262 | 41ms | 169.197.141.157:19999 | ss"
+      - "263 | 41ms | 142.202.48.98:19999 | ss"
+      - "264 | 41ms | 38.91.101.220:19999 | ss"
+      - "265 | 42ms | 38.99.82.131:19999 | ss"
+      - "266 | 42ms | 216.152.149.172:19999 | ss"
+      - "267 | 42ms | 216.106.183.18:1270 | vmess"
+      - "268 | 42ms | 66.163.123.20:19999 | ss"
+      - "269 | 42ms | 38.91.101.50:19999 | ss"
+      - "270 | 43ms | 169.197.141.189:1270 | vmess"
+      - "271 | 43ms | 149.40.57.133:19999 | ss"
+      - "272 | 43ms | 216.106.183.123:19999 | ss"
+      - "273 | 43ms | 38.91.100.83:19999 | ss"
+      - "274 | 43ms | 169.197.141.238:19999 | ss"
+      - "275 | 43ms | 216.106.183.96:19999 | ss"
+      - "276 | 43ms | 169.197.141.53:19999 | ss"
+      - "277 | 43ms | 169.197.141.137:19999 | ss"
+      - "278 | 43ms | 200.102.179.179:8388 | ss"
+      - "279 | 43ms | 216.152.149.171:19999 | ss"
+      - "280 | 44ms | 38.91.100.222:19999 | ss"
+      - "281 | 44ms | 169.197.141.137:1270 | vmess"
+      - "282 | 44ms | 67.220.85.149:19999 | ss"
+      - "283 | 44ms | 66.163.123.121:19999 | ss"
+      - "284 | 44ms | 216.106.183.189:19999 | ss"
+      - "285 | 44ms | 149.22.94.213:19999 | ss"
+      - "286 | 44ms | 216.219.92.181:25323 | vless"
+      - "287 | 44ms | 193.151.163.6:11371 | vmess"
+      - "288 | 45ms | 38.91.100.81:19999 | ss"
+      - "289 | 45ms | 142.202.48.39:19999 | ss"
+      - "290 | 45ms | 38.91.100.76:19999 | ss"
+      - "291 | 45ms | 38.91.101.183:19999 | ss"
+      - "292 | 45ms | 142.202.48.60:52014 | vless"
+      - "293 | 46ms | 169.197.141.210:19999 | ss"
+      - "294 | 48ms | 67.220.85.46:18000 | vmess"
+      - "295 | 48ms | 169.197.141.141:19999 | ss"
+      - "296 | 49ms | 142.202.48.12:19999 | ss"
+      - "297 | 50ms | 62.169.132.209:19999 | ss"
+      - "298 | 50ms | 62.169.132.9:19999 | ss"
+      - "299 | 50ms | 216.106.178.251:19999 | ss"
+      - "300 | 50ms | 66.163.123.106:19999 | ss"
+  - name: 自动选择
+    type: url-test
+    proxies:
+      - "01 | 10ms | 67.220.95.169:19999 | ss"
+      - "02 | 10ms | 38.107.226.88:19999 | ss"
+      - "03 | 10ms | 5.161.18.186:443 | vless"
+      - "04 | 11ms | 142.202.49.69:19999 | ss"
+      - "05 | 11ms | 172.111.38.71:19999 | ss"
+      - "06 | 11ms | 45.86.51.15:11371 | vmess"
+      - "07 | 11ms | 142.202.49.106:11371 | vmess"
+      - "08 | 11ms | 38.107.226.242:19999 | ss"
+      - "09 | 12ms | 45.86.51.17:1270 | vmess"
+      - "10 | 12ms | 45.86.51.18:19999 | ss"
+      - "11 | 12ms | 185.230.230.6:11371 | vmess"
+      - "12 | 12ms | 142.202.49.105:19999 | ss"
+      - "13 | 12ms | 38.107.226.37:19999 | ss"
+      - "14 | 12ms | 23.154.136.113:19999 | ss"
+      - "15 | 12ms | 172.111.38.47:19999 | ss"
+      - "16 | 12ms | 216.106.176.123:19999 | ss"
+      - "17 | 12ms | 172.111.38.114:19999 | ss"
+      - "18 | 12ms | 142.202.49.103:1270 | vmess"
+      - "19 | 12ms | 67.220.95.246:1270 | vmess"
+      - "20 | 12ms | 172.111.38.161:19999 | ss"
+      - "21 | 12ms | 66.163.122.95:19999 | ss"
+      - "22 | 12ms | 172.111.38.72:19999 | ss"
+      - "23 | 12ms | 23.154.136.45:19999 | ss"
+      - "24 | 12ms | 67.220.95.227:19999 | ss"
+      - "25 | 12ms | 172.111.38.133:19999 | ss"
+      - "26 | 12ms | 67.220.95.205:52014 | vless"
+      - "27 | 13ms | 185.230.230.18:19999 | ss"
+      - "28 | 13ms | 23.154.136.130:19999 | ss"
+      - "29 | 13ms | 172.111.38.237:19999 | ss"
+      - "30 | 13ms | 172.111.38.61:19999 | ss"
+      - "31 | 13ms | 172.111.38.129:19999 | ss"
+      - "32 | 13ms | 142.202.49.107:19999 | ss"
+      - "33 | 13ms | 38.86.135.183:19999 | ss"
+      - "34 | 13ms | 67.220.95.38:19999 | ss"
+      - "35 | 13ms | 172.111.38.48:19999 | ss"
+      - "36 | 13ms | 172.111.38.94:19999 | ss"
+      - "37 | 13ms | 23.154.136.22:19999 | ss"
+      - "38 | 13ms | 67.220.95.130:19999 | ss"
+      - "39 | 13ms | 45.86.51.6:11371 | vmess"
+      - "40 | 14ms | 185.230.230.15:11371 | vmess"
+      - "41 | 14ms | 38.86.135.159:1270 | vmess"
+      - "42 | 14ms | 142.202.49.108:19999 | ss"
+      - "43 | 14ms | 38.107.226.5:1270 | vmess"
+      - "44 | 14ms | 38.107.226.107:19999 | ss"
+      - "45 | 14ms | 38.107.226.154:1270 | vmess"
+      - "46 | 14ms | 172.111.38.112:19999 | ss"
+      - "47 | 14ms | 172.111.38.211:19999 | ss"
+      - "48 | 14ms | 172.111.38.45:19999 | ss"
+      - "49 | 14ms | 172.111.38.151:19999 | ss"
+      - "50 | 14ms | 172.111.38.143:19999 | ss"
+      - "51 | 14ms | 172.111.38.206:19999 | ss"
+      - "52 | 14ms | 38.107.226.173:19999 | ss"
+      - "53 | 14ms | 38.107.226.11:19999 | ss"
+      - "54 | 14ms | 38.107.226.194:19999 | ss"
+      - "55 | 14ms | 172.111.38.130:19999 | ss"
+      - "56 | 15ms | 47.253.226.114:443 | vless"
+      - "57 | 15ms | 216.106.176.197:19999 | ss"
+      - "58 | 15ms | 142.202.49.98:19999 | ss"
+      - "59 | 15ms | 142.202.49.106:19999 | ss"
+      - "60 | 15ms | 142.202.49.109:19999 | ss"
+      - "61 | 15ms | 172.111.38.69:19999 | ss"
+      - "62 | 15ms | 38.86.135.127:19999 | ss"
+      - "63 | 15ms | 23.154.136.231:19999 | ss"
+      - "64 | 15ms | 38.107.226.140:19999 | ss"
+      - "65 | 15ms | 142.202.49.80:19999 | ss"
+      - "66 | 15ms | 67.220.95.143:19999 | ss"
+      - "67 | 15ms | 172.111.38.196:11371 | vmess"
+      - "68 | 15ms | 67.220.95.127:19999 | ss"
+      - "69 | 15ms | 67.220.95.205:11371 | vmess"
+      - "70 | 16ms | 185.230.230.8:1270 | vmess"
+      - "71 | 16ms | 67.220.95.3:18000 | vmess"
+      - "72 | 16ms | 38.107.226.17:1270 | vmess"
+      - "73 | 16ms | 172.111.38.241:19999 | ss"
+      - "74 | 16ms | 38.107.226.205:1270 | vmess"
+      - "75 | 16ms | 142.202.49.105:1270 | vmess"
+      - "76 | 16ms | 142.202.49.69:1270 | vmess"
+      - "77 | 16ms | 38.107.226.17:19999 | ss"
+      - "78 | 16ms | 23.154.136.167:19999 | ss"
+      - "79 | 16ms | 66.163.122.94:19999 | ss"
+      - "80 | 16ms | 40.160.12.168:11371 | vmess"
+      - "81 | 16ms | 216.106.176.109:19999 | ss"
+      - "82 | 16ms | 172.111.38.55:19999 | ss"
+      - "83 | 16ms | 23.154.136.57:19999 | ss"
+      - "84 | 17ms | 67.220.95.24:1270 | vmess"
+      - "85 | 17ms | 172.111.38.93:19999 | ss"
+      - "86 | 17ms | 38.107.226.124:19999 | ss"
+      - "87 | 17ms | 172.111.38.103:19999 | ss"
+      - "88 | 17ms | 172.111.38.246:1270 | vmess"
+      - "89 | 17ms | 38.107.226.111:19999 | ss"
+      - "90 | 17ms | 23.154.136.42:19999 | ss"
+      - "91 | 17ms | 38.86.135.112:19999 | ss"
+      - "92 | 17ms | 38.86.135.243:19999 | ss"
+      - "93 | 17ms | 40.160.86.43:8388 | ss"
+      - "94 | 17ms | 172.111.38.170:19999 | ss"
+      - "95 | 17ms | 142.202.49.103:19999 | ss"
+      - "96 | 18ms | 38.107.226.45:19999 | ss"
+      - "97 | 18ms | 172.111.38.55:1270 | vmess"
+      - "98 | 18ms | 23.154.136.13:19999 | ss"
+      - "99 | 19ms | 23.154.136.117:19999 | ss"
+      - "100 | 19ms | 38.107.226.46:19999 | ss"
+      - "101 | 19ms | 38.86.135.96:19999 | ss"
+      - "102 | 19ms | 172.111.38.157:19999 | ss"
+      - "103 | 20ms | 67.220.95.49:1270 | vmess"
+      - "104 | 20ms | 38.107.226.39:19999 | ss"
+      - "105 | 20ms | 142.202.49.94:19999 | ss"
+      - "106 | 21ms | 38.107.226.133:19999 | ss"
+      - "107 | 21ms | 23.154.136.86:19999 | ss"
+      - "108 | 22ms | 15.204.247.244:443 | ss"
+      - "109 | 22ms | 108.181.133.138:443 | ss"
+      - "110 | 23ms | 38.86.135.113:19999 | ss"
+      - "111 | 23ms | 38.86.135.125:1270 | vmess"
+      - "112 | 24ms | 15.204.247.244:4444 | ss"
+      - "113 | 24ms | 67.220.95.70:19999 | ss"
+      - "114 | 25ms | 185.155.103.9:19999 | ss"
+      - "115 | 25ms | 172.111.38.68:19999 | ss"
+      - "116 | 26ms | 66.163.123.120:19999 | ss"
+      - "117 | 26ms | 142.202.48.98:1270 | vmess"
+      - "118 | 26ms | 135.148.42.13:8388 | ss"
+      - "119 | 26ms | 216.152.149.158:19999 | ss"
+      - "120 | 26ms | 216.106.176.239:19999 | ss"
+      - "121 | 26ms | 38.91.101.242:19999 | ss"
+      - "122 | 26ms | 67.220.85.84:19999 | ss"
+      - "123 | 26ms | 169.197.141.96:19999 | ss"
+      - "124 | 27ms | 185.155.103.209:19999 | ss"
+      - "125 | 27ms | 169.197.141.32:19999 | ss"
+      - "126 | 27ms | 38.86.135.35:19999 | ss"
+      - "127 | 27ms | 169.197.141.139:19999 | ss"
+      - "128 | 27ms | 169.197.141.169:11371 | vmess"
+      - "129 | 27ms | 169.197.141.57:19999 | ss"
+      - "130 | 27ms | 38.91.100.162:19999 | ss"
+      - "131 | 27ms | 169.197.141.213:19999 | ss"
+      - "132 | 27ms | 169.197.141.183:19999 | ss"
+      - "133 | 27ms | 176.116.33.15:11371 | vmess"
+      - "134 | 27ms | 38.91.101.25:19999 | ss"
+      - "135 | 27ms | 169.197.141.104:19999 | ss"
+      - "136 | 27ms | 142.202.48.23:19999 | ss"
+      - "137 | 27ms | 169.197.141.214:19999 | ss"
+      - "138 | 27ms | 38.91.101.189:19999 | ss"
+      - "139 | 28ms | 185.155.103.6:11371 | vmess"
+      - "140 | 28ms | 169.197.141.74:19999 | ss"
+      - "141 | 28ms | 193.151.163.9:19999 | ss"
+      - "142 | 28ms | 169.197.141.129:19999 | ss"
+      - "143 | 28ms | 67.220.85.45:19999 | ss"
+      - "144 | 28ms | 169.197.141.130:19999 | ss"
+      - "145 | 28ms | 15.204.246.108:8881 | ss"
+      - "146 | 28ms | 38.91.101.238:19999 | ss"
+      - "147 | 28ms | 176.116.33.9:19999 | ss"
+      - "148 | 28ms | 38.91.101.177:19999 | ss"
+      - "149 | 28ms | 38.86.135.125:19999 | ss"
+      - "150 | 28ms | 38.99.82.48:19999 | ss"
+      - "151 | 28ms | 138.197.89.234:28960 | ss"
+      - "152 | 28ms | 151.245.168.3:11371 | vmess"
+      - "153 | 28ms | 38.91.100.21:19999 | ss"
+      - "154 | 28ms | 38.107.226.144:1270 | vmess"
+      - "155 | 28ms | 38.91.100.39:19999 | ss"
+      - "156 | 28ms | 169.197.141.182:19999 | ss"
+      - "157 | 28ms | 38.91.100.224:19999 | ss"
+      - "158 | 28ms | 167.17.69.247:19999 | ss"
+      - "159 | 28ms | 38.91.101.201:19999 | ss"
+      - "160 | 28ms | 38.91.101.98:19999 | ss"
+      - "161 | 29ms | 45.144.112.55:443 | vless"
+      - "162 | 29ms | 159.89.87.21:28190 | vless"
+      - "163 | 29ms | 173.232.186.24:11371 | vmess"
+      - "164 | 29ms | 216.152.149.176:19999 | ss"
+      - "165 | 29ms | 38.91.100.67:19999 | ss"
+      - "166 | 29ms | 38.91.100.110:19999 | ss"
+      - "167 | 29ms | 38.99.82.160:19999 | ss"
+      - "168 | 29ms | 173.232.186.9:19999 | ss"
+      - "169 | 29ms | 38.91.101.116:19999 | ss"
+      - "170 | 29ms | 38.91.101.4:19999 | ss"
+      - "171 | 29ms | 38.91.100.114:19999 | ss"
+      - "172 | 29ms | 169.197.141.126:19999 | ss"
+      - "173 | 29ms | 216.106.183.140:19999 | ss"
+      - "174 | 29ms | 38.91.100.144:19999 | ss"
+      - "175 | 29ms | 67.220.85.175:19999 | ss"
+      - "176 | 29ms | 176.116.33.18:19999 | ss"
+      - "177 | 29ms | 142.202.48.64:19999 | ss"
+      - "178 | 29ms | 38.91.100.16:1270 | vmess"
+      - "179 | 29ms | 173.232.186.27:19999 | ss"
+      - "180 | 29ms | 167.17.69.217:19999 | ss"
+      - "181 | 29ms | 169.197.141.218:19999 | ss"
+      - "182 | 29ms | 142.202.48.52:19999 | ss"
+      - "183 | 29ms | 38.91.100.66:19999 | ss"
+      - "184 | 29ms | 38.91.100.146:19999 | ss"
+      - "185 | 29ms | 185.95.231.156:443 | vless"
+      - "186 | 29ms | 169.197.141.58:19999 | ss"
+      - "187 | 30ms | 38.91.100.98:1270 | vmess"
+      - "188 | 30ms | 169.197.141.160:19999 | ss"
+      - "189 | 30ms | 169.197.141.143:19999 | ss"
+      - "190 | 30ms | 173.232.186.36:19999 | ss"
+      - "191 | 30ms | 38.91.100.228:19999 | ss"
+      - "192 | 30ms | 38.91.100.73:19999 | ss"
+      - "193 | 30ms | 67.220.85.8:19999 | ss"
+      - "194 | 30ms | 38.99.82.231:19999 | ss"
+      - "195 | 30ms | 169.197.141.174:19999 | ss"
+      - "196 | 30ms | 38.91.100.42:11371 | vmess"
+      - "197 | 30ms | 169.197.141.52:19999 | ss"
+      - "198 | 30ms | 169.197.141.37:1270 | vmess"
+      - "199 | 31ms | 193.151.163.18:19999 | ss"
+      - "200 | 31ms | 38.91.101.90:19999 | ss"
+      - "201 | 31ms | 38.91.101.65:19999 | ss"
+      - "202 | 31ms | 169.197.141.65:19999 | ss"
+      - "203 | 31ms | 38.91.100.216:19999 | ss"
+      - "204 | 31ms | 169.197.141.62:19999 | ss"
+      - "205 | 31ms | 169.197.141.193:19999 | ss"
+      - "206 | 32ms | 38.99.82.25:11371 | vmess"
+      - "207 | 32ms | 142.202.48.81:19999 | ss"
+      - "208 | 32ms | 38.99.82.154:19999 | ss"
+      - "209 | 33ms | 193.151.161.15:11371 | vmess"
+      - "210 | 33ms | 169.197.141.121:1270 | vmess"
+      - "211 | 33ms | 169.197.141.27:1270 | vmess"
+      - "212 | 33ms | 38.91.100.42:19999 | ss"
+      - "213 | 33ms | 193.151.161.9:19999 | ss"
+      - "214 | 33ms | 169.197.141.121:19999 | ss"
+      - "215 | 33ms | 38.91.100.190:19999 | ss"
+      - "216 | 34ms | 169.197.141.231:1270 | vmess"
+      - "217 | 34ms | 38.91.101.225:19999 | ss"
+      - "218 | 34ms | 169.197.141.81:19999 | ss"
+      - "219 | 34ms | 38.99.82.34:443 | ss"
+      - "220 | 34ms | 193.151.161.18:19999 | ss"
+      - "221 | 34ms | 38.91.100.187:19999 | ss"
+      - "222 | 35ms | 38.91.100.50:19999 | ss"
+      - "223 | 35ms | 169.197.141.95:1270 | vmess"
+      - "224 | 35ms | 98.98.79.198:8080 | ss"
+      - "225 | 35ms | 38.91.101.204:19999 | ss"
+      - "226 | 35ms | 38.91.101.238:1270 | vmess"
+      - "227 | 35ms | 38.91.100.30:19999 | ss"
+      - "228 | 36ms | 38.86.135.38:19999 | ss"
+      - "229 | 36ms | 67.220.85.240:19999 | ss"
+      - "230 | 36ms | 38.91.101.150:19999 | ss"
+      - "231 | 36ms | 193.151.161.6:11371 | vmess"
+      - "232 | 37ms | 149.40.57.134:19999 | ss"
+      - "233 | 37ms | 167.17.69.231:19999 | ss"
+      - "234 | 37ms | 173.232.186.18:19999 | ss"
+      - "235 | 38ms | 66.163.123.123:19999 | ss"
+      - "236 | 38ms | 38.91.101.105:19999 | ss"
+      - "237 | 38ms | 38.91.100.77:19999 | ss"
+      - "238 | 38ms | 67.220.85.198:19999 | ss"
+      - "239 | 38ms | 167.17.69.214:19999 | ss"
+      - "240 | 39ms | 142.202.48.87:1270 | vmess"
+      - "241 | 39ms | 62.169.132.208:1270 | vmess"
+      - "242 | 39ms | 151.245.168.8:19999 | ss"
+      - "243 | 39ms | 169.197.141.94:19999 | ss"
+      - "244 | 39ms | 38.99.82.22:19999 | ss"
+      - "245 | 39ms | 216.152.149.160:11371 | vmess"
+      - "246 | 39ms | 167.17.69.4:19999 | ss"
+      - "247 | 39ms | 169.197.141.29:19999 | ss"
+      - "248 | 39ms | 216.106.183.18:19999 | ss"
+      - "249 | 40ms | 169.197.141.204:19999 | ss"
+      - "250 | 40ms | 142.202.48.122:19999 | ss"
+      - "251 | 40ms | 169.197.141.8:19999 | ss"
+      - "252 | 40ms | 66.163.123.48:19999 | ss"
+      - "253 | 40ms | 66.163.123.39:1270 | vmess"
+      - "254 | 40ms | 67.220.85.197:19999 | ss"
+      - "255 | 40ms | 142.202.48.28:19999 | ss"
+      - "256 | 40ms | 142.202.48.120:19999 | ss"
+      - "257 | 40ms | 38.91.101.42:19999 | ss"
+      - "258 | 41ms | 38.91.100.225:19999 | ss"
+      - "259 | 41ms | 38.91.100.149:19999 | ss"
+      - "260 | 41ms | 142.202.48.52:1270 | vmess"
+      - "261 | 41ms | 216.152.149.173:19999 | ss"
+      - "262 | 41ms | 169.197.141.157:19999 | ss"
+      - "263 | 41ms | 142.202.48.98:19999 | ss"
+      - "264 | 41ms | 38.91.101.220:19999 | ss"
+      - "265 | 42ms | 38.99.82.131:19999 | ss"
+      - "266 | 42ms | 216.152.149.172:19999 | ss"
+      - "267 | 42ms | 216.106.183.18:1270 | vmess"
+      - "268 | 42ms | 66.163.123.20:19999 | ss"
+      - "269 | 42ms | 38.91.101.50:19999 | ss"
+      - "270 | 43ms | 169.197.141.189:1270 | vmess"
+      - "271 | 43ms | 149.40.57.133:19999 | ss"
+      - "272 | 43ms | 216.106.183.123:19999 | ss"
+      - "273 | 43ms | 38.91.100.83:19999 | ss"
+      - "274 | 43ms | 169.197.141.238:19999 | ss"
+      - "275 | 43ms | 216.106.183.96:19999 | ss"
+      - "276 | 43ms | 169.197.141.53:19999 | ss"
+      - "277 | 43ms | 169.197.141.137:19999 | ss"
+      - "278 | 43ms | 200.102.179.179:8388 | ss"
+      - "279 | 43ms | 216.152.149.171:19999 | ss"
+      - "280 | 44ms | 38.91.100.222:19999 | ss"
+      - "281 | 44ms | 169.197.141.137:1270 | vmess"
+      - "282 | 44ms | 67.220.85.149:19999 | ss"
+      - "283 | 44ms | 66.163.123.121:19999 | ss"
+      - "284 | 44ms | 216.106.183.189:19999 | ss"
+      - "285 | 44ms | 149.22.94.213:19999 | ss"
+      - "286 | 44ms | 216.219.92.181:25323 | vless"
+      - "287 | 44ms | 193.151.163.6:11371 | vmess"
+      - "288 | 45ms | 38.91.100.81:19999 | ss"
+      - "289 | 45ms | 142.202.48.39:19999 | ss"
+      - "290 | 45ms | 38.91.100.76:19999 | ss"
+      - "291 | 45ms | 38.91.101.183:19999 | ss"
+      - "292 | 45ms | 142.202.48.60:52014 | vless"
+      - "293 | 46ms | 169.197.141.210:19999 | ss"
+      - "294 | 48ms | 67.220.85.46:18000 | vmess"
+      - "295 | 48ms | 169.197.141.141:19999 | ss"
+      - "296 | 49ms | 142.202.48.12:19999 | ss"
+      - "297 | 50ms | 62.169.132.209:19999 | ss"
+      - "298 | 50ms | 62.169.132.9:19999 | ss"
+      - "299 | 50ms | 216.106.178.251:19999 | ss"
+      - "300 | 50ms | 66.163.123.106:19999 | ss"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 80
+rules:
+  - "GEOIP,CN,DIRECT"
+  - "MATCH,PROXY"
