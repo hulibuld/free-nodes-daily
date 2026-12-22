@@ -36,6 +36,9 @@ def _rank(paths, limit):
         score = sum(1 for g in GOOD if g in low)
         if score == 0:
             continue
+        # .meta. 之类是配置描述文件，优先级压低
+        if ".meta." in low:
+            score -= 3
         m = re.search(r"(\d{8})", p)
         dated = int(m.group(1)) if m else 0
         scored.append((score, dated, p))

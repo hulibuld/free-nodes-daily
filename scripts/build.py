@@ -280,8 +280,11 @@ def persist_healed(sources_path, healed):
     changed = 0
     for s in cfg["sources"]:
         u = by_name.get(s["name"])
-        if u and u not in s.get("urls", []):
-            s["urls"] = [u] + [x for x in s.get("urls", []) if x != u][:3]
+        if not u:
+            continue
+        if u not in s.get("urls", []):
+            # 新地址已实测可用，旧死链不必再留着
+            s["urls"] = [u]
             changed += 1
     if changed:
         with open(sources_path, "w", encoding="utf-8") as f:

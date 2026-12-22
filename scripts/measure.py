@@ -87,7 +87,8 @@ def collect(sources_path: str, per_source_cap=3000):
         if retry_jobs:
             with ThreadPoolExecutor(max_workers=10) as ex:
                 for name, u, ns in ex.map(lambda it: _pull(it, per_source_cap), retry_jobs):
-                    if ns:
+                    # 只认真能给出至少 3 个节点的地址，避免把描述文件当订阅
+                    if ns and len(ns) >= 3:
                         got.setdefault(name, []).extend(ns)
                         worked.setdefault(name, []).append(u)
 
