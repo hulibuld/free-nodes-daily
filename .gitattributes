@@ -1,5 +1,5 @@
-# 订阅与 README 是每次全量重写的生成物，合并时一律取当前这一侧，避免并发更新互相冲突
-output/*.yaml      merge=ours
-output/*.txt       merge=ours
-output/*.json      merge=ours
-README.md          merge=ours
+# 订阅与 README 是每次全量重写的生成物，合并时不需要逐行协商
+output/*.yaml  merge=ours
+output/*.txt   merge=ours
+output/*.json  merge=ours
+README.md      merge=ours

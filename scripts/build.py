@@ -135,193 +135,186 @@ def mk_links(repo, branch, path):
 def human_ts(ts=None):
     return time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(ts))
 
-def write_outputs(ns_all, top, stats, outdir, repo, branch="main", started=None):
+def write_outputs(top, full, stats, outdir, repo, branch="main", started=None):
+    """主订阅只含延迟前 20，任何设备导入 raw 后就是 20 个节点。全量另存备查。"""
     os.makedirs(outdir, exist_ok=True)
     ts = human_ts(started)
 
-    # 全量（按延迟排序，去重后存活节点）
-    uri_lines = []
-    for i, n in enumerate(ns_all, 1):
-        name = f"{i:02d} | {n['delay']}ms | {n['proto']}"
-        u = C.to_uri(n, name)
-        if u:
-            uri_lines.append(u)
-    uri_text = "\n".join(uri_lines)
+    def uris(seq):
+        out = []
+        for i, n in enumerate(seq, 1):
+            u = C.to_uri(n, f"{i:02d} | {n['delay']}ms | {n['proto']}")
+            if u:
+                out.append(u)
+        return out
 
-    def w(p, s):
-        fp_ = os.path.join(outdir, p)
-        with open(fp_, "w", encoding="utf-8") as f:
-            f.write(s)
-        return len(s)
+    top_uris = uris(top)
+    full_uris = uris(full)
 
-    w("all.txt", uri_text + "\n")
-    w("all_base64.txt", base64.b64encode(uri_text.encode()).decode())
-    w("clash.yaml", build_clash(ns_all))
-    w("singbox.json", json.dumps(build_singbox(ns_all), ensure_ascii=False, indent=2))
+    def w(path, text):
+        with open(os.path.join(outdir, path), "w", encoding="utf-8") as f:
+            f.write(text)
 
-    w("top20.txt", "\n".join(uri_lines[:TOP_N]) + "\n")
-    w("top20_base64.txt", base64.b64encode("\n".join(uri_lines[:TOP_N]).encode()).decode())
-    w("top20_clash.yaml", build_clash(top))
-    w("top20_singbox.json", json.dumps(build_singbox(top), ensure_ascii=False, indent=2))
+    # —— 主订阅（设备导入走这三个）——
+    w("clash.yaml", build_clash(top))
+    w("base64.txt", base64.b64encode("\n".join(top_uris).encode()).decode())
+    w("singbox.json", json.dumps(build_singbox(top), ensure_ascii=False, indent=2))
+    w("plain.txt", "\n".join(top_uris) + "\n")
+
+    # —— 全量（备查，不建议直接导入）——
+    w("full_clash.yaml", build_clash(full))
+    w("full_base64.txt", base64.b64encode("\n".join(full_uris).encode()).decode())
 
     meta = {
         "updated_at": ts,
         "updated_unix": int(started or time.time()),
+        "nodes_in_subscription": len(top_uris),
+        "nodes_measured_total": len(full),
         "sources_total": len(stats),
         "sources_live": sum(1 for s in stats if s["live"]),
-        "nodes_collected": sum(s["nodes"] for s in stats),
-        "nodes_after_prefilter": len(ns_all),
-        "nodes_in_subscription": len(uri_lines),
-        "top20": [
-            {"rank": i, "delay_ms": n["delay"], "proto": n["proto"], "server": n["server"],
-             "port": n["port"], "name": n.get("name", "")}
-            for i, n in enumerate(top, 1)
-        ],
+        "top": [{"rank": i, "delay_ms": n["delay"], "proto": n["proto"],
+                 "server": n["server"], "port": n["port"], "name": n.get("name", "")}
+                for i, n in enumerate(top, 1)],
         "sources": stats,
         "links": {
-            "clash_yaml": mk_links(repo, branch, "output/clash.yaml"),
-            "clash_top20": mk_links(repo, branch, "output/top20_clash.yaml"),
-            "singbox_json": mk_links(repo, branch, "output/singbox.json"),
-            "v2ray_base64": mk_links(repo, branch, "output/all_base64.txt"),
-            "top20_base64": mk_links(repo, branch, "output/top20_base64.txt"),
+            "clash": mk_links(repo, branch, "output/clash.yaml"),
+            "base64": mk_links(repo, branch, "output/base64.txt"),
+            "singbox": mk_links(repo, branch, "output/singbox.json"),
+            "full_clash": mk_links(repo, branch, "output/full_clash.yaml"),
         },
     }
     w("meta.json", json.dumps(meta, ensure_ascii=False, indent=2))
     write_readme(meta, top, stats, outdir, repo, branch)
-    validate(outdir)
+    validate(outdir, len(top_uris))
     return meta
 
 
-def validate(outdir):
-    """自检：生成的订阅必须能被重新解析出同样数量的节点，sing-box 配置必须通过 check。"""
-    import subprocess
-    import tempfile
-    for f, expect in (("all.txt", None), ("top20.txt", None)):
-        txt = open(os.path.join(outdir, f), encoding="utf-8").read()
-        ns = N.extract(txt)
-        print(f"  自检 {f}: 解析 {len(ns)} 条", flush=True)
-        if len(ns) == 0:
-            raise SystemExit("自检失败：%s 无法解析" % f)
-    for f in ("clash.yaml", "top20_clash.yaml"):
-        txt = open(os.path.join(outdir, f), encoding="utf-8").read()
-        ns = N.parse_clash_yaml(txt)
-        print(f"  自检 {f}: 回读 {len(ns)} 个 proxy", flush=True)
-        if not ns:
-            raise SystemExit("自检失败：%s 无法回读" % f)
-    if subprocess.run(["which", "sing-box"], capture_output=True).returncode == 0:
-        for f in ("singbox.json", "top20_singbox.json"):
-            p = os.path.join(outdir, f)
-            r = subprocess.run(["sing-box", "check", "-c", p], capture_output=True)
-            if r.returncode != 0:
-                raise SystemExit("自检失败：%s  %s" % (f, r.stderr.decode()[:600]))
-            print(f"  自检 {f}: sing-box check 通过", flush=True)
-
-
 def write_readme(meta, top, stats, outdir, repo, branch):
-    L = mk_links(repo, branch, "output/clash.yaml")
-    LT = mk_links(repo, branch, "output/top20_clash.yaml")
-    S = mk_links(repo, branch, "output/all_base64.txt")
-    ST = mk_links(repo, branch, "output/top20_base64.txt")
-    J = mk_links(repo, branch, "output/singbox.json")
-    lines = []
-    a = lines.append
-    a("# 免费节点聚合 · 每 12 小时实测延迟排序")
+    C_ = mk_links(repo, branch, "output/clash.yaml")
+    B_ = mk_links(repo, branch, "output/base64.txt")
+    J_ = mk_links(repo, branch, "output/singbox.json")
+    F_ = mk_links(repo, branch, "output/full_clash.yaml")
+    n = meta["nodes_in_subscription"]
+    L = []
+    a = L.append
+    a("# 免费节点订阅 · 延迟最低的 %d 个" % n)
     a("")
-    a(f"最近更新：**{meta['updated_at']}**　|　订阅内节点：**{meta['nodes_in_subscription']}**　| "
-      f"采集源：**{meta['sources_live']}/{meta['sources_total']}** 个可用")
+    a("订阅里**只有 %d 个节点**，是从 %d 个公开源、%d 条候选里实测筛出来的最快那批。"
+      % (n, meta["sources_live"], meta["nodes_measured_total"]))
+    a("在任何设备上导入下面的 raw 链接，拿到的就是这 %d 个，不会塞给你几百个死节点。" % n)
     a("")
-    a("聚合多个公开仓库的节点，全部经 sing-box 逐节点实测 HTTP 延迟，只保留真实可用的，按延迟升序排列。")
+    a("最近更新：**%s**" % meta["updated_at"])
     a("")
-    a("## 导入链接")
+    a("## 一键导入")
     a("")
-    a("| 客户端 | 说明 | 链接 |")
+    a("| 客户端 | 直接点 | 手动粘贴的 raw 地址 |")
     a("| --- | --- | --- |")
-    a(f"| **Shadowrocket** | 全量（{meta['nodes_in_subscription']} 节点，推荐） | `{S['shadowrocket']}` |")
-    a(f"| **Shadowrocket** | 仅延迟前 20 | `{ST['shadowrocket']}` |")
-    a(f"| **Clash / Mihomo** | 全量 YAML | `{L['clash']}` |")
-    a(f"| **Clash / Mihomo** | 仅延迟前 20 | `{LT['clash']}` |")
+    a("| **Shadowrocket / 小火箭** | `%s` | `%s` |" % (B_["shadowrocket"], B_["raw"]))
+    a("| **Clash / Mihomo / Verge** | `%s` | `%s` |" % (C_["clash"], C_["raw"]))
+    a("| **sing-box** | — | `%s` |" % J_["raw"])
     a("")
-    a("订阅原文（https 直链，手动添加用）：")
+    a("raw 在境内访问不畅时，把域名换成 jsDelivr 加速：")
     a("")
     a("```text")
-    a(f"Clash 全量    : {L['raw']}")
-    a(f"Clash Top20   : {LT['raw']}")
-    a(f"Base64 全量   : {S['raw']}")
-    a(f"Base64 Top20  : {ST['raw']}")
-    a(f"sing-box 全量 : {J['raw']}")
-    a(f"jsDelivr 加速 : {L['jsdelivr']}")
+    a(C_["jsdelivr"])
     a("```")
     a("")
-    a("## 延迟最低的 20 个节点")
+    a("## 全部 %d 个节点（按延迟升序）" % n)
     a("")
-    a("| # | 延迟 | 协议 | 地址 | 地区提示 |")
+    a("| # | 延迟 | 协议 | 地址 | 备注 |")
     a("| --- | --- | --- | --- | --- |")
-    for i, n in enumerate(top, 1):
-        nm = (n.get("name") or "").replace("|", "/")[:24]
-        a(f"| {i} | {n['delay']} ms | {n['proto']} | `{n['server']}:{n['port']}` | {nm} |")
+    for i, x in enumerate(top, 1):
+        nm = (x.get("name") or "").replace("|", "/")[:26]
+        a("| %d | %d ms | %s | `%s:%d` | %s |" % (i, x["delay"], x["proto"], x["server"], x["port"], nm))
     a("")
-    a("## 数据来源（GitHub 高星仓库优先）")
+    a("## 采集源")
     a("")
-    a("| 仓库 | Stars | 平台 | 本次抓取节点 |")
+    a("| 仓库 | Stars | 平台 | 抓到 |")
     a("| --- | --- | --- | --- |")
     for s in sorted(stats, key=lambda x: (-x.get("stars", 0), x["repo"])):
         st = "—" if not s.get("stars") else str(s["stars"])
-        cnt = s["nodes"] if s["live"] else "不可用"
-        a(f"| {s['repo']} | {st} | {s.get('platform', 'github')} | {cnt} |")
+        a("| %s | %s | %s | %s |" % (s["repo"], st, s.get("platform", "github"),
+                                      s["nodes"] if s["live"] else "不可用"))
     a("")
-    a("## 工作方式")
+    a("## 怎么筛的")
     a("")
-    a("1. 并发拉取全部源（订阅原文 / Clash YAML / base64 三种形态都能解析）。")
-    a("2. 按 `协议+服务器+端口+凭据` 去重。")
-    a("3. TCP 连通性预筛（2.5s 超时，砍掉死节点）。")
-    a("4. 起本地 sing-box，通过其 Clash API 对每个节点真实发起 `generate_204` 请求测延迟。")
-    a("5. 只保留测通且有延迟值的节点，按延迟升序，输出订阅。")
+    a("1. 并发拉全部源，解析分享链接 / base64 / Clash YAML 三种形态；")
+    a("2. 按 `协议+服务器+端口+凭据` 去重；")
+    a("3. TCP 预筛砍掉死节点；")
+    a("4. 起 sing-box，通过 Clash API 对每个节点真实请求 `generate_204` 测延迟；")
+    a("5. 只留测通且有延迟值的，升序取前 %d。" % n)
+    a("")
+    a("- 全量 %d 条在 `output/full_clash.yaml`，仅供排查，不建议导入。" % meta["nodes_measured_total"])
+    a("- 生成后会自检：base64 回读节点数、Clash 回读 proxy 数、sing-box `check` 全过才提交。")
     a("")
     a("## 自动化")
     a("")
-    a("GitHub Actions 每天 00:00 / 12:00 UTC+8 自动跑一遍并提交结果，见 `.github/workflows/update.yml`。")
+    a("全部在 GitHub Actions 云端跑，每天 **00:00 / 12:00**（UTC+9）各一次，结果自动提交回本仓库。")
+    a("延迟由云端 runner 测出，反映的是 runner 所在网络到达各节点的速度。")
     a("")
-    a("> 节点均来自互联网公开分享，仅用于学习研究，请勿用于非法用途。延迟数据为更新时刻实测值。")
+    a("> 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。")
     with open(os.path.join(outdir, "..", "README.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write("\n".join(L) + "\n")
 
+
+def validate(outdir, expect):
+    """自检：主订阅必须正好解析出 expect 个节点，配置必须能被 sing-box 接受。"""
+    import subprocess
+    b64 = open(os.path.join(outdir, "base64.txt"), encoding="utf-8").read().strip()
+    got = len(N.extract(base64.b64decode(b64).decode()))
+    print("  自检 base64.txt: %d 条" % got, flush=True)
+    if got != expect:
+        raise SystemExit("自检失败：base64.txt 期望 %d 条，实际 %d 条" % (expect, got))
+    for f in ("clash.yaml", "full_clash.yaml"):
+        cnt = len(N.parse_clash_yaml(open(os.path.join(outdir, f), encoding="utf-8").read()))
+        print("  自检 %s: 回读 %d 个 proxy" % (f, cnt), flush=True)
+        if cnt == 0:
+            raise SystemExit("自检失败：%s 回读为空" % f)
+    if subprocess.run(["which", "sing-box"], capture_output=True).returncode == 0:
+        r = subprocess.run(["sing-box", "check", "-c", os.path.join(outdir, "singbox.json")],
+                           capture_output=True)
+        if r.returncode != 0:
+            raise SystemExit("自检失败：singbox.json  " + r.stderr.decode()[:500])
+        print("  自检 singbox.json: check 通过", flush=True)
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sources", default=os.path.join(os.path.dirname(__file__), "sources.json"))
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "output"))
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap.add_argument("--sources", default=os.path.join(here, "sources.json"))
+    ap.add_argument("--out", default=os.path.join(here, "..", "output"))
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "hulibuld/free-nodes-daily"))
     ap.add_argument("--branch", default=os.environ.get("GITHUB_REF_NAME", "main"))
+    ap.add_argument("--top", type=int, default=TOP_N)
     ap.add_argument("--keep", type=int, default=KEEP_N)
-    ap.add_argument("--skip-measure", action="store_true")
     args = ap.parse_args()
     started = time.time()
 
     print("[1/5] 抓取源...", flush=True)
     ns, stats = M.collect(args.sources)
     for s in stats:
-        print(f"  {'OK ' if s['live'] else 'FAIL'} {s['repo']:48s} {s['nodes']:6d}", flush=True)
-    print(f"  合计 {len(ns)} 条", flush=True)
+        print("  %s %-46s %6d" % ("OK  " if s["live"] else "FAIL", s["repo"], s["nodes"]), flush=True)
+    print("  合计 %d 条" % len(ns), flush=True)
 
     print("[2/5] 去重...", flush=True)
     uniq = M.dedupe(ns)
-    print(f"  去重后 {len(uniq)}", flush=True)
+    print("  去重后 %d" % len(uniq), flush=True)
 
-    if args.skip_measure:
-        alive = [dict(n, delay=9999) for n in uniq]
-    else:
-        print("[3/5] TCP 预筛...", flush=True)
-        alive = M.prefilter(uniq)
-        print(f"  TCP 可达 {len(alive)}", flush=True)
-        print("[4/5] sing-box 实测延迟...", flush=True)
-        alive = M.measure(alive, test_url=TEST_URL)
-        print(f"  测通 {len(alive)}", flush=True)
+    print("[3/5] TCP 预筛...", flush=True)
+    alive = M.prefilter(uniq)
+    print("  TCP 可达 %d" % len(alive), flush=True)
+
+    print("[4/5] sing-box 实测延迟...", flush=True)
+    measured = M.measure(alive, test_url=TEST_URL)
+    print("  测通 %d" % len(measured), flush=True)
+    if not measured:
+        raise SystemExit("没有任何节点测通，放弃更新（保留上一版）")
 
     print("[5/5] 生成订阅...", flush=True)
-    keep = alive[:args.keep]
-    top = keep[:TOP_N]
-    meta = write_outputs(keep, top, stats, args.out, args.repo, args.branch, started)
-    print(f"  已写入 {args.out}：全量 {meta['nodes_in_subscription']} 节点，Top20 最慢 {top[-1]['delay'] if top else 0}ms", flush=True)
+    top = measured[:args.top]
+    full = measured[:args.keep]
+    meta = write_outputs(top, full, stats, args.out, args.repo, args.branch, started)
+    print("  主订阅 %d 个，最慢 %dms；全量 %d 个备查"
+          % (meta["nodes_in_subscription"], top[-1]["delay"], len(full)), flush=True)
     print("完成，用时 %.1fs" % (time.time() - started), flush=True)
 
 

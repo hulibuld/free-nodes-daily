@@ -2,9 +2,9 @@ name: Update Nodes
 
 on:
   schedule:
-    # 每天 00:00 与 12:00（UTC+8）
-    - cron: "0 16 * * *"   # 00:00 Asia/Shanghai
-    - cron: "0 4 * * *"    # 12:00 Asia/Shanghai
+    # 每天 00:00 与 12:00（UTC+9）
+    - cron: "0 15 * * *"   # 00:00 JST
+    - cron: "0 3 * * *"    # 12:00 JST
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -40,16 +40,16 @@ jobs:
           GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |
           cd scripts
-          python3 build.py --keep 200
+          python3 build.py --top 20 --keep 300
 
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md output/
+          git add -A -- README.md output/
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
-          else
-            git commit -m "chore: 更新节点订阅 $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "chore: 更新节点订阅 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
