@@ -238,13 +238,32 @@ def _probe_via_custom_asia(targets: list[tuple[str, int, bool]], probe_url: str)
     return out
 
 
-def _gp_single(host: str, port: int, is_udp: bool, regions: tuple[str, ...], hdrs: dict[str, str]) -> tuple[int, str] | None:
+class Quota:
+    """Globalping 请求计数：一个目标可能用掉 TCP+ICMP 两次，必须按真实消耗扣额度。"""
+
+    def __init__(self, remaining: int) -> None:
+        self.left = max(0, remaining)
+
+    def take(self) -> bool:
+        if self.left <= 0:
+            return False
+        self.left -= 1
+        return True
+
+
+def _gp_single(
+    host: str, port: int, is_udp: bool, regions: tuple[str, ...],
+    hdrs: dict[str, str], quota: Quota | None = None,
+) -> tuple[int, str] | None:
     """用 Globalping 从亚洲点位测单个目标；一次请求同时下发给 JP/HK/TW，取最快探针结果。
 
-    每次调用只消耗 1 个测量配额，避免逐地区重试把 250/h 的免费额度打光。
+    TCP 被防火墙屏蔽时回退 ICMP 探测机房存活，但每个协议各消耗 1 次配额，
+    所以必须通过 quota 计数，额度用尽立刻停手，避免请求被 429 静默丢弃。
     """
     protos = ("ICMP",) if is_udp else ("TCP", "ICMP")
     for proto in protos:
+        if quota is not None and not quota.take():
+            return None
         opts: dict = {"protocol": proto, "packets": 3}
         if proto == "TCP":
             opts["port"] = port
@@ -331,7 +350,7 @@ def _pick_targets(alive: list[tuple[Node, int]], max_targets: int) -> list[tuple
 def measure_asia_rtt(
     alive: list[tuple[Node, int]],
     regions: tuple[str, ...] = ("JP", "HK", "TW"),
-    max_targets: int = 120,
+    max_targets: int = 200,
 ) -> dict[tuple[str, int], tuple[int, str]]:
     """对存活节点按 (server, port) 去重后，从亚洲点位（JP/HK/TW）实测网络 RTT。"""
     uniq_targets = _pick_targets(alive, max_targets)
@@ -352,15 +371,27 @@ def measure_asia_rtt(
             gp_hdrs["Authorization"] = f"Bearer {tok}"
         lim = _json_req(f"{GP_BASE}/limits", headers=gp_hdrs, timeout=10)
         rem = (((lim or {}).get("rateLimit") or {}).get("measurements") or {}).get("create", {}).get("remaining", 0)
-        budget = max(0, min(rem - 5, len(remaining_targets)))
+        # 一个目标最多消耗 2 次（TCP + ICMP 回退），按最坏情况估算可测目标数
+        quota = Quota(rem - 5)
+        budget = min(len(remaining_targets), quota.left)
         if budget > 0:
-            print(f"  [亚洲测速] Globalping ({'/'.join(regions)}) 测速 {budget} 个目标（剩余配额 {rem}）...", flush=True)
+            print(
+                f"  [亚洲测速] Globalping ({'/'.join(regions)}) 测速 {budget} 个目标"
+                f"（剩余配额 {rem}，TCP+ICMP 回退最多再耗一倍）...",
+                flush=True,
+            )
             batch = remaining_targets[:budget]
             with ThreadPoolExecutor(max_workers=6) as ex:
-                for (h, p, _), res in zip(batch, ex.map(lambda t: _gp_single(t[0], t[1], t[2], regions, gp_hdrs), batch)):
+                for (h, p, _), res in zip(
+                    batch,
+                    ex.map(lambda t: _gp_single(t[0], t[1], t[2], regions, gp_hdrs, quota), batch),
+                ):
                     if res:
                         measured[(h, p)] = res
-            print(f"  [亚洲测速] Globalping 累计命中 {len(measured)}/{len(uniq_targets)}", flush=True)
+            print(
+                f"  [亚洲测速] Globalping 命中 {len(measured)}/{len(uniq_targets)}，剩余配额 {quota.left}",
+                flush=True,
+            )
         else:
             print(f"  [亚洲测速] Globalping 配额不足（remaining={rem}），未命中节点将优雅降级", flush=True)
 
