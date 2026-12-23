@@ -2,8 +2,8 @@
 
 订阅内仅保留 **73 个真实可用的高多样性节点**，从 32 个公开源、300 条端到端验活候选中筛选得出。
 
-- 最近更新：**2026-12-23 01:59:43 UTC**
-- 测速点位：**HK-ICMP / HK-TCP / JP-ICMP / JP-TCP / TW-ICMP / US-Fallback**（全云端自动测量，不再被美国 Runner 延迟带偏）
+- 最近更新：**2026-12-23 02:13:19 UTC**
+- 测速点位：**HK-TCP / JP-ICMP / JP-TCP / TW-ICMP / US-Fallback**（全云端自动测量，不再被美国 Runner 延迟带偏）
 - 多样性保障：强制分散 `/24` 网段、共享凭据与重复主机，杜绝单一节点池霸榜
 
 ## 订阅地址（复制导入）
@@ -22,89 +22,89 @@
 
 | # | 延迟 / 测速点 | 归属地 | 协议 | 地址 |
 | --- | --- | --- | --- | --- |
-| 1 | 1 ms (JP-TCP) | 🇸🇬 SG | trojan | `www.wto.org:8443` |
-| 2 | 1 ms (JP-TCP) | 🇹🇼 TW | vmess | `136.176.200.6:11371` |
-| 3 | 1 ms (JP-TCP) | 🇹🇼 TW | ss | `136.176.200.18:19999` |
-| 4 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.209:443` |
-| 5 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `172.105.197.24:443` |
-| 6 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `45.76.100.165:443` |
-| 7 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.137:443` |
-| 8 | 1 ms (JP-TCP) | 🇯🇵 JP | ss | `149.88.103.207:19999` |
-| 9 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `82.47.148.24:11371` |
-| 10 | 2 ms (JP-TCP) | 🇯🇵 JP | vless | `116.206.93.33:443` |
-| 11 | 2 ms (HK-ICMP) | 🇭🇰 HK | hysteria2 | `192.253.229.199:443` |
-| 12 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.216.9.41:5555` |
-| 13 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.216.8.0:5555` |
-| 14 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.209.253.145:16888` |
-| 15 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.211.175.236:8443` |
-| 16 | 3 ms (JP-TCP) | 🇯🇵 JP | vless | `31.76.91.98:443` |
-| 17 | 3 ms (TW-ICMP) | 🇹🇼 TW | hysteria2 | `vpn-tw-002.fastervpn.world:443` |
-| 18 | 9 ms (JP-TCP) | 🇯🇵 JP | trojan | `logical-kodiak.otter826.click:443` |
-| 19 | 17 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `185.184.223.135:443` |
-| 20 | 29 ms (JP-TCP) | 🇯🇵 JP | vmess | `161.33.20.255:8880` |
-| 21 | 196 ms (HK-TCP) | 🇰🇷 KR | vless | `202.50.253.133:52014` |
-| 22 | 262 ms (HK-TCP) | 🇸🇬 SG | vless | `w1.marrowby.pics:50475` |
-| 23 | 273 ms (HK-TCP) | 🇸🇬 SG | vless | `153.80.254.21:50475` |
-| 24 | 14 ms (US-Fallback) | 🌐 ?? | vless | `47.253.226.114:443` |
-| 25 | 14 ms (US-Fallback) | 🇺🇸 US | vless | `5.161.18.186:443` |
-| 26 | 14 ms (US-Fallback) | 🇺🇸 US | vless | `67.220.95.205:52014` |
-| 27 | 16 ms (US-Fallback) | 🇺🇸 US | vmess | `67.220.95.3:18000` |
-| 28 | 21 ms (US-Fallback) | 🇺🇸 US | vless | `104.21.43.115:443` |
-| 29 | 22 ms (US-Fallback) | 🇺🇸 US | ss | `15.204.247.244:4444` |
-| 30 | 22 ms (US-Fallback) | 🇺🇸 US | ss | `135.148.42.13:8388` |
-| 31 | 25 ms (US-Fallback) | 🇺🇸 US | vless | `172.64.80.1:2053` |
-| 32 | 26 ms (US-Fallback) | 🇺🇸 US | vless | `192.65.217.123:443` |
-| 33 | 27 ms (US-Fallback) | 🌐 ?? | vless | `104.18.109.147:2052` |
-| 34 | 27 ms (US-Fallback) | 🇺🇸 US | vless | `188.114.98.0:443` |
-| 35 | 27 ms (US-Fallback) | 🇺🇸 US | vless | `104.20.28.74:8080` |
-| 36 | 28 ms (US-Fallback) | 🇺🇸 US | vless | `www.speedtest.net:443` |
-| 37 | 28 ms (US-Fallback) | 🇺🇸 US | vless | `185.193.29.123:443` |
-| 38 | 28 ms (US-Fallback) | 🇺🇸 US | vless | `k9-85j.pages.dev:443` |
-| 39 | 29 ms (US-Fallback) | 🇺🇸 US | vless | `104.19.57.218:2053` |
-| 40 | 29 ms (US-Fallback) | 🇺🇸 US | vmess | `67.220.85.46:18000` |
-| 41 | 29 ms (US-Fallback) | 🇺🇸 US | ss | `38.99.82.34:443` |
-| 42 | 29 ms (US-Fallback) | 🇺🇸 US | vless | `104.18.41.145:443` |
-| 43 | 30 ms (US-Fallback) | 🇺🇸 US | vless | `172.66.0.118:2087` |
-| 44 | 30 ms (US-Fallback) | 🇺🇸 US | vless | `saas.sin.fan:443` |
-| 45 | 30 ms (US-Fallback) | 🇺🇸 US | ss | `138.197.89.234:28960` |
-| 46 | 30 ms (US-Fallback) | 🌐 ?? | vless | `188.114.97.6:443` |
-| 47 | 30 ms (US-Fallback) | 🇺🇸 US | vless | `172.67.75.172:443` |
-| 48 | 30 ms (US-Fallback) | 🇺🇸 US | ss | `44.198.255.24:24048` |
-| 49 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `188.164.248.123:8443` |
-| 50 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `104.18.1.1:2083` |
-| 51 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `104.16.205.65:2083` |
-| 52 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `104.21.70.21:8080` |
-| 53 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `172.66.47.45:443` |
-| 54 | 31 ms (US-Fallback) | 🇺🇸 US | ss | `40.160.86.43:8388` |
-| 55 | 32 ms (US-Fallback) | 🇺🇸 US | vless | `172.64.145.94:443` |
-| 56 | 32 ms (US-Fallback) | 🇺🇸 US | vless | `104.16.82.253:2087` |
-| 57 | 32 ms (US-Fallback) | 🇺🇸 US | vless | `104.16.183.101:2087` |
-| 58 | 32 ms (US-Fallback) | 🇺🇸 US | vless | `172.67.144.53:443` |
-| 59 | 32 ms (US-Fallback) | 🇺🇸 US | ss | `198.98.53.130:443` |
-| 60 | 33 ms (US-Fallback) | 🇺🇸 US | vless | `104.24.30.89:443` |
-| 61 | 33 ms (US-Fallback) | 🇺🇸 US | vless | `japan.com:2053` |
-| 62 | 34 ms (US-Fallback) | 🇺🇸 US | vless | `104.17.3.81:443` |
-| 63 | 34 ms (US-Fallback) | 🇺🇸 US | vless | `104.19.173.68:8080` |
-| 64 | 34 ms (US-Fallback) | 🇺🇸 US | vless | `172.64.144.240:443` |
-| 65 | 34 ms (US-Fallback) | 🇺🇸 US | vless | `8.39.125.162:2053` |
-| 66 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `172.66.47.56:443` |
-| 67 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `172.67.208.235:2096` |
-| 68 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `162.159.236.234:2053` |
-| 69 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `104.21.3.133:2083` |
-| 70 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `104.21.1.78:443` |
-| 71 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `104.19.17.55:2096` |
-| 72 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `172.67.133.103:443` |
-| 73 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `172.67.160.81:443` |
+| 1 | 1 ms (HK-TCP) | 🇸🇬 SG | trojan | `www.wto.org:8443` |
+| 2 | 1 ms (JP-TCP) | 🇹🇼 TW | ss | `136.176.200.9:19999` |
+| 3 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `136.176.200.6:11371` |
+| 4 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.235:443` |
+| 5 | 1 ms (JP-TCP) | 🇯🇵 JP | ss | `149.88.103.207:19999` |
+| 6 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `139.162.91.137:443` |
+| 7 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `45.76.100.165:443` |
+| 8 | 1 ms (JP-TCP) | 🇯🇵 JP | vmess | `82.47.148.26:1270` |
+| 9 | 1 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `185.184.223.135:443` |
+| 10 | 1 ms (JP-TCP) | 🇯🇵 JP | vless | `31.76.91.98:443` |
+| 11 | 2 ms (JP-TCP) | 🇯🇵 JP | trojan | `logical-kodiak.otter826.click:443` |
+| 12 | 2 ms (JP-TCP) | 🇯🇵 JP | vless | `172.105.197.24:443` |
+| 13 | 2 ms (JP-TCP) | 🇯🇵 JP | vless | `116.206.93.33:443` |
+| 14 | 2 ms (TW-ICMP) | 🇹🇼 TW | hysteria2 | `vpn-tw-002.fastervpn.world:443` |
+| 15 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `47.91.15.175:5555` |
+| 16 | 3 ms (JP-TCP) | 🇯🇵 JP | ss | `8.216.15.46:5555` |
+| 17 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.209.253.145:16888` |
+| 18 | 3 ms (JP-ICMP) | 🇯🇵 JP | hysteria2 | `8.211.175.236:8443` |
+| 19 | 3 ms (TW-ICMP) | 🇹🇼 TW | hysteria2 | `103.115.109.49:443` |
+| 20 | 10 ms (JP-TCP) | 🇯🇵 JP | vmess | `161.33.20.255:8880` |
+| 21 | 32 ms (JP-TCP) | 🇰🇷 KR | vmess | `132.145.80.230:80` |
+| 22 | 34 ms (HK-TCP) | 🇸🇬 SG | vless | `free.server.darknetlk.com:443` |
+| 23 | 42 ms (HK-TCP) | 🇸🇬 SG | vless | `149.88.106.72:52014` |
+| 24 | 205 ms (HK-TCP) | 🇰🇷 KR | vless | `202.50.253.133:52014` |
+| 25 | 237 ms (HK-TCP) | 🇸🇬 SG | vless | `w1.marrowby.pics:50475` |
+| 26 | 237 ms (HK-TCP) | 🇸🇬 SG | vless | `153.80.254.21:50475` |
+| 27 | 20 ms (US-Fallback) | 🌐 ?? | vless | `47.253.226.114:443` |
+| 28 | 21 ms (US-Fallback) | 🇺🇸 US | vmess | `67.220.95.3:18000` |
+| 29 | 21 ms (US-Fallback) | 🇺🇸 US | vless | `5.161.18.186:443` |
+| 30 | 23 ms (US-Fallback) | 🇺🇸 US | ss | `44.198.255.24:24048` |
+| 31 | 30 ms (US-Fallback) | 🇺🇸 US | ss | `15.204.247.244:4444` |
+| 32 | 30 ms (US-Fallback) | 🇺🇸 US | vless | `104.18.109.147:8080` |
+| 33 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `japan.com:2053` |
+| 34 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `104.18.33.97:8080` |
+| 35 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `172.64.156.230:443` |
+| 36 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `172.66.47.45:443` |
+| 37 | 31 ms (US-Fallback) | 🇺🇸 US | vless | `216.205.52.123:443` |
+| 38 | 31 ms (US-Fallback) | 🇺🇸 US | ss | `40.160.86.43:8388` |
+| 39 | 32 ms (US-Fallback) | 🇺🇸 US | vless | `104.19.57.218:2053` |
+| 40 | 32 ms (US-Fallback) | 🇺🇸 US | ss | `15.204.247.124:2375` |
+| 41 | 32 ms (US-Fallback) | 🌐 ?? | vless | `104.26.0.1:443` |
+| 42 | 32 ms (US-Fallback) | 🇺🇸 US | vless | `snowflake.com:443` |
+| 43 | 33 ms (US-Fallback) | 🇺🇸 US | vless | `159.89.87.21:28190` |
+| 44 | 33 ms (US-Fallback) | 🇺🇸 US | vless | `172.66.47.56:443` |
+| 45 | 33 ms (US-Fallback) | 🇺🇸 US | vless | `14f7f5f0.mrbl69black.pages.dev:443` |
+| 46 | 33 ms (US-Fallback) | 🇺🇸 US | vless | `192.65.217.123:443` |
+| 47 | 34 ms (US-Fallback) | 🇺🇸 US | vless | `saas.sin.fan:443` |
+| 48 | 34 ms (US-Fallback) | 🇺🇸 US | ss | `15.204.246.108:8881` |
+| 49 | 34 ms (US-Fallback) | 🇺🇸 US | vless | `singapore.com:8443` |
+| 50 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `www.speedtest.net:2053` |
+| 51 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `wangcai.cf.877774.xyz:443` |
+| 52 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `190.93.244.166:2096` |
+| 53 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `104.21.32.240:8443` |
+| 54 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `104.19.173.68:8080` |
+| 55 | 35 ms (US-Fallback) | 🇺🇸 US | ss | `135.148.42.13:8388` |
+| 56 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `188.114.98.0:443` |
+| 57 | 35 ms (US-Fallback) | 🇺🇸 US | vless | `172.64.150.18:443` |
+| 58 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `172.64.152.9:2096` |
+| 59 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `162.159.152.58:2087` |
+| 60 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `172.67.68.132:2083` |
+| 61 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `172.66.137.96:443` |
+| 62 | 36 ms (US-Fallback) | 🇸🇬 SG | vless | `104.26.13.31:8080` |
+| 63 | 36 ms (US-Fallback) | 🇺🇸 US | vless | `openai.com:443` |
+| 64 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `104.24.30.89:443` |
+| 65 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `104.25.140.242:443` |
+| 66 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `27.50.48.13:443` |
+| 67 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `104.16.82.253:2087` |
+| 68 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `188.114.97.6:443` |
+| 69 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `104.21.3.133:2083` |
+| 70 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `104.18.79.242:443` |
+| 71 | 38 ms (US-Fallback) | 🇺🇸 US | vless | `104.27.25.196:443` |
+| 72 | 39 ms (US-Fallback) | 🇺🇸 US | vless | `104.18.39.135:2096` |
+| 73 | 39 ms (US-Fallback) | 🇺🇸 US | vless | `188.164.248.123:8443` |
 
 ## 采集源状态
 
 | 仓库 | Stars | 平台 | 抓到 |
 | --- | --- | --- | --- |
 | freefq/free | 44163 | github | 14 |
-| Pawdroid/Free-servers | 20511 | github | 8 |
+| Pawdroid/Free-servers | 20511 | github | 3 |
 | free-nodes/clashfree | 17817 | github | 1 |
 | free-nodes/v2rayfree | 16052 | github | 61 |
-| igareck/vpn-configs-for-russia | 10139 | github | 61 |
+| igareck/vpn-configs-for-russia | 10139 | github | 117 |
 | ermaozi/get_subscribe | 9765 | github | 454 |
 | awesome-vpn/awesome-vpn | 7231 | github | 24 |
 | free18/v2ray | 6251 | github | 4 |
@@ -119,7 +119,7 @@
 | snakem982/proxypool | 2368 | github | 59 |
 | Leon406/SubCrawler | 1585 | github | 339 |
 | 0xRadikal/Free-v2ray-Configs | 1021 | github | 2500 |
-| roosterkid/openproxylist | 974 | github | 133 |
+| roosterkid/openproxylist | 974 | github | 135 |
 | mfuu/FreeProxies | 939 | github | 40 |
 | Ruk1ng001/freeSub | 849 | github | 66 |
 | ts-sf/fly | 723 | github | 197 |
