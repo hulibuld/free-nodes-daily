@@ -2,9 +2,9 @@ name: Update Nodes
 
 on:
   schedule:
-    # 每天 00:00 与 12:00（UTC+9）
-    - cron: "0 15 * * *"   # 00:00 JST
-    - cron: "0 3 * * *"    # 12:00 JST
+    # 每天 00:37 与 12:37（UTC+9），避开整点队列高峰
+    - cron: "37 15 * * *"  # 00:37 JST
+    - cron: "37 3 * * *"   # 12:37 JST
   workflow_dispatch:
 
 permissions:
