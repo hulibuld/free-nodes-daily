@@ -176,7 +176,7 @@ def persist_healed(sources_path: str, healed: list[dict]) -> None:
     for s in cfg["sources"]:
         u = by_name.get(s["name"])
         if u and u not in s.get("urls", []):
-            s["urls"] = [u]
+            s["urls"] = [u] + s.get("urls", [])[:2]
             changed += 1
     if changed:
         with open(sources_path, "w", encoding="utf-8") as f:
@@ -208,5 +208,8 @@ def collect(sources_path: str, per_source_cap: int = 2500) -> tuple[list[Node], 
 def dedupe(nodes: list[Node]) -> list[Node]:
     seen: dict[str, Node] = {}
     for n in nodes:
-        seen.setdefault(n.fingerprint, n)
+        k = n.fingerprint
+        cur = seen.get(k)
+        if cur is None or (not cur.name and n.name):
+            seen[k] = n
     return list(seen.values())

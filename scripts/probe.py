@@ -1,7 +1,7 @@
 """两阶段全云端测速与筛选：
 Stage 0: 协议感知预筛（跳过 UDP 协议 Hysteria2/TUIC，避免误杀）
 Stage 1: sing-box 端到端协议验活（generate_204）
-Stage 2: 亚洲云端测速点（JP/HK/TW）真实网络延迟测量（自定义亚洲探针 -> Globalping API -> 优雅降级）
+Stage 2: 亚洲云端测速点（JP/HK/TW）真实网络延迟测量（自定义亚洲探针 -> Globalping 单探针 + 达标早停）
 Stage 3: 地区标注与网段 / 凭据 / 主机多样性 Top-N 筛选
 """
 from __future__ import annotations
@@ -16,6 +16,7 @@ import re
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.parse as up
 import urllib.request
@@ -42,6 +43,12 @@ _REGION_HINTS: tuple[tuple[str, str], ...] = (
     ("CA", r"🇨🇦|\bCA\b|加拿大|Canada"),
     ("AU", r"🇦🇺|\bAU\b|澳大利亚|澳洲|Australia"),
     ("RU", r"🇷🇺|\bRU\b|俄罗斯|俄羅斯|Russia"),
+)
+
+ASIA_HINT_RE = re.compile(
+    r"🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇰🇷|\bHK\b|\bTW\b|\bJP\b|\bSG\b|\bKR\b|"
+    r"香港|台湾|台灣|日本|新加坡|韩国|韓國|Tokyo|Osaka|Hong\s*Kong|Taipei|Singapore|Seoul",
+    re.IGNORECASE,
 )
 
 
@@ -238,123 +245,146 @@ def _probe_via_custom_asia(targets: list[tuple[str, int, bool]], probe_url: str)
     return out
 
 
-class Quota:
-    """Globalping 请求计数：一个目标可能用掉 TCP+ICMP 两次，必须按真实消耗扣额度。"""
+class _ProbeState:
+    """线程安全的 Globalping 配额与达标早停控制。"""
 
-    def __init__(self, remaining: int) -> None:
+    def __init__(self, remaining: int, target_hits: int) -> None:
+        self._lock = threading.Lock()
         self.left = max(0, remaining)
+        self.hits = 0
+        self.target_hits = target_hits
+        self.done = threading.Event()
+        if self.left == 0 or self.target_hits <= 0:
+            self.done.set()
 
-    def take(self) -> bool:
-        if self.left <= 0:
-            return False
-        self.left -= 1
-        return True
+    def take(self, cost: int = 1) -> bool:
+        with self._lock:
+            if self.done.is_set() or self.left < cost:
+                self.done.set()
+                return False
+            self.left -= cost
+            return True
+
+    def record_hit(self) -> None:
+        with self._lock:
+            self.hits += 1
+            if self.hits >= self.target_hits:
+                self.done.set()
 
 
 def _gp_single(
     host: str, port: int, is_udp: bool, regions: tuple[str, ...],
-    hdrs: dict[str, str], quota: Quota | None = None,
+    hdrs: dict[str, str], state: _ProbeState,
 ) -> tuple[int, str] | None:
-    """用 Globalping 从亚洲点位测单个目标；一次请求同时下发给 JP/HK/TW，取最快探针结果。
+    """用 Globalping 单亚洲探针测单个目标（严格消耗 1 次配额）。
 
-    TCP 被防火墙屏蔽时回退 ICMP 探测机房存活，但每个协议各消耗 1 次配额，
-    所以必须通过 quota 计数，额度用尽立刻停手，避免请求被 429 静默丢弃。
+    - TCP 节点只测 TCP SYN RTT，不做 ICMP 回退（亚洲连不上代理端口即不可用，避免浪费配额与假活）；
+    - UDP 节点（Hysteria2/TUIC）测 ICMP RTT；
+    - 优先使用首个亚洲主锚点（如 JP），仅当该地区创建测量失败时才顺延尝试下一地区（HK/TW）。
     """
-    protos = ("ICMP",) if is_udp else ("TCP", "ICMP")
-    for proto in protos:
-        if quota is not None and not quota.take():
+    if state.done.is_set():
+        return None
+    proto = "ICMP" if is_udp else "TCP"
+    opts: dict = {"protocol": proto, "packets": 3}
+    if proto == "TCP":
+        opts["port"] = port
+
+    mid = None
+    used_cc = regions[0]
+    for cc in regions:
+        if not state.take(1):
             return None
-        opts: dict = {"protocol": proto, "packets": 3}
-        if proto == "TCP":
-            opts["port"] = port
         created = _json_req(
             f"{GP_BASE}/measurements",
             payload={
                 "target": host, "type": "ping",
-                "locations": [{"country": cc, "limit": 1} for cc in regions],
+                "locations": [{"country": cc, "limit": 1}],
                 "measurementOptions": opts,
             },
             headers=hdrs, timeout=15,
         )
-        if not isinstance(created, dict) or not created.get("id"):
-            continue
-        mid = created["id"]
-        for _ in range(12):
-            time.sleep(1.2)
-            polled = _json_req(f"{GP_BASE}/measurements/{mid}", headers=hdrs, timeout=10)
-            if not isinstance(polled, dict):
-                break
-            if polled.get("status") == "in-progress":
-                continue
-            best: tuple[int, str] | None = None
-            for item in polled.get("results") or []:
-                stats = (item.get("result") or {}).get("stats") or {}
-                avg = stats.get("avg")
-                if not isinstance(avg, (int, float)) or avg <= 0:
-                    continue
-                probe_cc = (item.get("probe") or {}).get("country") or "?"
-                cand = (max(1, round(avg)), f"{probe_cc}-{proto}")
-                if best is None or cand[0] < best[0]:
-                    best = cand
-            if best:
-                return best
+        if isinstance(created, dict) and created.get("id"):
+            mid = created["id"]
+            used_cc = cc
             break
+    if not mid:
+        return None
+
+    for _ in range(10):
+        if state.done.is_set():
+            return None
+        time.sleep(1.2)
+        polled = _json_req(f"{GP_BASE}/measurements/{mid}", headers=hdrs, timeout=10)
+        if not isinstance(polled, dict):
+            return None
+        if polled.get("status") == "in-progress":
+            continue
+        for item in polled.get("results") or []:
+            stats = (item.get("result") or {}).get("stats") or {}
+            avg = stats.get("avg")
+            if isinstance(avg, (int, float)) and avg > 0:
+                probe_cc = (item.get("probe") or {}).get("country") or used_cc
+                state.record_hit()
+                return max(1, round(avg)), f"{probe_cc}-{proto}"
+        return None
     return None
 
 
-ASIA_HINT_RE = re.compile(r"🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇰🇷|\bHK\b|\bTW\b|\bJP\b|\bSG\b|\bKR\b|香港|台湾|台灣|日本|新加坡|韩国|韓國|Tokyo|Osaka|Hong\s*Kong|Taipei|Singapore|Seoul", re.IGNORECASE)
-
-
-def _pick_targets(alive: list[tuple[Node, int]], max_targets: int) -> list[tuple[str, int, bool]]:
-    """挑选送去亚洲测速的目标。
-
-    alive 是按美国 runner 延迟升序排的，直接截断只会得到「美国最快的 N 个」，
-    那批几乎全是美国节点，拿去问东京探针等于白测。所以按优先级重排：
-      1) 备注里带亚洲地区线索（日本/香港/台湾/新加坡/韩国）的节点优先；
-      2) 其余按 /24 网段轮转取样，保证覆盖广而不是堆在少数机房；
-      3) 每组内部仍按 runner 延迟升序。
+def _pick_targets(
+    alive: list[tuple[Node, int]],
+    max_targets: int,
+    max_per_subnet: int = 3,
+    max_per_cred: int = 3,
+) -> list[tuple[str, int, bool]]:
+    """按主机去重并前置多样性限额，挑选最值得送去亚洲测速的目标：
+      1) 每个 server IP 只选 1 条（与 select_diverse 的 max_per_host=1 对齐，不重复测同主机多端口）；
+      2) 备注带亚洲地区线索（HK/TW/JP/SG/KR）优先；
+      3) 其余按 /24 网段轮转取样，且每 /24 与每凭据最多抽 3 条，避免把配额浪费在会被多样性筛掉的节点上。
     """
-    seen_key: set[tuple[str, int]] = set()
+    seen_host: set[str] = set()
     hinted: list[tuple[Node, int]] = []
     rest: list[tuple[Node, int]] = []
     for n, ms in alive:
-        key = (n.server, n.port)
-        if key in seen_key:
+        if n.server in seen_host:
             continue
-        seen_key.add(key)
+        seen_host.add(n.server)
         (hinted if ASIA_HINT_RE.search(n.name or "") else rest).append((n, ms))
 
-    # 按网段分桶轮转，避免单一机房霸占名额
     buckets: dict[str, list[tuple[Node, int]]] = {}
     for n, ms in rest:
         buckets.setdefault(n.subnet_key, []).append((n, ms))
     order = sorted(buckets.values(), key=lambda b: b[0][1])
     rotated: list[tuple[Node, int]] = []
-    idx = 0
-    while len(rotated) < len(rest):
+    for idx in range(max_per_subnet):
         for b in order:
             if idx < len(b):
                 rotated.append(b[idx])
-        idx += 1
-        if idx > 500:
-            break
 
+    sub_cnt: Counter[str] = Counter()
+    cred_cnt: Counter[str] = Counter()
     picked: list[tuple[str, int, bool]] = []
     for n, _ in hinted + rotated:
-        picked.append((n.server, n.port, n.is_udp))
         if len(picked) >= max_targets:
             break
+        if sub_cnt[n.subnet_key] >= max_per_subnet:
+            continue
+        if n.cred_key and cred_cnt[n.cred_key] >= max_per_cred:
+            continue
+        picked.append((n.server, n.port, n.is_udp))
+        sub_cnt[n.subnet_key] += 1
+        if n.cred_key:
+            cred_cnt[n.cred_key] += 1
     return picked
 
 
 def measure_asia_rtt(
     alive: list[tuple[Node, int]],
     regions: tuple[str, ...] = ("JP", "HK", "TW"),
-    max_targets: int = 200,
+    max_targets: int = 220,
+    target_hits: int = 92,
 ) -> dict[tuple[str, int], tuple[int, str]]:
-    """对存活节点按 (server, port) 去重后，从亚洲点位（JP/HK/TW）实测网络 RTT。"""
+    """对存活节点按主机与多样性前置筛选后，从亚洲点位（JP/HK/TW）实测网络 RTT。"""
     uniq_targets = _pick_targets(alive, max_targets)
-
     measured: dict[tuple[str, int], tuple[int, str]] = {}
 
     # 1. 可选自定义亚洲探针（如免费 Vercel hnd1/hkg1 函数，单次请求测完所有 TCP 目标）
@@ -363,33 +393,32 @@ def measure_asia_rtt(
         measured.update(_probe_via_custom_asia(uniq_targets, probe_url))
         print(f"  [亚洲测速] 自定义探针命中 {len(measured)}/{len(uniq_targets)}", flush=True)
 
-    # 2. Globalping API（零配置默认云端亚洲探针 JP/HK/TW，配 GLOBALPING_TOKEN 可提额至 500/h）
+    # 2. Globalping API（单探针 1 次/目标 + 达标早停；配 GLOBALPING_TOKEN 可提额至 500/h）
+    need_more = max(0, target_hits - len(measured))
     remaining_targets = [t for t in uniq_targets if (t[0], t[1]) not in measured]
-    if remaining_targets:
+    if remaining_targets and need_more > 0:
         gp_hdrs: dict[str, str] = {}
         if tok := os.environ.get("GLOBALPING_TOKEN", "").strip():
             gp_hdrs["Authorization"] = f"Bearer {tok}"
         lim = _json_req(f"{GP_BASE}/limits", headers=gp_hdrs, timeout=10)
         rem = (((lim or {}).get("rateLimit") or {}).get("measurements") or {}).get("create", {}).get("remaining", 0)
-        # 一个目标最多消耗 2 次（TCP + ICMP 回退），按最坏情况估算可测目标数
-        quota = Quota(rem - 5)
-        budget = min(len(remaining_targets), quota.left)
+        state = _ProbeState(remaining=rem - 5, target_hits=need_more)
+        budget = min(len(remaining_targets), state.left)
         if budget > 0:
             print(
-                f"  [亚洲测速] Globalping ({'/'.join(regions)}) 测速 {budget} 个目标"
-                f"（剩余配额 {rem}，TCP+ICMP 回退最多再耗一倍）...",
+                f"  [亚洲测速] Globalping 单探针（主锚点 {regions[0]}，候选 {budget}，目标命中 {need_more}，剩余配额 {rem}）...",
                 flush=True,
             )
             batch = remaining_targets[:budget]
             with ThreadPoolExecutor(max_workers=6) as ex:
                 for (h, p, _), res in zip(
                     batch,
-                    ex.map(lambda t: _gp_single(t[0], t[1], t[2], regions, gp_hdrs, quota), batch),
+                    ex.map(lambda t: _gp_single(t[0], t[1], t[2], regions, gp_hdrs, state), batch),
                 ):
                     if res:
                         measured[(h, p)] = res
             print(
-                f"  [亚洲测速] Globalping 命中 {len(measured)}/{len(uniq_targets)}，剩余配额 {quota.left}",
+                f"  [亚洲测速] Globalping 命中 {state.hits}，累计 {len(measured)}/{len(uniq_targets)}，剩余配额 {state.left}",
                 flush=True,
             )
         else:
@@ -409,24 +438,34 @@ def infer_country(node: Node) -> str:
     return "??"
 
 
+def _resolve_host(host: str) -> str:
+    try:
+        socket.inet_pton(socket.AF_INET, host)
+        return host
+    except OSError:
+        try:
+            return socket.gethostbyname(host)
+        except Exception:
+            return ""
+
+
 def lookup_geoip(nodes: list[Node]) -> dict[str, str]:
-    """优先使用可选环境变量 GEOIP_BATCH_URL 查真实 IP 归属，否则回退到备注推断。"""
-    geo_map = {n.server: infer_country(n) for n in nodes}
+    """优先使用可选环境变量 GEOIP_BATCH_URL 查真实 IP 归属，否则回退到备注推断（不覆盖已识别地区）。"""
+    geo_map: dict[str, str] = {}
+    for n in nodes:
+        cc = infer_country(n)
+        if geo_map.get(n.server, "??") == "??" or cc != "??":
+            geo_map[n.server] = cc
+
     batch_url = os.environ.get("GEOIP_BATCH_URL", "").strip()
     if not batch_url:
         return geo_map
 
     uniq_hosts = list(dict.fromkeys(n.server for n in nodes))
-    ips = []
-    host_ip: dict[str, str] = {}
-    for h in uniq_hosts:
-        try:
-            ip = socket.gethostbyname(h)
-            host_ip[h] = ip
-            ips.append(ip)
-        except Exception:
-            pass
-    ips = list(dict.fromkeys(ips))
+    with ThreadPoolExecutor(max_workers=20) as ex:
+        host_ip = {h: ip for h, ip in zip(uniq_hosts, ex.map(_resolve_host, uniq_hosts)) if ip}
+
+    ips = list(dict.fromkeys(host_ip.values()))
     ip_cc: dict[str, str] = {}
     for i in range(0, len(ips), 100):
         res = _json_req(batch_url, payload=ips[i:i + 100], timeout=15)
@@ -448,7 +487,7 @@ def country_flag(cc: str) -> str:
 
 def select_diverse(
     records: list[dict],
-    top_n: int = 20,
+    top_n: int = 73,
     max_per_host: int = 1,
     max_per_subnet: int = 2,
     max_per_cred: int = 2,

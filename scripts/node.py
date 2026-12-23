@@ -376,6 +376,10 @@ def make_node(**kw) -> Node | None:
     cc = str(kw.get("congestion_control") or "bbr").lower().strip()
     if cc not in ("bbr", "cubic", "new_reno"):
         cc = "bbr"
+    try:
+        alter_id = int(str(kw.get("alter_id") or 0).strip())
+    except ValueError:
+        alter_id = 0
 
     return Node(
         proto=proto,
@@ -386,7 +390,7 @@ def make_node(**kw) -> Node | None:
         password=pwd,
         method=method,
         cipher=str(kw.get("cipher") or "auto").strip(),
-        alter_id=int(kw.get("alter_id") or 0),
+        alter_id=alter_id,
         flow=str(kw.get("flow") or "").strip(),
         network=net,
         tls=tls,
@@ -458,7 +462,7 @@ def parse_uri(uri: str) -> Node | None:
             return make_node(
                 proto="vmess", name=obj.get("ps") or name,
                 server=obj.get("add"), port=obj.get("port"),
-                uuid=obj.get("id"), alter_id=int(str(obj.get("aid") or 0)),
+                uuid=obj.get("id"), alter_id=obj.get("aid"),
                 cipher=obj.get("scy") or "auto", network=net,
                 tls=str(obj.get("tls") or "").lower() in ("tls", "reality", "true"),
                 sni=obj.get("sni") or obj.get("host") or "",
@@ -570,6 +574,11 @@ def extract(text: str) -> list[Node]:
             break
         text = inner
 
+    if "proxies:" in text:
+        yaml_nodes = parse_clash_yaml(text)
+        if yaml_nodes:
+            return yaml_nodes
+
     nodes: list[Node] = []
     for ln in text.splitlines():
         ln = ln.strip()
@@ -583,7 +592,4 @@ def extract(text: str) -> list[Node]:
             n = parse_uri(ln)
             if n:
                 nodes.append(n)
-
-    if "proxies:" in text:
-        nodes.extend(parse_clash_yaml(text))
     return nodes

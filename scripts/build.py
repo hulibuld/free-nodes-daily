@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 import os
 import subprocess
 import time
@@ -169,7 +170,7 @@ def render_readme(meta: dict, top: list[dict], stats: list[dict]) -> str:
 1. **抓取与自愈**：按 `sources.json` 候选顺序 `first-wins` 拉取（支持 UTC+8/UTC 日期模板），死源自动通过仓库目录树与 README 反查自愈并写回；
 2. **协议感知预筛**：仅对 TCP 协议做端口预筛，Hysteria2 / TUIC 等 UDP 协议直接放行，避免误杀；
 3. **sing-box 端到端验活**：通过 `sing-box`（v1.14.10）真实请求 `generate_204`，剔除假活与残缺节点；
-4. **亚洲云端测速**：对存活节点通过亚洲（日本/香港/台湾）云端探针测量真实网络 RTT（优先自定义亚洲探针，默认 Globalping API，限流自动降级 check-host）；
+4. **亚洲云端测速**：对存活节点通过亚洲（日本/香港/台湾）云端探针测量真实网络 RTT（优先自定义亚洲探针，默认 Globalping API 单探针 + 达标早停，TCP 被墙直接淘汰不回退 ICMP）；
 5. **GeoIP 与多样性筛选**：批量查真实国家归属，限制同主机、同 `/24` 网段与同凭据配额，输出防 DNS 泄露的 Clash Meta 与 sing-box 分流配置。
 
 > 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。
@@ -188,8 +189,8 @@ def validate(outdir: str, expect: int) -> None:
             doc = yaml.safe_load(f)
         cnt = len((doc or {}).get("proxies") or [])
         print(f"  自检 {fn}: {cnt} 个 proxy", flush=True)
-        if cnt == 0:
-            raise SystemExit(f"自检失败：{fn} 回读为空")
+        if cnt == 0 or (fn == "clash.yaml" and cnt != expect):
+            raise SystemExit(f"自检失败：{fn} 期望 {expect if fn == 'clash.yaml' else '>0'} 个，实际 {cnt} 个")
 
     if subprocess.run(["which", "sing-box"], capture_output=True).returncode == 0:
         r = subprocess.run(["sing-box", "check", "-c", os.path.join(outdir, "singbox.json")], capture_output=True)
@@ -265,7 +266,7 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=73)
     ap.add_argument("--keep", type=int, default=300)
     ap.add_argument("--asia-regions", default="JP,HK,TW")
-    ap.add_argument("--asia-max-targets", type=int, default=200)
+    ap.add_argument("--asia-max-targets", type=int, default=220)
     args = ap.parse_args()
     started = time.time()
 
@@ -289,7 +290,8 @@ def main() -> None:
 
     print("[5/6] 亚洲云端测速 (JP/HK/TW) + 批量 GeoIP...", flush=True)
     regions = tuple(r.strip().upper() for r in args.asia_regions.split(",") if r.strip())
-    asia_map = P.measure_asia_rtt(verified, regions=regions, max_targets=args.asia_max_targets)
+    target_hits = math.ceil(args.top * 1.25)
+    asia_map = P.measure_asia_rtt(verified, regions=regions, max_targets=args.asia_max_targets, target_hits=target_hits)
     geo_map = P.lookup_geoip([n for n, _ in verified])
 
     # 注意：亚洲测速的目标是从全部验活节点里挑的（亚洲标签优先 + 网段轮转），
