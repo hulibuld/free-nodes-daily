@@ -4,14 +4,14 @@
 
 | 文件 | 内容 | 适用客户端 |
 | --- | --- | --- |
-| `output/clash.yaml` | 精选 20 个高多样性节点（含防 DNS 泄露 `fake-ip` 与 CN 分流） | Clash / Mihomo / Clash Verge |
-| `output/base64.txt` | 精选 20 个节点的 Base64 订阅 | Shadowrocket / v2rayN |
-| `output/singbox.json` | 精选 20 个节点（`sing-box v1.14+` 规范，含 `geosite-cn`/`geoip-cn` 分流） | sing-box |
+| `output/clash.yaml` | 精选 73 个高多样性节点（含防 DNS 泄露 `fake-ip` 与 CN 分流） | Clash / Mihomo / Clash Verge |
+| `output/base64.txt` | 精选 73 个节点的 Base64 订阅 | Shadowrocket / v2rayN |
+| `output/singbox.json` | 精选 73 个节点（`sing-box v1.14+` 规范，含 `geosite-cn`/`geoip-cn` 分流） | sing-box |
 | `output/full_clash.yaml` | 最多 300 条全量验活备份 | 仅供排查 |
 
 ## 两阶段全云端测速机制（为什么以亚洲为点位）
 
-GitHub Actions 托管 runner 位于美国机房，直接按 runner 延迟排序会导致 Top 20 全是美国节点且高度集中在少数低价机房段。v2.0 改为两阶段全云端流程：
+GitHub Actions 托管 runner 位于美国机房，直接按 runner 延迟排序会导致 Top 榜单全是美国节点且高度集中在少数低价机房段。v2.0 改为两阶段全云端流程：
 
 1. **Stage 1 · 端到端协议验活（GitHub Actions + `sing-box v1.14.10`）**
    - 先做协议感知预筛：仅对 TCP 协议做端口连通性预筛，**Hysteria2 / TUIC 等纯 UDP 协议直接放行**，不再被 TCP 预筛误杀；

@@ -262,10 +262,10 @@ def main() -> None:
     ap.add_argument("--out", default=os.path.join(here, "..", "output"))
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "hulibuld/free-nodes-daily"))
     ap.add_argument("--branch", default=os.environ.get("GITHUB_REF_NAME", "main"))
-    ap.add_argument("--top", type=int, default=20)
+    ap.add_argument("--top", type=int, default=73)
     ap.add_argument("--keep", type=int, default=300)
     ap.add_argument("--asia-regions", default="JP,HK,TW")
-    ap.add_argument("--asia-max-targets", type=int, default=80)
+    ap.add_argument("--asia-max-targets", type=int, default=200)
     args = ap.parse_args()
     started = time.time()
 

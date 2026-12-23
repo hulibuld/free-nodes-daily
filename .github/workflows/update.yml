@@ -63,7 +63,7 @@ jobs:
           ASIA_PROBE_TOKEN: ${{ secrets.ASIA_PROBE_TOKEN }}
           GEOIP_BATCH_URL: ${{ vars.GEOIP_BATCH_URL }}
         run: |
-          python3 scripts/build.py --top 20 --keep 300 --asia-regions JP,HK,TW
+          python3 scripts/build.py --top 73 --keep 300 --asia-regions JP,HK,TW
 
       - name: Commit results
         run: |
