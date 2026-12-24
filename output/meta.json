@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23 09:47:20 UTC",
-  "updated_unix": 1798019240,
+  "updated_at": "2026-12-24 10:51:30 UTC",
+  "updated_unix": 1798109490,
   "nodes_in_subscription": 73,
   "nodes_measured_total": 300,
   "asia_measured_in_top": 73,
@@ -12,139 +12,163 @@
       "rank": 1,
       "delay_ms": 1,
       "asia_delay_ms": 1,
-      "runner_delay_ms": 220,
+      "runner_delay_ms": 191,
       "vantage": "JP-TCP",
-      "country": "JP",
+      "country": "US",
       "proto": "vmess",
       "server": "136.176.200.8",
       "port": 1270,
-      "name": "TW 🇹🇼 | @Raydikalx | C22C36"
+      "name": "🇯🇵JP_60|647KB/s|A004-260618 [7164ca6b751c]"
     },
     {
       "rank": 2,
       "delay_ms": 1,
       "asia_delay_ms": 1,
-      "runner_delay_ms": 221,
+      "runner_delay_ms": 192,
       "vantage": "JP-TCP",
       "country": "TW",
       "proto": "ss",
       "server": "136.176.200.18",
       "port": 19999,
-      "name": "🇨🇳TW-136.176.200.18-0311 | 77.398MB"
+      "name": "🇨🇳TW-136.176.200.18-0259 | 75.455MB"
     },
     {
       "rank": 3,
       "delay_ms": 1,
       "asia_delay_ms": 1,
-      "runner_delay_ms": 223,
+      "runner_delay_ms": 204,
       "vantage": "JP-TCP",
       "country": "JP",
-      "proto": "vless",
-      "server": "139.162.91.209",
+      "proto": "trojan",
+      "server": "logical-kodiak.otter826.click",
       "port": 443,
-      "name": "🇯🇵 日本5 [73d11440e68f49ff]"
+      "name": "📶72@oneclickvpnkeys"
     },
     {
       "rank": 4,
       "delay_ms": 1,
       "asia_delay_ms": 1,
-      "runner_delay_ms": 224,
+      "runner_delay_ms": 206,
       "vantage": "JP-TCP",
       "country": "JP",
       "proto": "vless",
-      "server": "139.162.91.235",
+      "server": "139.162.91.209",
       "port": 443,
-      "name": "🇯🇵 日本 [a9a46c7c164ae4c8]"
+      "name": "日本5|@ripaojiedian"
     },
     {
       "rank": 5,
       "delay_ms": 1,
       "asia_delay_ms": 1,
-      "runner_delay_ms": 225,
+      "runner_delay_ms": 207,
       "vantage": "JP-TCP",
       "country": "JP",
-      "proto": "ss",
-      "server": "149.88.103.207",
-      "port": 19999,
-      "name": "JP 🇯🇵 | @Raydikalx | F54808"
+      "proto": "vless",
+      "server": "139.162.91.182",
+      "port": 443,
+      "name": "日本3|@ripaojiedian"
     },
     {
       "rank": 6,
       "delay_ms": 1,
       "asia_delay_ms": 1,
-      "runner_delay_ms": 271,
+      "runner_delay_ms": 213,
+      "vantage": "JP-ICMP",
+      "country": "JP",
+      "proto": "hysteria2",
+      "server": "185.184.223.135",
+      "port": 443,
+      "name": "JP 🇯🇵 | @Raydikalx | A55DDC"
+    },
+    {
+      "rank": 7,
+      "delay_ms": 1,
+      "asia_delay_ms": 1,
+      "runner_delay_ms": 234,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "vmess",
+      "server": "82.47.148.6",
+      "port": 11371,
+      "name": "🇯🇵JP_80|634KB/s|A004-260618 [876a29701107]"
+    },
+    {
+      "rank": 8,
+      "delay_ms": 1,
+      "asia_delay_ms": 1,
+      "runner_delay_ms": 236,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "ss",
+      "server": "82.47.148.27",
+      "port": 19999,
+      "name": "JP 🇯🇵 | @Raydikalx | 6FB17E"
+    },
+    {
+      "rank": 9,
+      "delay_ms": 1,
+      "asia_delay_ms": 1,
+      "runner_delay_ms": 240,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "vless",
+      "server": "31.76.91.98",
+      "port": 443,
+      "name": "🇯🇵 Япония — Токио 👻"
+    },
+    {
+      "rank": 10,
+      "delay_ms": 1,
+      "asia_delay_ms": 1,
+      "runner_delay_ms": 244,
       "vantage": "JP-TCP",
       "country": "JP",
       "proto": "vless",
       "server": "45.76.100.165",
       "port": 443,
-      "name": "🇯🇵 日本1 [469ed9681cc24650]"
-    },
-    {
-      "rank": 7,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 50,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "185.18.250.2",
-      "port": 443,
-      "name": "🇺🇸US_328|2.1MB/s|B006-260618 [044f458dfe96]"
-    },
-    {
-      "rank": 8,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 53,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "www.hcaptcha.com",
-      "port": 80,
-      "name": "🇺🇸US_83|2.4MB/s|M003-260806 [77318de92eee]"
-    },
-    {
-      "rank": 9,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 216,
-      "vantage": "JP-TCP",
-      "country": "??",
-      "proto": "vmess",
-      "server": "172.67.187.145",
-      "port": 80,
-      "name": "🇽🇽XX(AzadNet.t.me)"
-    },
-    {
-      "rank": 10,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 219,
-      "vantage": "JP-TCP",
-      "country": "JP",
-      "proto": "vmess",
-      "server": "82.47.148.8",
-      "port": 1270,
-      "name": "🇯🇵JP_81|737KB/s|A004-260618 [68830f0a160f]"
+      "name": "日本1|@ripaojiedian"
     },
     {
       "rank": 11,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 225,
+      "delay_ms": 1,
+      "asia_delay_ms": 1,
+      "runner_delay_ms": 396,
       "vantage": "JP-TCP",
       "country": "JP",
-      "proto": "vless",
-      "server": "172.105.197.24",
-      "port": 443,
-      "name": "🇯🇵 日本4 [be695d6dbfbeda34]"
+      "proto": "trojan",
+      "server": "sclass-c2.catcat321.com",
+      "port": 20003,
+      "name": "🇯🇵 日本 | JPN #1"
     },
     {
       "rank": 12,
       "delay_ms": 2,
       "asia_delay_ms": 2,
-      "runner_delay_ms": 225,
+      "runner_delay_ms": 34,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "saas.sin.fan",
+      "port": 443,
+      "name": "🇺🇸US_905|3.8MB/s|M003-260806 [8e80b6db335a]"
+    },
+    {
+      "rank": 13,
+      "delay_ms": 2,
+      "asia_delay_ms": 2,
+      "runner_delay_ms": 43,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "185.18.250.2",
+      "port": 443,
+      "name": "🇺🇸US_453|3.1MB/s|M003-260806 [03398e6c8573]"
+    },
+    {
+      "rank": 14,
+      "delay_ms": 2,
+      "asia_delay_ms": 2,
+      "runner_delay_ms": 213,
       "vantage": "JP-TCP",
       "country": "??",
       "proto": "trojan",
@@ -153,34 +177,10 @@
       "name": "@OutlineReleasedKey"
     },
     {
-      "rank": 13,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 226,
-      "vantage": "JP-TCP",
-      "country": "JP",
-      "proto": "trojan",
-      "server": "logical-kodiak.otter826.click",
-      "port": 443,
-      "name": "@OutlineReleasedKey"
-    },
-    {
-      "rank": 14,
-      "delay_ms": 2,
-      "asia_delay_ms": 2,
-      "runner_delay_ms": 228,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vmess",
-      "server": "168.110.63.247",
-      "port": 8081,
-      "name": "🇺🇸US(AzadNet.t.me)"
-    },
-    {
       "rank": 15,
       "delay_ms": 2,
       "asia_delay_ms": 2,
-      "runner_delay_ms": 238,
+      "runner_delay_ms": 226,
       "vantage": "JP-TCP",
       "country": "JP",
       "proto": "vless",
@@ -192,55 +192,19 @@
       "rank": 16,
       "delay_ms": 2,
       "asia_delay_ms": 2,
-      "runner_delay_ms": 1841,
+      "runner_delay_ms": 351,
       "vantage": "JP-TCP",
       "country": "JP",
       "proto": "vless",
-      "server": "31.76.91.98",
+      "server": "172.105.197.24",
       "port": 443,
-      "name": "🇯🇵 Япония — Токио 👻"
+      "name": "日本4|@ripaojiedian"
     },
     {
       "rank": 17,
       "delay_ms": 3,
       "asia_delay_ms": 3,
-      "runner_delay_ms": 230,
-      "vantage": "JP-ICMP",
-      "country": "JP",
-      "proto": "hysteria2",
-      "server": "8.209.253.145",
-      "port": 16888,
-      "name": "JP 🇯🇵 | @Raydikalx | E7AC28"
-    },
-    {
-      "rank": 18,
-      "delay_ms": 3,
-      "asia_delay_ms": 3,
-      "runner_delay_ms": 231,
-      "vantage": "JP-TCP",
-      "country": "JP",
-      "proto": "ss",
-      "server": "8.216.8.135",
-      "port": 5555,
-      "name": "T.me/Vpn_Mafia 🇯🇵"
-    },
-    {
-      "rank": 19,
-      "delay_ms": 3,
-      "asia_delay_ms": 3,
-      "runner_delay_ms": 255,
-      "vantage": "JP-ICMP",
-      "country": "JP",
-      "proto": "hysteria2",
-      "server": "185.184.223.135",
-      "port": 443,
-      "name": "JP 🇯🇵 | @Raydikalx | A55DDC"
-    },
-    {
-      "rank": 20,
-      "delay_ms": 3,
-      "asia_delay_ms": 3,
-      "runner_delay_ms": 706,
+      "runner_delay_ms": 210,
       "vantage": "JP-ICMP",
       "country": "JP",
       "proto": "hysteria2",
@@ -249,70 +213,118 @@
       "name": "JP 🇯🇵 | @Raydikalx | 48AE7A"
     },
     {
-      "rank": 21,
-      "delay_ms": 4,
-      "asia_delay_ms": 4,
-      "runner_delay_ms": 234,
-      "vantage": "JP-TCP",
-      "country": "JP",
-      "proto": "trojan",
-      "server": "193.123.160.109",
-      "port": 8443,
-      "name": "JP 🇯🇵 | @Raydikalx | 9585CB"
-    },
-    {
-      "rank": 22,
-      "delay_ms": 5,
-      "asia_delay_ms": 5,
-      "runner_delay_ms": 231,
+      "rank": 18,
+      "delay_ms": 3,
+      "asia_delay_ms": 3,
+      "runner_delay_ms": 212,
       "vantage": "JP-TCP",
       "country": "JP",
       "proto": "ss",
-      "server": "8.216.17.189",
+      "server": "8.211.174.60",
       "port": 5555,
-      "name": "🇯🇵 Join+Telegram:@Farah_VPN 🇯🇵"
+      "name": "🇯🇵[www.v2nodes.com] ss-JP-1625..."
+    },
+    {
+      "rank": 19,
+      "delay_ms": 3,
+      "asia_delay_ms": 3,
+      "runner_delay_ms": 212,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "vless",
+      "server": "158.101.151.157",
+      "port": 443,
+      "name": "AetrisVPN White list ┃ ✅ SNI: www.microsoft.com ┃ 🇯🇵 Япония"
+    },
+    {
+      "rank": 20,
+      "delay_ms": 3,
+      "asia_delay_ms": 3,
+      "runner_delay_ms": 212,
+      "vantage": "JP-ICMP",
+      "country": "JP",
+      "proto": "hysteria2",
+      "server": "8.209.253.145",
+      "port": 16888,
+      "name": "JP 🇯🇵 | @Raydikalx | 0523B3"
+    },
+    {
+      "rank": 21,
+      "delay_ms": 4,
+      "asia_delay_ms": 4,
+      "runner_delay_ms": 210,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "ss",
+      "server": "8.209.249.205",
+      "port": 5555,
+      "name": "🇯🇵JP_91|728KB/s|B006-260618 [2413bf8ec2b5]"
+    },
+    {
+      "rank": 22,
+      "delay_ms": 4,
+      "asia_delay_ms": 4,
+      "runner_delay_ms": 1355,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "vless",
+      "server": "104.192.82.17",
+      "port": 443,
+      "name": "🇯🇵 日本 | JPN"
     },
     {
       "rank": 23,
       "delay_ms": 10,
       "asia_delay_ms": 10,
-      "runner_delay_ms": 242,
+      "runner_delay_ms": 224,
+      "vantage": "JP-TCP",
+      "country": "JP",
+      "proto": "vmess",
+      "server": "168.138.43.75",
+      "port": 80,
+      "name": "JP 🇯🇵 | @Raydikalx | 69CF0D"
+    },
+    {
+      "rank": 24,
+      "delay_ms": 10,
+      "asia_delay_ms": 10,
+      "runner_delay_ms": 225,
       "vantage": "JP-TCP",
       "country": "JP",
       "proto": "vmess",
       "server": "161.33.20.255",
       "port": 8880,
-      "name": "🇯🇵JP_49|687KB/s|A004-260618 [5e9c9cca9812]"
-    },
-    {
-      "rank": 24,
-      "delay_ms": 20,
-      "asia_delay_ms": 20,
-      "runner_delay_ms": 2002,
-      "vantage": "JP-TCP",
-      "country": "JP",
-      "proto": "vmess",
-      "server": "141.11.139.102",
-      "port": 32515,
-      "name": "JP 🇯🇵 | @Raydikalx | 2F2D37"
+      "name": "🇯🇵JP_32|663KB/s|A004-260618 [9b979370a274]"
     },
     {
       "rank": 25,
+      "delay_ms": 22,
+      "asia_delay_ms": 22,
+      "runner_delay_ms": 218,
+      "vantage": "JP-TCP",
+      "country": "??",
+      "proto": "vless",
+      "server": "172.111.146.64",
+      "port": 80,
+      "name": "598.🌐Неизвестно | @LimeVPNFREE"
+    },
+    {
+      "rank": 26,
       "delay_ms": 32,
       "asia_delay_ms": 32,
-      "runner_delay_ms": 295,
+      "runner_delay_ms": 274,
       "vantage": "JP-ICMP",
       "country": "TW",
       "proto": "hysteria2",
       "server": "103.115.109.49",
       "port": 443,
-      "name": "TW 🇹🇼 | @Raydikalx | 9AB371"
+      "name": "TW 🇹🇼 | @Raydikalx | D607AC"
     },
     {
-      "rank": 26,
+      "rank": 27,
       "delay_ms": 33,
       "asia_delay_ms": 33,
-      "runner_delay_ms": 296,
+      "runner_delay_ms": 273,
       "vantage": "JP-ICMP",
       "country": "TW",
       "proto": "hysteria2",
@@ -321,22 +333,10 @@
       "name": "TW 🇹🇼 | @Raydikalx | 625F08"
     },
     {
-      "rank": 27,
+      "rank": 28,
       "delay_ms": 34,
       "asia_delay_ms": 34,
-      "runner_delay_ms": 399,
-      "vantage": "JP-ICMP",
-      "country": "KR",
-      "proto": "hysteria2",
-      "server": "152-69-231-175.liao.kdns.fr",
-      "port": 50160,
-      "name": "KR 🇰🇷 | @Raydikalx | 8BCD40"
-    },
-    {
-      "rank": 28,
-      "delay_ms": 36,
-      "asia_delay_ms": 36,
-      "runner_delay_ms": 465,
+      "runner_delay_ms": 328,
       "vantage": "JP-ICMP",
       "country": "KR",
       "proto": "hysteria2",
@@ -346,21 +346,57 @@
     },
     {
       "rank": 29,
-      "delay_ms": 46,
-      "asia_delay_ms": 46,
-      "runner_delay_ms": 388,
+      "delay_ms": 49,
+      "asia_delay_ms": 49,
+      "runner_delay_ms": 1339,
       "vantage": "JP-TCP",
-      "country": "KR",
+      "country": "HK",
       "proto": "vless",
-      "server": "152.69.226.63",
-      "port": 25555,
-      "name": "KR 🇰🇷 | @Raydikalx | 52445E"
+      "server": "191.223.39.79",
+      "port": 443,
+      "name": "🇭🇰 香港 | HKG 2"
     },
     {
       "rank": 30,
-      "delay_ms": 48,
-      "asia_delay_ms": 48,
-      "runner_delay_ms": 426,
+      "delay_ms": 56,
+      "asia_delay_ms": 56,
+      "runner_delay_ms": 824,
+      "vantage": "JP-TCP",
+      "country": "HK",
+      "proto": "ss",
+      "server": "hiking.vaelor.world",
+      "port": 35556,
+      "name": "🇭🇰 香港 | HKG #2"
+    },
+    {
+      "rank": 31,
+      "delay_ms": 57,
+      "asia_delay_ms": 57,
+      "runner_delay_ms": 543,
+      "vantage": "JP-TCP",
+      "country": "HK",
+      "proto": "vmess",
+      "server": "156.245.232.239",
+      "port": 35043,
+      "name": "HK 🇭🇰 | @Raydikalx | 95AE71"
+    },
+    {
+      "rank": 32,
+      "delay_ms": 57,
+      "asia_delay_ms": 57,
+      "runner_delay_ms": 2039,
+      "vantage": "JP-TCP",
+      "country": "HK",
+      "proto": "ss",
+      "server": "meet.monohotel.world",
+      "port": 35345,
+      "name": "HK 🇭🇰 | @Raydikalx | 72F1C6"
+    },
+    {
+      "rank": 33,
+      "delay_ms": 62,
+      "asia_delay_ms": 62,
+      "runner_delay_ms": 487,
       "vantage": "JP-TCP",
       "country": "KR",
       "proto": "vless",
@@ -369,22 +405,22 @@
       "name": "🇰🇷KR(AzadNet.t.me)"
     },
     {
-      "rank": 31,
-      "delay_ms": 57,
-      "asia_delay_ms": 57,
-      "runner_delay_ms": 677,
+      "rank": 34,
+      "delay_ms": 67,
+      "asia_delay_ms": 67,
+      "runner_delay_ms": 330,
       "vantage": "JP-TCP",
-      "country": "HK",
+      "country": "SG",
       "proto": "vmess",
-      "server": "156.245.232.239",
-      "port": 35043,
-      "name": "HK 🇭🇰 | @Raydikalx | 570F14"
+      "server": "149.88.23.202",
+      "port": 18000,
+      "name": "SG 🇸🇬 | @Raydikalx | 8B6F73"
     },
     {
-      "rank": 32,
-      "delay_ms": 68,
-      "asia_delay_ms": 68,
-      "runner_delay_ms": 369,
+      "rank": 35,
+      "delay_ms": 67,
+      "asia_delay_ms": 67,
+      "runner_delay_ms": 333,
       "vantage": "JP-TCP",
       "country": "SG",
       "proto": "vless",
@@ -393,94 +429,46 @@
       "name": "🇸🇬SG(AzadNet.t.me)"
     },
     {
-      "rank": 33,
+      "rank": 36,
       "delay_ms": 68,
       "asia_delay_ms": 68,
-      "runner_delay_ms": 370,
+      "runner_delay_ms": 331,
       "vantage": "JP-TCP",
       "country": "SG",
       "proto": "vmess",
-      "server": "149.88.23.202",
+      "server": "149.88.23.207",
       "port": 18000,
-      "name": "🇸🇬SG(AzadNet.t.me)"
+      "name": "SG 🇸🇬 | @Raydikalx | 5DA107"
     },
     {
-      "rank": 34,
+      "rank": 37,
       "delay_ms": 68,
       "asia_delay_ms": 68,
-      "runner_delay_ms": 386,
+      "runner_delay_ms": 351,
       "vantage": "JP-TCP",
       "country": "SG",
-      "proto": "vless",
-      "server": "66.90.116.78",
-      "port": 443,
-      "name": "SG 🇸🇬 | @Raydikalx | 98C662"
+      "proto": "ss",
+      "server": "129.150.59.74",
+      "port": 14384,
+      "name": "SG 🇸🇬 | @Raydikalx | E1ED10"
     },
     {
-      "rank": 35,
-      "delay_ms": 68,
-      "asia_delay_ms": 68,
-      "runner_delay_ms": 391,
+      "rank": 38,
+      "delay_ms": 69,
+      "asia_delay_ms": 69,
+      "runner_delay_ms": 950,
       "vantage": "JP-ICMP",
       "country": "SG",
       "proto": "hysteria2",
       "server": "138.2.73.238",
       "port": 50160,
-      "name": "SG 🇸🇬 | @Raydikalx | 562461"
-    },
-    {
-      "rank": 36,
-      "delay_ms": 70,
-      "asia_delay_ms": 70,
-      "runner_delay_ms": 359,
-      "vantage": "JP-TCP",
-      "country": "SG",
-      "proto": "vless",
-      "server": "178.83.114.43",
-      "port": 52014,
-      "name": "🇸🇬 新加坡4 [a9468fb0f6c153b3]"
-    },
-    {
-      "rank": 37,
-      "delay_ms": 70,
-      "asia_delay_ms": 70,
-      "runner_delay_ms": 369,
-      "vantage": "JP-TCP",
-      "country": "SG",
-      "proto": "ss",
-      "server": "sg.sth-outline.giize.com",
-      "port": 1081,
-      "name": "SG 🇸🇬 | @Raydikalx | 5FD2DA"
-    },
-    {
-      "rank": 38,
-      "delay_ms": 72,
-      "asia_delay_ms": 72,
-      "runner_delay_ms": 375,
-      "vantage": "JP-TCP",
-      "country": "SG",
-      "proto": "ss",
-      "server": "18.139.206.83",
-      "port": 60626,
-      "name": "SG 🇸🇬 | @Raydikalx | 9F72E5"
+      "name": "SG 🇸🇬 | @Raydikalx | FC0752"
     },
     {
       "rank": 39,
-      "delay_ms": 72,
-      "asia_delay_ms": 72,
-      "runner_delay_ms": 399,
-      "vantage": "JP-ICMP",
-      "country": "SG",
-      "proto": "hysteria2",
-      "server": "zaobasg.890718.xyz",
-      "port": 16435,
-      "name": "SG 🇸🇬 | @Raydikalx | 261016"
-    },
-    {
-      "rank": 40,
-      "delay_ms": 72,
-      "asia_delay_ms": 72,
-      "runner_delay_ms": 457,
+      "delay_ms": 75,
+      "asia_delay_ms": 75,
+      "runner_delay_ms": 404,
       "vantage": "JP-TCP",
       "country": "SG",
       "proto": "vless",
@@ -489,34 +477,22 @@
       "name": "AetrisVPN White list ┃ ✅ SNI: www.apple.com ┃ 🇸🇬 Сингапур"
     },
     {
-      "rank": 41,
-      "delay_ms": 73,
-      "asia_delay_ms": 73,
-      "runner_delay_ms": 382,
-      "vantage": "JP-TCP",
-      "country": "SG",
-      "proto": "ss",
-      "server": "129.150.59.74",
-      "port": 14384,
-      "name": "🇸🇬SG(AzadNet.t.me)"
-    },
-    {
-      "rank": 42,
+      "rank": 40,
       "delay_ms": 80,
       "asia_delay_ms": 80,
-      "runner_delay_ms": 355,
+      "runner_delay_ms": 329,
       "vantage": "JP-TCP",
       "country": "SG",
       "proto": "trojan",
       "server": "43.156.36.253",
       "port": 443,
-      "name": "SG 🇸🇬 | @Raydikalx | 77F4C7"
+      "name": "🇸🇬04 | ⚡Telegram = t.me/ex_proxies"
     },
     {
-      "rank": 43,
+      "rank": 41,
       "delay_ms": 81,
       "asia_delay_ms": 81,
-      "runner_delay_ms": 393,
+      "runner_delay_ms": 366,
       "vantage": "JP-TCP",
       "country": "SG",
       "proto": "vless",
@@ -525,22 +501,34 @@
       "name": "AetrisVPN White list ┃ ✅ SNI: www.apple.com ┃ 🇸🇬 Сингапур"
     },
     {
-      "rank": 44,
-      "delay_ms": 100,
-      "asia_delay_ms": 100,
-      "runner_delay_ms": 33,
+      "rank": 42,
+      "delay_ms": 81,
+      "asia_delay_ms": 81,
+      "runner_delay_ms": 377,
       "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "ss",
-      "server": "108.181.9.202",
-      "port": 443,
-      "name": "🇺🇸US_671|9.3MB/s|B006-260618 [6a16232b51da]"
+      "country": "SG",
+      "proto": "vmess",
+      "server": "195.133.135.238",
+      "port": 10086,
+      "name": "新加坡 012 [8e8bfd8f5f868978]"
     },
     {
-      "rank": 45,
-      "delay_ms": 100,
-      "asia_delay_ms": 100,
-      "runner_delay_ms": 47,
+      "rank": 43,
+      "delay_ms": 95,
+      "asia_delay_ms": 95,
+      "runner_delay_ms": 56,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "32.190.223.207",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | 94EF02"
+    },
+    {
+      "rank": 44,
+      "delay_ms": 99,
+      "asia_delay_ms": 99,
+      "runner_delay_ms": 96,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "vless",
@@ -549,46 +537,58 @@
       "name": "🇺🇸US_175|1.1MB/s|M003-260806 [470a27fc17d5]"
     },
     {
+      "rank": 45,
+      "delay_ms": 100,
+      "asia_delay_ms": 100,
+      "runner_delay_ms": 78,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "ss",
+      "server": "108.181.9.202",
+      "port": 443,
+      "name": "🇺🇸US_671|9.3MB/s|B006-260618 [6a16232b51da]"
+    },
+    {
       "rank": 46,
-      "delay_ms": 101,
-      "asia_delay_ms": 101,
-      "runner_delay_ms": 29,
+      "delay_ms": 102,
+      "asia_delay_ms": 102,
+      "runner_delay_ms": 91,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "vless",
-      "server": "38.145.220.193",
-      "port": 443,
-      "name": "🇺🇸 Join+Telegram:@Farah_VPN 🇺🇸"
+      "server": "216.167.119.178",
+      "port": 40410,
+      "name": "AetrisVPN White list ┃ ✅ SNI: explore.amd.com ┃ 🇺🇸 США"
     },
     {
       "rank": 47,
-      "delay_ms": 104,
-      "asia_delay_ms": 104,
-      "runner_delay_ms": 62,
+      "delay_ms": 105,
+      "asia_delay_ms": 105,
+      "runner_delay_ms": 73,
       "vantage": "JP-TCP",
       "country": "US",
-      "proto": "trojan",
-      "server": "107.174.218.92",
-      "port": 8443,
-      "name": "🇺🇸US_1438|2.1MB/s|M003-260806 [4bce9e8919a0]"
+      "proto": "vless",
+      "server": "47.251.163.147",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | 8DC071"
     },
     {
       "rank": 48,
-      "delay_ms": 107,
-      "asia_delay_ms": 107,
-      "runner_delay_ms": 77,
+      "delay_ms": 108,
+      "asia_delay_ms": 108,
+      "runner_delay_ms": 72,
       "vantage": "JP-TCP",
       "country": "US",
-      "proto": "vmess",
-      "server": "84.17.41.2",
-      "port": 18000,
-      "name": "🇺🇸US(AzadNet.t.me)"
+      "proto": "vless",
+      "server": "38.107.236.166",
+      "port": 8443,
+      "name": "美国 244 [1fc629863d978ff8]"
     },
     {
       "rank": 49,
       "delay_ms": 108,
       "asia_delay_ms": 108,
-      "runner_delay_ms": 30,
+      "runner_delay_ms": 73,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "vless",
@@ -598,105 +598,93 @@
     },
     {
       "rank": 50,
-      "delay_ms": 116,
-      "asia_delay_ms": 116,
-      "runner_delay_ms": 210,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "162.35.101.177",
-      "port": 443,
-      "name": "🇺🇸US(AzadNet.t.me)"
+      "delay_ms": 109,
+      "asia_delay_ms": 109,
+      "runner_delay_ms": 504,
+      "vantage": "JP-ICMP",
+      "country": "SG",
+      "proto": "hysteria2",
+      "server": "168.138.161.153",
+      "port": 16435,
+      "name": "SG 🇸🇬 | @Raydikalx | 193996"
     },
     {
       "rank": 51,
-      "delay_ms": 117,
-      "asia_delay_ms": 117,
-      "runner_delay_ms": 30,
+      "delay_ms": 110,
+      "asia_delay_ms": 110,
+      "runner_delay_ms": 78,
       "vantage": "JP-TCP",
       "country": "US",
-      "proto": "vless",
-      "server": "23.238.110.6",
-      "port": 443,
-      "name": "US 🇺🇸 | @Raydikalx | 0B4F6E"
+      "proto": "trojan",
+      "server": "107.174.218.92",
+      "port": 8443,
+      "name": "US 🇺🇸 | @Raydikalx | E7DB48"
     },
     {
       "rank": 52,
-      "delay_ms": 118,
-      "asia_delay_ms": 118,
-      "runner_delay_ms": 28,
+      "delay_ms": 112,
+      "asia_delay_ms": 112,
+      "runner_delay_ms": 74,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "172.235.32.253",
+      "port": 443,
+      "name": "美国3|@ripaojiedian"
+    },
+    {
+      "rank": 53,
+      "delay_ms": 113,
+      "asia_delay_ms": 113,
+      "runner_delay_ms": 122,
+      "vantage": "JP-ICMP",
+      "country": "US",
+      "proto": "hysteria2",
+      "server": "179.254.94.184",
+      "port": 8443,
+      "name": "US 🇺🇸 | @Raydikalx | 5BAD8F"
+    },
+    {
+      "rank": 54,
+      "delay_ms": 116,
+      "asia_delay_ms": 116,
+      "runner_delay_ms": 75,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "vless",
       "server": "172.233.129.172",
       "port": 443,
-      "name": "🇺🇸 美国1 [de990bbccc0ae78c]"
+      "name": "美国1|@ripaojiedian"
     },
     {
-      "rank": 53,
+      "rank": 55,
       "delay_ms": 118,
       "asia_delay_ms": 118,
-      "runner_delay_ms": 56,
+      "runner_delay_ms": 81,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "23.238.110.6",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | 0EDE11"
+    },
+    {
+      "rank": 56,
+      "delay_ms": 118,
+      "asia_delay_ms": 118,
+      "runner_delay_ms": 95,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "ss",
       "server": "173.244.56.9",
       "port": 443,
-      "name": "United States/Phoenix [GH:SoliSpirit/v2ray-configs]"
-    },
-    {
-      "rank": 54,
-      "delay_ms": 129,
-      "asia_delay_ms": 129,
-      "runner_delay_ms": 59,
-      "vantage": "JP-TCP",
-      "country": "??",
-      "proto": "vless",
-      "server": "3h-unitedstates1.09vpn.com",
-      "port": 80,
-      "name": "❓Other_8|1.1MB/s|M003-260806 [5ce9e9850b5c]"
-    },
-    {
-      "rank": 55,
-      "delay_ms": 129,
-      "asia_delay_ms": 129,
-      "runner_delay_ms": 148,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "216.167.96.231",
-      "port": 40410,
-      "name": "AetrisVPN White list ┃ ✅ SNI: explore.amd.com ┃ 🇺🇸 США"
-    },
-    {
-      "rank": 56,
-      "delay_ms": 130,
-      "asia_delay_ms": 130,
-      "runner_delay_ms": 82,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "15.204.97.219",
-      "port": 23576,
-      "name": "🇺🇸US(AzadNet.t.me)"
+      "name": "United States/Phoenix [GH:SoliSpirit/v2ray-configs] #2"
     },
     {
       "rank": 57,
-      "delay_ms": 134,
-      "asia_delay_ms": 134,
-      "runner_delay_ms": 189,
-      "vantage": "JP-ICMP",
-      "country": "US",
-      "proto": "tuic",
-      "server": "198.247.70.193",
-      "port": 33556,
-      "name": "United States/San Jose [GH:barry-far/V2ray-config]"
-    },
-    {
-      "rank": 58,
-      "delay_ms": 137,
-      "asia_delay_ms": 137,
-      "runner_delay_ms": 70,
+      "delay_ms": 128,
+      "asia_delay_ms": 128,
+      "runner_delay_ms": 126,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "ss",
@@ -705,22 +693,46 @@
       "name": "🇺🇸US_248|1.5MB/s|A004-260618 [62be9ab56a0e]"
     },
     {
-      "rank": 59,
-      "delay_ms": 140,
-      "asia_delay_ms": 140,
-      "runner_delay_ms": 128,
-      "vantage": "JP-ICMP",
+      "rank": 58,
+      "delay_ms": 129,
+      "asia_delay_ms": 129,
+      "runner_delay_ms": 56,
+      "vantage": "JP-TCP",
       "country": "US",
-      "proto": "tuic",
-      "server": "179.254.94.184",
-      "port": 8444,
-      "name": "United States/Los Angeles [GH:barry-far/V2ray-config]"
+      "proto": "vless",
+      "server": "44.227.253.200",
+      "port": 443,
+      "name": "US 🇺🇸 | @Raydikalx | D39A6D"
+    },
+    {
+      "rank": 59,
+      "delay_ms": 130,
+      "asia_delay_ms": 130,
+      "runner_delay_ms": 37,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "15.204.97.219",
+      "port": 23576,
+      "name": "🇺🇸US(AzadNet.t.me)"
     },
     {
       "rank": 60,
-      "delay_ms": 148,
-      "asia_delay_ms": 148,
-      "runner_delay_ms": 111,
+      "delay_ms": 138,
+      "asia_delay_ms": 138,
+      "runner_delay_ms": 188,
+      "vantage": "JP-ICMP",
+      "country": "US",
+      "proto": "tuic",
+      "server": "198.247.70.193",
+      "port": 33556,
+      "name": "United States/San Jose [GH:barry-far/V2ray-config]"
+    },
+    {
+      "rank": 61,
+      "delay_ms": 147,
+      "asia_delay_ms": 147,
+      "runner_delay_ms": 118,
       "vantage": "JP-TCP",
       "country": "FR",
       "proto": "vless",
@@ -729,10 +741,22 @@
       "name": "AetrisVPN White list ┃ ✅ SNI: apple.com ┃ 🇫🇷 Франция"
     },
     {
-      "rank": 61,
-      "delay_ms": 153,
-      "asia_delay_ms": 153,
-      "runner_delay_ms": 188,
+      "rank": 62,
+      "delay_ms": 148,
+      "asia_delay_ms": 148,
+      "runner_delay_ms": 154,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "45.144.112.55",
+      "port": 443,
+      "name": "United States/New York [GH:SoliSpirit/v2ray-configs]"
+    },
+    {
+      "rank": 63,
+      "delay_ms": 155,
+      "asia_delay_ms": 155,
+      "runner_delay_ms": 198,
       "vantage": "JP-TCP",
       "country": "CA",
       "proto": "ss",
@@ -741,70 +765,34 @@
       "name": "🇨🇦CA_35|986KB/s|M003-260806 [68a9f090d6a6]"
     },
     {
-      "rank": 62,
-      "delay_ms": 157,
-      "asia_delay_ms": 157,
-      "runner_delay_ms": 107,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "5.161.18.186",
-      "port": 443,
-      "name": "US 🇺🇸 | @Raydikalx | A1E329"
-    },
-    {
-      "rank": 63,
-      "delay_ms": 157,
-      "asia_delay_ms": 157,
-      "runner_delay_ms": 132,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "ss",
-      "server": "138.197.89.234",
-      "port": 28960,
-      "name": "🇺🇸US_322|1.0MB/s|B007-260618 [91b278c86ac7]"
-    },
-    {
       "rank": 64,
-      "delay_ms": 158,
-      "asia_delay_ms": 158,
-      "runner_delay_ms": 129,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "159.89.87.21",
-      "port": 28190,
-      "name": "US 🇺🇸 | @Raydikalx | 2CDE8F"
-    },
-    {
-      "rank": 65,
-      "delay_ms": 162,
-      "asia_delay_ms": 162,
-      "runner_delay_ms": 125,
+      "delay_ms": 163,
+      "asia_delay_ms": 163,
+      "runner_delay_ms": 142,
       "vantage": "JP-TCP",
       "country": "??",
       "proto": "vless",
       "server": "185.95.231.156",
       "port": 443,
-      "name": "Israel/Ashdod [TG]"
+      "name": "🇮🇱IL(AzadNet.t.me)"
     },
     {
-      "rank": 66,
+      "rank": 65,
       "delay_ms": 165,
       "asia_delay_ms": 165,
-      "runner_delay_ms": 117,
+      "runner_delay_ms": 134,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "vless",
-      "server": "5.34.178.120",
+      "server": "47.253.226.114",
       "port": 443,
-      "name": "US 🇺🇸 | @Raydikalx | A60DDB"
+      "name": "T.me/Vpn_Mafia 🇺🇸"
     },
     {
-      "rank": 67,
-      "delay_ms": 166,
-      "asia_delay_ms": 166,
-      "runner_delay_ms": 227,
+      "rank": 66,
+      "delay_ms": 168,
+      "asia_delay_ms": 168,
+      "runner_delay_ms": 209,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "vmess",
@@ -813,76 +801,88 @@
       "name": "🇺🇸 美国-003"
     },
     {
+      "rank": 67,
+      "delay_ms": 169,
+      "asia_delay_ms": 169,
+      "runner_delay_ms": 87,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vmess",
+      "server": "129.146.77.248",
+      "port": 39495,
+      "name": "🇺🇸US_215|1.6MB/s|M003-260806 [b3e0f073d2bb]"
+    },
+    {
       "rank": 68,
-      "delay_ms": 167,
-      "asia_delay_ms": 167,
-      "runner_delay_ms": 164,
+      "delay_ms": 170,
+      "asia_delay_ms": 170,
+      "runner_delay_ms": 160,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "ss",
+      "server": "138.197.89.234",
+      "port": 28960,
+      "name": "🇺🇸US_322|1.0MB/s|B007-260618 [91b278c86ac7]"
+    },
+    {
+      "rank": 69,
+      "delay_ms": 172,
+      "asia_delay_ms": 172,
+      "runner_delay_ms": 154,
       "vantage": "JP-TCP",
       "country": "??",
       "proto": "ss",
       "server": "200.102.179.179",
       "port": 8388,
-      "name": "@Nexus_Panell چنل تلگرام"
-    },
-    {
-      "rank": 69,
-      "delay_ms": 171,
-      "asia_delay_ms": 171,
-      "runner_delay_ms": 109,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "ss",
-      "server": "44.198.255.24",
-      "port": 24048,
-      "name": "US 🇺🇸 | @jojo_config | A1A5E3"
+      "name": "@Selinc"
     },
     {
       "rank": 70,
-      "delay_ms": 171,
-      "asia_delay_ms": 171,
-      "runner_delay_ms": 114,
+      "delay_ms": 172,
+      "asia_delay_ms": 172,
+      "runner_delay_ms": 215,
       "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "47.253.226.114",
-      "port": 443,
-      "name": "United States [GH:barry-far/V2ray-config]"
+      "country": "JP",
+      "proto": "vmess",
+      "server": "141.11.139.102",
+      "port": 32515,
+      "name": "JP 🇯🇵 | @Raydikalx | 2F2D37"
     },
     {
       "rank": 71,
-      "delay_ms": 175,
-      "asia_delay_ms": 175,
-      "runner_delay_ms": 30,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "172.235.32.253",
-      "port": 443,
-      "name": "United States/Los Angeles [GH:ripaojiedian/freenode] #2"
-    },
-    {
-      "rank": 72,
-      "delay_ms": 176,
-      "asia_delay_ms": 176,
-      "runner_delay_ms": 31,
-      "vantage": "JP-TCP",
-      "country": "US",
-      "proto": "vless",
-      "server": "172.236.241.130",
-      "port": 443,
-      "name": "United States/Los Angeles [GH:ripaojiedian/freenode] #3"
-    },
-    {
-      "rank": 73,
-      "delay_ms": 178,
-      "asia_delay_ms": 178,
-      "runner_delay_ms": 210,
+      "delay_ms": 173,
+      "asia_delay_ms": 173,
+      "runner_delay_ms": 152,
       "vantage": "JP-TCP",
       "country": "US",
       "proto": "ss",
-      "server": "135.148.42.13",
+      "server": "15.204.246.108",
+      "port": 8881,
+      "name": "🇺🇸US_29|965KB/s|A004-260618 [521cf4839e9a]"
+    },
+    {
+      "rank": 72,
+      "delay_ms": 174,
+      "asia_delay_ms": 174,
+      "runner_delay_ms": 151,
+      "vantage": "JP-TCP",
+      "country": "US",
+      "proto": "vless",
+      "server": "159.89.87.21",
+      "port": 28190,
+      "name": "United States/North Bergen [TG]"
+    },
+    {
+      "rank": 73,
+      "delay_ms": 174,
+      "asia_delay_ms": 174,
+      "runner_delay_ms": 172,
+      "vantage": "JP-TCP",
+      "country": "CA",
+      "proto": "ss",
+      "server": "192.99.151.230",
       "port": 8388,
-      "name": "🇺🇸US_161|1.0MB/s|B004-260618 [5ff338995af4]"
+      "name": "CA 🇨🇦 | @Raydikalx | 810F88"
     }
   ],
   "sources": [
@@ -901,7 +901,7 @@
       "platform": "github",
       "stars": 20511,
       "live": true,
-      "nodes": 7,
+      "nodes": 8,
       "urls_ok": [
         "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
       ]
@@ -913,7 +913,7 @@
       "live": true,
       "nodes": 1,
       "urls_ok": [
-        "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261222.yml"
+        "https://raw.githubusercontent.com/free-nodes/clashfree/main/clash20261224.yml"
       ]
     },
     {
@@ -931,7 +931,7 @@
       "platform": "github",
       "stars": 9765,
       "live": true,
-      "nodes": 454,
+      "nodes": 357,
       "urls_ok": [
         "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"
       ]
@@ -941,7 +941,7 @@
       "platform": "github",
       "stars": 7231,
       "live": true,
-      "nodes": 23,
+      "nodes": 46,
       "urls_ok": [
         "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/all"
       ]
@@ -951,7 +951,7 @@
       "platform": "github",
       "stars": 5927,
       "live": true,
-      "nodes": 2213,
+      "nodes": 2500,
       "urls_ok": [
         "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"
       ]
@@ -971,7 +971,7 @@
       "platform": "github",
       "stars": 3689,
       "live": true,
-      "nodes": 327,
+      "nodes": 293,
       "urls_ok": [
         "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"
       ]
@@ -1011,7 +1011,7 @@
       "platform": "github",
       "stars": 2368,
       "live": true,
-      "nodes": 54,
+      "nodes": 55,
       "urls_ok": [
         "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
       ]
@@ -1041,7 +1041,7 @@
       "platform": "github",
       "stars": 974,
       "live": true,
-      "nodes": 138,
+      "nodes": 139,
       "urls_ok": [
         "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY.txt"
       ]
@@ -1051,7 +1051,7 @@
       "platform": "github",
       "stars": 939,
       "live": true,
-      "nodes": 40,
+      "nodes": 164,
       "urls_ok": [
         "https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub"
       ]
@@ -1061,7 +1061,7 @@
       "platform": "github",
       "stars": 849,
       "live": true,
-      "nodes": 31,
+      "nodes": 24,
       "urls_ok": [
         "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/v2ray"
       ]
@@ -1071,7 +1071,7 @@
       "platform": "github",
       "stars": 723,
       "live": true,
-      "nodes": 196,
+      "nodes": 200,
       "urls_ok": [
         "https://raw.githubusercontent.com/ts-sf/fly/main/clash"
       ]
@@ -1111,7 +1111,7 @@
       "platform": "github",
       "stars": 10139,
       "live": true,
-      "nodes": 59,
+      "nodes": 31,
       "urls_ok": [
         "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt"
       ]
@@ -1131,7 +1131,7 @@
       "platform": "github",
       "stars": 0,
       "live": true,
-      "nodes": 395,
+      "nodes": 392,
       "urls_ok": [
         "https://raw.githubusercontent.com/flaafix/AetrisVPN/refs/heads/main/AetrisVPN.txt"
       ]
@@ -1171,7 +1171,7 @@
       "platform": "github",
       "stars": 13,
       "live": true,
-      "nodes": 276,
+      "nodes": 212,
       "urls_ok": [
         "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteListChecked.txt"
       ]
@@ -1181,7 +1181,7 @@
       "platform": "github",
       "stars": 3710,
       "live": true,
-      "nodes": 1770,
+      "nodes": 2427,
       "urls_ok": [
         "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
       ]
