@@ -103,6 +103,24 @@ class Node:
         return self.proto in UDP_PROTOS
 
     @property
+    def is_censorship_resistant(self) -> bool:
+        """是否属于抗封锁协议（剔除裸 SS 与明文 VMess/VLESS，保留 REALITY / Hysteria2 / TUIC / Trojan / TLS 传输）。"""
+        if self.proto in ("hysteria2", "tuic", "trojan"):
+            return True
+        if self.proto == "vless":
+            return self.reality or self.tls
+        if self.proto == "vmess":
+            return self.tls
+        return False
+
+    @property
+    def effective_insecure(self) -> bool:
+        """非 REALITY 的公共 TLS 节点默认跳过证书校验，避免免费池自签或过期证书导致客户端握手失败。"""
+        if self.reality:
+            return False
+        return bool(self.tls) or self.proto in ("trojan", "hysteria2", "tuic")
+
+    @property
     def cred_key(self) -> str:
         return self.uuid or self.password
 
@@ -140,7 +158,7 @@ class Node:
     def to_singbox(self, tag: str) -> dict | None:
         tls: dict = {}
         if self.proto in ("vmess", "vless", "trojan") and self.tls:
-            tls = {"enabled": True, "insecure": False if self.reality else self.insecure}
+            tls = {"enabled": True, "insecure": self.effective_insecure}
             if sn := self._effective_sni():
                 tls["server_name"] = sn
             if self.alpn:
@@ -183,7 +201,7 @@ class Node:
             o = {"type": "hysteria2", "tag": tag, "server": self.server, "server_port": self.port, "password": self.password}
             if self.obfs == "salamander" and self.obfs_password:
                 o["obfs"] = {"type": "salamander", "password": self.obfs_password}
-            tls = {"enabled": True, "insecure": self.insecure}
+            tls = {"enabled": True, "insecure": self.effective_insecure}
             if sn := self._effective_sni():
                 tls["server_name"] = sn
         elif self.proto == "tuic":
@@ -196,7 +214,7 @@ class Node:
             tls = {
                 "enabled": True,
                 "alpn": list(self.alpn) if self.alpn else ["h3"],
-                "insecure": self.insecure,
+                "insecure": self.effective_insecure,
             }
             if sn := self._effective_sni():
                 tls["server_name"] = sn
@@ -215,7 +233,7 @@ class Node:
             c.update(type="ss", cipher=self.method, password=self.password)
             return c
         if self.proto == "hysteria2":
-            c.update(type="hysteria2", password=self.password, **{"skip-cert-verify": self.insecure})
+            c.update(type="hysteria2", password=self.password, **{"skip-cert-verify": self.effective_insecure})
             if self.sni and not _is_ip_literal(self.sni):
                 c["sni"] = self.sni
             if self.obfs == "salamander" and self.obfs_password:
@@ -227,7 +245,7 @@ class Node:
                 "congestion-controller": self.congestion_control or "bbr",
                 "udp-relay-mode": "native",
                 "alpn": list(self.alpn) if self.alpn else ["h3"],
-                "skip-cert-verify": self.insecure,
+                "skip-cert-verify": self.effective_insecure,
             })
             if self.sni and not _is_ip_literal(self.sni):
                 c["sni"] = self.sni
@@ -253,7 +271,7 @@ class Node:
                 c["tls"] = True
                 if sn:
                     c["servername"] = sn
-            if self.insecure and not self.reality:
+            if self.effective_insecure:
                 c["skip-cert-verify"] = True
             if self.alpn:
                 c["alpn"] = list(self.alpn)
@@ -313,7 +331,7 @@ class Node:
                 q["fp"] = self.fp
             if self.alpn:
                 q["alpn"] = ",".join(self.alpn)
-            if self.insecure and not self.reality:
+            if self.effective_insecure:
                 q["allowInsecure"] = "1"
 
         if self.proto == "vless":
@@ -333,7 +351,7 @@ class Node:
         if self.proto == "hysteria2":
             if self.sni and not _is_ip_literal(self.sni):
                 q["sni"] = self.sni
-            if self.insecure:
+            if self.effective_insecure:
                 q["insecure"] = "1"
             if self.obfs == "salamander" and self.obfs_password:
                 q["obfs"] = "salamander"
@@ -346,7 +364,7 @@ class Node:
             q["alpn"] = ",".join(self.alpn) if self.alpn else "h3"
             if self.sni and not _is_ip_literal(self.sni):
                 q["sni"] = self.sni
-            if self.insecure:
+            if self.effective_insecure:
                 q["allow_insecure"] = "1"
             return (
                 f"tuic://{self.uuid}:{up.quote(self.password, safe='')}@{host_fmt}:{self.port}"

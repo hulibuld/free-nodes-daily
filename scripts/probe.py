@@ -1,7 +1,7 @@
 """两阶段全云端测速与筛选：
 Stage 0: 协议感知预筛（跳过 UDP 协议 Hysteria2/TUIC，避免误杀）
 Stage 1: sing-box 端到端协议验活（generate_204）
-Stage 2: 亚洲云端测速点（JP/HK/TW）真实网络延迟测量（自定义亚洲探针 -> Globalping 单探针 + 达标早停）
+Stage 2: 中国大陆及亚洲云端测速点（CN/HK/JP/TW）真实网络延迟测量（优先 CN 过滤被墙 IP）
 Stage 3: 地区标注与网段 / 凭据 / 主机多样性 Top-N 筛选
 """
 from __future__ import annotations
@@ -316,11 +316,11 @@ def _gp_single(
     host: str, port: int, is_udp: bool, regions: tuple[str, ...],
     hdrs: dict[str, str], state: _ProbeState,
 ) -> tuple[int, str] | None:
-    """用 Globalping 单亚洲探针测单个目标（严格消耗 1 次配额）。
+    """用 Globalping 单探针测单个目标（严格消耗 1 次配额）。
 
-    - TCP 节点只测 TCP SYN RTT，不做 ICMP 回退（亚洲连不上代理端口即不可用，避免浪费配额与假活）；
+    - TCP 节点只测 TCP SYN RTT，不做 ICMP 回退（探针连不上代理端口即淘汰，避免浪费配额与假活）；
     - UDP 节点（Hysteria2/TUIC）测 ICMP RTT；
-    - 优先使用首个亚洲主锚点（如 JP），仅当该地区因服务端/无探针失败时才顺延尝试下一地区（HK/TW）。
+    - 优先使用首个主锚点（默认 CN，直接过滤大陆不可达 IP），仅当该地区因无可用探针/服务端报错无法创建测量时才顺延尝试下一地区（HK/JP/TW）。
     """
     if state.done.is_set():
         return None
@@ -428,11 +428,11 @@ def _pick_targets(
 
 def measure_asia_rtt(
     alive: list[tuple[Node, int]],
-    regions: tuple[str, ...] = ("JP", "HK", "TW"),
+    regions: tuple[str, ...] = ("CN", "HK", "JP", "TW"),
     max_targets: int = 220,
     target_hits: int = 92,
 ) -> dict[tuple[str, int], tuple[int, str]]:
-    """对存活节点按主机与多样性前置筛选后，从亚洲点位（JP/HK/TW）实测网络 RTT。"""
+    """对存活节点按主机与多样性前置筛选后，从中国大陆及亚洲点位（CN/HK/JP/TW）实测网络 RTT。"""
     uniq_targets = _pick_targets(alive, max_targets)
     measured: dict[tuple[str, int], tuple[int, str]] = {}
 
@@ -557,10 +557,14 @@ def select_diverse(
     max_per_subnet: int = 2,
     max_per_cred: int = 2,
 ) -> list[dict]:
-    """按亚洲实测延迟升序，强制分散主机、/24 网段与共享凭据，杜绝单池霸榜。"""
+    """优先中国大陆实测可达节点，其次其余亚洲实测节点，按延迟升序并强制分散主机、/24 网段与共享凭据。"""
     ordered = sorted(
         records,
-        key=lambda r: (r["asia_delay"] is None, r["asia_delay"] if r["asia_delay"] is not None else r["runner_delay"]),
+        key=lambda r: (
+            not str(r.get("vantage") or "").startswith("CN-"),
+            r["asia_delay"] is None,
+            r["asia_delay"] if r["asia_delay"] is not None else r["runner_delay"],
+        ),
     )
     picked: list[dict] = []
     picked_ids: set[int] = set()

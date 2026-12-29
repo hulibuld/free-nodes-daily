@@ -36,7 +36,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/bin/sing-box
-          key: sing-box-linux-amd64-${{ env.SING_BOX_VERSION }}
+          key: sing-box-${{ runner.os }}-${{ runner.arch }}-${{ env.SING_BOX_VERSION }}
 
       - name: Install sing-box
         env:
@@ -47,12 +47,13 @@ jobs:
           if [ ! -x "$HOME/.local/bin/sing-box" ]; then
             VER="${SING_BOX_VERSION}"
             echo "Installing sing-box v${VER}"
+            TMP_DIR="$(mktemp -d)"
+            trap 'rm -rf "$TMP_DIR"' EXIT
             curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
-              -o sb.tar.gz \
+              -o "$TMP_DIR/sb.tar.gz" \
               "https://github.com/SagerNet/sing-box/releases/download/v${VER}/sing-box-${VER}-linux-amd64.tar.gz"
-            tar -xzf sb.tar.gz
-            install -m755 "sing-box-${VER}-linux-amd64/sing-box" "$HOME/.local/bin/sing-box"
-            rm -rf sb.tar.gz "sing-box-${VER}-linux-amd64"
+            tar -xzf "$TMP_DIR/sb.tar.gz" -C "$TMP_DIR"
+            install -m755 "$TMP_DIR/sing-box-${VER}-linux-amd64/sing-box" "$HOME/.local/bin/sing-box"
           fi
           "$HOME/.local/bin/sing-box" version
 
@@ -66,10 +67,11 @@ jobs:
           ASIA_PROBE_TOKEN: ${{ secrets.ASIA_PROBE_TOKEN }}
           GEOIP_BATCH_URL: ${{ vars.GEOIP_BATCH_URL }}
         run: |
-          python3 scripts/build.py --top 73 --keep 300 --asia-regions JP,HK,TW
+          python3 scripts/build.py --top 73 --keep 300 --asia-regions CN,HK,JP,TW
 
       - name: Commit results
         run: |
+          BRANCH="${GITHUB_REF_NAME:-main}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- README.md output/ scripts/sources.json
@@ -78,4 +80,12 @@ jobs:
             exit 0
           fi
           git commit -m "chore: 更新节点订阅 $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          for attempt in 1 2 3; do
+            if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            echo "推送冲突，第 ${attempt} 次重试..."
+            sleep $((attempt * 3))
+          done
+          echo "推送失败（已重试 3 次）" >&2
+          exit 1

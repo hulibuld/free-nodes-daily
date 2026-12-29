@@ -1,4 +1,4 @@
-"""主流程编排：抓取 -> 去重 -> 预筛 -> sing-box 验活 -> 亚洲(JP/HK/TW)云端测速 -> 多样性筛选 -> 导出与自检。"""
+"""主流程编排：抓取 -> 去重 -> 预筛 -> sing-box 验活 -> 抗封锁协议过滤 -> 中国大陆/亚洲(CN/HK/JP/TW)云端测速 -> 多样性筛选 -> 导出与自检。"""
 from __future__ import annotations
 
 import argparse
@@ -188,9 +188,9 @@ def render_readme(meta: dict, top: list[dict], stats: list[dict]) -> str:
 
 1. **抓取与自愈**：按 `sources.json` 候选顺序 `first-wins` 拉取（支持 UTC+8/UTC 日期模板），死源自动通过仓库目录树与 README 反查自愈并写回；
 2. **协议感知预筛**：仅对 TCP 协议做端口预筛，Hysteria2 / TUIC 等 UDP 协议直接放行，避免误杀；
-3. **sing-box 端到端验活**：通过 `sing-box`（v{sb_ver}）真实请求 `generate_204`，剔除假活与残缺节点；
-4. **亚洲云端测速**：对存活节点通过亚洲（日本/香港/台湾）云端探针测量真实网络 RTT（优先自定义亚洲探针，默认 Globalping API 单探针 + 达标早停，TCP 被墙直接淘汰不回退 ICMP）；
-5. **GeoIP 与多样性筛选**：批量查真实国家归属，限制同主机、同 `/24` 网段与同凭据配额，输出防 DNS 泄露的 Clash Meta 与 sing-box 分流配置。
+3. **sing-box 端到端验活与抗封锁过滤**：通过 `sing-box`（v{sb_ver}）真实请求 `generate_204`，剔除假活、裸 SS 与明文 VMess/VLESS 节点（仅保留 REALITY / Hysteria2 / TUIC / Trojan / TLS 传输，并对非 REALITY 的 TLS 节点默认放宽证书校验）；
+4. **大陆及亚洲云端测速**：对存活节点优先通过中国大陆（`CN`）及香港/日本/台湾（`HK/JP/TW`）云端探针测量真实网络 RTT（默认 Globalping API 单探针 + 达标早停，大陆 TCP 不可达直接淘汰不回退 ICMP）；
+5. **GeoIP 与多样性筛选**：优先保留大陆实测可达节点，限制同主机、同 `/24` 网段与同凭据配额，输出防 DNS 泄露的 Clash Meta 与 sing-box 分流配置。
 
 > 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。
 """
@@ -331,7 +331,7 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=73)
     ap.add_argument("--keep", type=int, default=300)
     ap.add_argument("--min-nodes", type=int, default=15)
-    ap.add_argument("--asia-regions", default="JP,HK,TW")
+    ap.add_argument("--asia-regions", default="CN,HK,JP,TW")
     ap.add_argument("--asia-max-targets", type=int, default=220)
     args = ap.parse_args()
     started = time.time()
@@ -354,7 +354,17 @@ def main() -> None:
     if len(verified) < args.min_nodes:
         raise SystemExit(f"验活节点仅 {len(verified)} 个（低于下限 {args.min_nodes}），放弃更新以保留上一版")
 
-    print("[5/6] 亚洲云端测速 (JP/HK/TW) + 批量 GeoIP...", flush=True)
+    cr_verified = [(n, ms) for n, ms in verified if n.is_censorship_resistant]
+    if len(cr_verified) >= args.min_nodes * 2:
+        print(f"  抗封锁协议过滤（剔除裸 SS / 明文 VMess & VLESS）：保留 {len(cr_verified)}/{len(verified)}", flush=True)
+        verified = cr_verified
+    else:
+        print(
+            f"  抗封锁协议节点仅 {len(cr_verified)} 个（低于阈值 {args.min_nodes * 2}），回退保留全协议池 {len(verified)} 个",
+            flush=True,
+        )
+
+    print(f"[5/6] 云端测速 ({args.asia_regions}) + 批量 GeoIP...", flush=True)
     regions = tuple(r.strip().upper() for r in args.asia_regions.split(",") if r.strip())
     target_hits = math.ceil(args.top * 1.25)
     asia_map = P.measure_asia_rtt(verified, regions=regions, max_targets=args.asia_max_targets, target_hits=target_hits)
@@ -379,8 +389,15 @@ def main() -> None:
     top = P.select_diverse(records, top_n=args.top)
     if len(top) < args.min_nodes:
         raise SystemExit(f"精选节点仅 {len(top)} 个（低于下限 {args.min_nodes}），放弃更新以保留上一版")
-    # 全量备份优先亚洲实测过的，再按延迟
-    full = sorted(records, key=lambda r: (r["asia_delay"] is None, r["delay"]))[: args.keep]
+    # 全量备份优先大陆实测可达，其次其余亚洲实测，再按延迟
+    full = sorted(
+        records,
+        key=lambda r: (
+            not str(r.get("vantage") or "").startswith("CN-"),
+            r["asia_delay"] is None,
+            r["delay"],
+        ),
+    )[: args.keep]
     meta = write_outputs(
         top, full, stats, args.out, args.repo, args.branch, started, healed,
         verified_total=len(verified),
