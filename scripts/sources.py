@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import os
 import re
 import time
+import urllib.error
+import urllib.parse as up
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -19,7 +22,14 @@ BAD_KEYS = (
     "readme", "license", "changelog", "contributing", ".github/", "docs/",
     "test", "example", "template", "package.json", "requirements",
 )
-VALID_EXTS = (".txt", ".yaml", ".yml", ".json", ".conf", "")
+VALID_EXTS = frozenset((".txt", ".yaml", ".yml", ".json", ".conf", ""))
+TRUSTED_DISCOVERY_HOSTS = frozenset((
+    "raw.githubusercontent.com",
+    "gist.githubusercontent.com",
+    "gitlab.com",
+    "codeberg.org",
+    "gitverse.ru",
+))
 MAX_BODY_BYTES = 8 * 1024 * 1024  # 8 MiB 硬上限，防止恶意大文件 OOM
 
 
@@ -31,7 +41,7 @@ def http_get(
     retries: int = 3,
     max_bytes: int = MAX_BODY_BYTES,
 ) -> str:
-    hdrs = {"User-Agent": UA_BROWSER}
+    hdrs = {"User-Agent": UA_BROWSER, "Accept-Encoding": "gzip"}
     if headers:
         hdrs.update(headers)
     last_err = ""
@@ -43,7 +53,16 @@ def http_get(
                 if len(raw) > max_bytes:
                     print(f"    [warn] {url[:70]} 超过大小上限，跳过", flush=True)
                     return ""
+                if "gzip" in (resp.headers.get("Content-Encoding") or "").lower():
+                    raw = gzip.decompress(raw)
                 return raw.decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            last_err = f"HTTP {e.code}"
+            # 确定性 4xx（非 429）不再浪费时间重试
+            if 400 <= e.code < 500 and e.code != 429:
+                break
+            if attempt < retries - 1:
+                time.sleep(1.0 * (attempt + 1))
         except Exception as e:
             last_err = str(e)
             if attempt < retries - 1:
@@ -79,7 +98,8 @@ def _rank_paths(paths: list[str], limit: int) -> list[str]:
     scored = []
     for p in paths:
         low = p.lower()
-        if not low.endswith(VALID_EXTS) or any(b in low for b in BAD_KEYS):
+        ext = os.path.splitext(low)[1]
+        if ext not in VALID_EXTS or any(b in low for b in BAD_KEYS):
             continue
         score = sum(1 for g in GOOD_KEYS if g in low)
         if score == 0:
@@ -92,11 +112,30 @@ def _rank_paths(paths: list[str], limit: int) -> list[str]:
     return [p for _, _, p in scored[:limit]]
 
 
+def _is_trusted_discovery_url(url: str, allowed_hosts: set[str]) -> bool:
+    try:
+        parsed = up.urlsplit(url)
+    except Exception:
+        return False
+    if parsed.scheme != "https":
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host or host not in allowed_hosts:
+        return False
+    return True
+
+
 def _discover_candidates(src: dict, token: str | None) -> list[str]:
     name = src["name"]
     platform = src.get("platform", "github")
     bare = name.split(":", 1)[1] if ":" in name else name
     found: list[str] = []
+
+    allowed_hosts = set(TRUSTED_DISCOVERY_HOSTS)
+    for orig in src.get("urls", []):
+        h = (up.urlsplit(orig).hostname or "").lower()
+        if h:
+            allowed_hosts.add(h)
 
     if platform == "github":
         gh_hdr = {"User-Agent": UA_BOT, "Accept": "application/vnd.github+json"}
@@ -104,13 +143,18 @@ def _discover_candidates(src: dict, token: str | None) -> list[str]:
             gh_hdr["Authorization"] = f"Bearer {token}"
         try:
             info = json.loads(http_get(f"https://api.github.com/repos/{bare}", headers=gh_hdr, retries=2))
-            branch = info.get("default_branch") or "main"
-            tree = json.loads(http_get(
-                f"https://api.github.com/repos/{bare}/git/trees/{branch}?recursive=1",
-                headers=gh_hdr, retries=2,
-            ))
-            blobs = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"]
-            found.extend(f"https://raw.githubusercontent.com/{bare}/{branch}/{p}" for p in _rank_paths(blobs, 5))
+            if isinstance(info, dict):
+                branch = info.get("default_branch") or "main"
+                tree = json.loads(http_get(
+                    f"https://api.github.com/repos/{bare}/git/trees/{branch}?recursive=1",
+                    headers=gh_hdr, retries=2,
+                ))
+                if isinstance(tree, dict):
+                    blobs = [t["path"] for t in tree.get("tree", []) if isinstance(t, dict) and t.get("type") == "blob"]
+                    found.extend(
+                        f"https://raw.githubusercontent.com/{bare}/{branch}/{up.quote(p, safe='/')}"
+                        for p in _rank_paths(blobs, 5)
+                    )
         except Exception:
             pass
 
@@ -121,14 +165,19 @@ def _discover_candidates(src: dict, token: str | None) -> list[str]:
     }
     if rurl := readme_map.get(platform):
         txt = http_get(rurl, retries=1, max_bytes=1024 * 1024)
-        for u in re.findall(r"https?://[^\s\)\"'<>\]`]+", txt):
-            low = u.lower()
-            if any(g in low for g in ("sub", "clash", "v2ray", "node", "all")) and not low.endswith(
-                (".png", ".jpg", ".jpeg", ".gif", ".svg", ".md")
+        for u in re.findall(r"https://[^\s\)\"'<>\]`]+", txt):
+            cleaned = u.rstrip(".,)")
+            if not _is_trusted_discovery_url(cleaned, allowed_hosts):
+                continue
+            low = cleaned.lower()
+            ext = os.path.splitext(up.urlsplit(low).path)[1]
+            if ext in VALID_EXTS and any(
+                re.search(rf"(?:^|[/_.-]){g}(?:$|[/_.-])", low)
+                for g in ("sub", "clash", "v2ray", "node", "all")
             ):
-                found.append(u.rstrip(".,)"))
+                found.append(cleaned)
 
-    tried = set(src.get("urls", []))
+    tried = set(_expand_urls(src.get("urls", [])))
     return [u for u in dict.fromkeys(found) if u not in tried][:6]
 
 
@@ -176,12 +225,14 @@ def persist_healed(sources_path: str, healed: list[dict]) -> None:
     for s in cfg["sources"]:
         u = by_name.get(s["name"])
         if u and u not in s.get("urls", []):
-            s["urls"] = [u] + s.get("urls", [])[:2]
+            s["urls"] = [u] + [x for x in s.get("urls", []) if x != u]
             changed += 1
     if changed:
-        with open(sources_path, "w", encoding="utf-8") as f:
+        tmp_path = f"{sources_path}.tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(cfg, f, ensure_ascii=False, indent=2)
             f.write("\n")
+        os.replace(tmp_path, sources_path)
         print(f"  [自愈] 已将 {changed} 个新地址写回 sources.json", flush=True)
 
 

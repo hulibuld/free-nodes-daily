@@ -40,6 +40,14 @@ def _valid_uuid(val: str) -> bool:
         return False
 
 
+def _is_ip_literal(host: str) -> bool:
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        return False
+
+
 def _ss2022_key_ok(method: str, password: str) -> bool:
     need = SS2022_KEY_LEN.get(method)
     if not need:
@@ -114,23 +122,34 @@ class Node:
         """精确去重指纹：涵盖协议、地址、端口、加密方式、凭据与传输层关键参数。"""
         return "|".join((
             self.proto, self.server.lower(), str(self.port),
-            self.method, self.uuid, self.password,
+            self.method, self.cipher, str(self.alter_id),
+            self.uuid, self.password, self.flow,
             self.network, "1" if self.tls else "0",
-            self.sni.lower(), self.path, self.service_name, self.pbk,
+            self.sni.lower(), self.host.lower(), self.path, self.service_name,
+            self.pbk, self.sid, ",".join(self.alpn),
+            self.obfs, self.obfs_password,
         ))
+
+    def _effective_sni(self) -> str:
+        """返回合法的 TLS SNI（遵循 RFC 6066，不将裸 IP 字面量作为 SNI）。"""
+        for cand in (self.sni, self.host, self.server):
+            if cand and not _is_ip_literal(cand):
+                return cand
+        return ""
 
     def to_singbox(self, tag: str) -> dict | None:
         tls: dict = {}
         if self.proto in ("vmess", "vless", "trojan") and self.tls:
-            tls = {
-                "enabled": True,
-                "server_name": self.sni or self.host or self.server,
-                "insecure": self.insecure,
-            }
+            tls = {"enabled": True, "insecure": False if self.reality else self.insecure}
+            if sn := self._effective_sni():
+                tls["server_name"] = sn
             if self.alpn:
                 tls["alpn"] = list(self.alpn)
             if self.proto == "vless" and self.reality:
-                tls["reality"] = {"enabled": True, "public_key": self.pbk, "short_id": self.sid}
+                ro: dict = {"enabled": True, "public_key": self.pbk}
+                if self.sid:
+                    ro["short_id"] = self.sid
+                tls["reality"] = ro
                 tls["utls"] = {"enabled": True, "fingerprint": self.fp or "chrome"}
             elif self.fp:
                 tls["utls"] = {"enabled": True, "fingerprint": self.fp}
@@ -143,8 +162,6 @@ class Node:
                     tr["headers"] = {"Host": self.host}
             elif self.network == "grpc":
                 tr = {"type": "grpc", "service_name": self.service_name or self.path}
-            elif self.network == "http":
-                tr = {"type": "http", "host": [self.host] if self.host else [], "path": self.path or "/"}
 
         if self.proto == "vmess":
             o = {
@@ -166,7 +183,9 @@ class Node:
             o = {"type": "hysteria2", "tag": tag, "server": self.server, "server_port": self.port, "password": self.password}
             if self.obfs == "salamander" and self.obfs_password:
                 o["obfs"] = {"type": "salamander", "password": self.obfs_password}
-            tls = {"enabled": True, "server_name": self.sni or self.server, "insecure": self.insecure}
+            tls = {"enabled": True, "insecure": self.insecure}
+            if sn := self._effective_sni():
+                tls["server_name"] = sn
         elif self.proto == "tuic":
             o = {
                 "type": "tuic", "tag": tag, "server": self.server, "server_port": self.port,
@@ -176,10 +195,11 @@ class Node:
             }
             tls = {
                 "enabled": True,
-                "server_name": self.sni or self.server,
                 "alpn": list(self.alpn) if self.alpn else ["h3"],
                 "insecure": self.insecure,
             }
+            if sn := self._effective_sni():
+                tls["server_name"] = sn
         else:
             return None
 
@@ -196,7 +216,7 @@ class Node:
             return c
         if self.proto == "hysteria2":
             c.update(type="hysteria2", password=self.password, **{"skip-cert-verify": self.insecure})
-            if self.sni:
+            if self.sni and not _is_ip_literal(self.sni):
                 c["sni"] = self.sni
             if self.obfs == "salamander" and self.obfs_password:
                 c.update(obfs="salamander", **{"obfs-password": self.obfs_password})
@@ -209,7 +229,7 @@ class Node:
                 "alpn": list(self.alpn) if self.alpn else ["h3"],
                 "skip-cert-verify": self.insecure,
             })
-            if self.sni:
+            if self.sni and not _is_ip_literal(self.sni):
                 c["sni"] = self.sni
             return c
 
@@ -225,17 +245,23 @@ class Node:
             return None
 
         if self.tls:
+            sn = self._effective_sni()
             if self.proto == "trojan":
-                c["sni"] = self.sni or self.host or self.server
+                if sn:
+                    c["sni"] = sn
             else:
                 c["tls"] = True
-                c["servername"] = self.sni or self.host or self.server
-            if self.insecure:
+                if sn:
+                    c["servername"] = sn
+            if self.insecure and not self.reality:
                 c["skip-cert-verify"] = True
             if self.alpn:
                 c["alpn"] = list(self.alpn)
             if self.proto == "vless" and self.reality:
-                c["reality-opts"] = {"public-key": self.pbk, "short-id": self.sid}
+                ro: dict = {"public-key": self.pbk}
+                if self.sid:
+                    ro["short-id"] = self.sid
+                c["reality-opts"] = ro
                 c["client-fingerprint"] = self.fp or "chrome"
             elif self.fp:
                 c["client-fingerprint"] = self.fp
@@ -281,13 +307,13 @@ class Node:
                 q["type"] = "grpc"
                 if self.service_name or self.path:
                     q["serviceName"] = self.service_name or self.path
-            if self.sni:
+            if self.sni and not _is_ip_literal(self.sni):
                 q["sni"] = self.sni
             if self.fp:
                 q["fp"] = self.fp
             if self.alpn:
                 q["alpn"] = ",".join(self.alpn)
-            if self.insecure:
+            if self.insecure and not self.reality:
                 q["allowInsecure"] = "1"
 
         if self.proto == "vless":
@@ -298,31 +324,34 @@ class Node:
                 q["pbk"] = self.pbk
                 if self.sid:
                     q["sid"] = self.sid
-            return f"vless://{self.uuid}@{host_fmt}:{self.port}?{up.urlencode(q)}#{up.quote(name)}"
+            return f"vless://{self.uuid}@{host_fmt}:{self.port}?{up.urlencode(q, quote_via=up.quote)}#{up.quote(name)}"
 
         if self.proto == "trojan":
-            qs = f"?{up.urlencode(q)}" if q else ""
-            return f"trojan://{up.quote(self.password)}@{host_fmt}:{self.port}{qs}#{up.quote(name)}"
+            qs = f"?{up.urlencode(q, quote_via=up.quote)}" if q else ""
+            return f"trojan://{up.quote(self.password, safe='')}@{host_fmt}:{self.port}{qs}#{up.quote(name)}"
 
         if self.proto == "hysteria2":
-            if self.sni:
+            if self.sni and not _is_ip_literal(self.sni):
                 q["sni"] = self.sni
             if self.insecure:
                 q["insecure"] = "1"
             if self.obfs == "salamander" and self.obfs_password:
                 q["obfs"] = "salamander"
                 q["obfs-password"] = self.obfs_password
-            qs = f"?{up.urlencode(q)}" if q else ""
-            return f"hysteria2://{up.quote(self.password)}@{host_fmt}:{self.port}{qs}#{up.quote(name)}"
+            qs = f"?{up.urlencode(q, quote_via=up.quote)}" if q else ""
+            return f"hysteria2://{up.quote(self.password, safe='')}@{host_fmt}:{self.port}{qs}#{up.quote(name)}"
 
         if self.proto == "tuic":
             q["congestion_control"] = self.congestion_control or "bbr"
             q["alpn"] = ",".join(self.alpn) if self.alpn else "h3"
-            if self.sni:
+            if self.sni and not _is_ip_literal(self.sni):
                 q["sni"] = self.sni
             if self.insecure:
                 q["allow_insecure"] = "1"
-            return f"tuic://{self.uuid}:{up.quote(self.password)}@{host_fmt}:{self.port}?{up.urlencode(q)}#{up.quote(name)}"
+            return (
+                f"tuic://{self.uuid}:{up.quote(self.password, safe='')}@{host_fmt}:{self.port}"
+                f"?{up.urlencode(q, quote_via=up.quote)}#{up.quote(name)}"
+            )
 
         return ""
 
@@ -351,7 +380,9 @@ def make_node(**kw) -> Node | None:
     net = str(kw.get("network") or "tcp").lower().strip()
     if net == "websocket":
         net = "ws"
-    if net not in ("tcp", "ws", "grpc", "http"):
+    if net == "http":
+        return None
+    if net not in ("tcp", "ws", "grpc"):
         net = "tcp"
 
     reality = bool(kw.get("reality"))
@@ -365,8 +396,10 @@ def make_node(**kw) -> Node | None:
     if proto == "ss":
         if method not in SS_CIPHERS or not pwd or not _ss2022_key_ok(method, pwd):
             return None
-    if proto == "vless" and reality and not pbk:
-        return None
+    if proto == "vless" and reality:
+        # REALITY 不支持 WebSocket 传输，且必须提供有效公钥
+        if not pbk or net == "ws":
+            return None
 
     obfs = str(kw.get("obfs") or "").lower().strip()
     obfs_pwd = str(kw.get("obfs_password") or "").strip()
@@ -403,7 +436,7 @@ def make_node(**kw) -> Node | None:
         reality=reality,
         pbk=pbk,
         sid=str(kw.get("sid") or "").strip(),
-        insecure=bool(kw.get("insecure")),
+        insecure=False if reality else bool(kw.get("insecure")),
         obfs=obfs,
         obfs_password=obfs_pwd,
         congestion_control=cc,
@@ -479,6 +512,7 @@ def parse_uri(uri: str) -> Node | None:
         q = {k: v[0] for k, v in up.parse_qs(p.query, keep_blank_values=True).items()}
         user = up.unquote(p.username or "")
         pwd = up.unquote(p.password or "")
+        full_auth = f"{user}:{pwd}" if p.password is not None else user
 
         if sch == "vless":
             sec = (q.get("security") or "").lower()
@@ -492,7 +526,7 @@ def parse_uri(uri: str) -> Node | None:
             )
         if sch == "trojan":
             return make_node(
-                proto="trojan", name=name, server=p.hostname, port=p.port, password=user or pwd,
+                proto="trojan", name=name, server=p.hostname, port=p.port, password=full_auth,
                 network=q.get("type") or "tcp", tls=True,
                 sni=q.get("sni") or q.get("peer"), host=q.get("host"), path=q.get("path"),
                 service_name=q.get("serviceName"), fp=q.get("fp"), alpn=q.get("alpn"),
@@ -500,7 +534,7 @@ def parse_uri(uri: str) -> Node | None:
             )
         if sch in ("hysteria2", "hy2"):
             return make_node(
-                proto="hysteria2", name=name, server=p.hostname, port=p.port, password=user or pwd,
+                proto="hysteria2", name=name, server=p.hostname, port=p.port, password=full_auth,
                 sni=q.get("sni") or q.get("peer"), insecure=_is_true(q.get("insecure")),
                 obfs=q.get("obfs"), obfs_password=q.get("obfs-password"),
             )

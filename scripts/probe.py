@@ -9,15 +9,18 @@ from __future__ import annotations
 import asyncio
 import gzip
 import http.client
+import ipaddress
 import json
 import os
 import random
 import re
+import secrets
 import socket
 import subprocess
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.parse as up
 import urllib.request
 from collections import Counter
@@ -27,6 +30,7 @@ from node import Node
 
 UA_BOT = "free-nodes-daily/2.0 (+https://github.com/hulibuld/free-nodes-daily)"
 GP_BASE = "https://api.globalping.io/v1"
+CUSTOM_ASIA_BATCH_LIMIT = 200
 
 # 从节点备注中提取常见地区标签的轻量兜底映射
 _REGION_HINTS: tuple[tuple[str, str], ...] = (
@@ -161,40 +165,54 @@ def verify_liveness(
     if not pairs:
         return []
 
-    api_port = _free_port()
-    secret = f"fnd{random.randint(100000, 999999)}"
+    secret = secrets.token_urlsafe(16)
     results: dict[str, int] = {}
 
     with tempfile.TemporaryDirectory(prefix="sb-") as tmp:
-        pairs = _prune_invalid(pairs, sb_bin, api_port, secret, tmp)
+        pairs = _prune_invalid(pairs, sb_bin, 19090, secret, tmp)
         cfgp = os.path.join(tmp, "config.json")
+        errp = os.path.join(tmp, "sing-box.stderr.log")
         chunk = 1000
         for start in range(0, len(pairs), chunk):
             sub = pairs[start:start + chunk]
+            api_port = _free_port()
             with open(cfgp, "w", encoding="utf-8") as f:
                 json.dump(_sb_cfg(sub, api_port, secret), f, ensure_ascii=False)
-            proc = subprocess.Popen([sb_bin, "run", "-c", cfgp], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-            try:
-                for _ in range(60):
-                    if proc.poll() is not None:
-                        break
-                    if _local_clash_get(api_port, secret, "/version", timeout=1.0) is not None:
-                        break
-                    time.sleep(0.25)
-                if proc.poll() is not None:
-                    err = proc.stderr.read().decode("utf-8", "ignore")[:600]
-                    raise SystemExit(f"sing-box 启动失败: {err}")
-
-                with ThreadPoolExecutor(max_workers=workers) as ex:
-                    for tag, ms in ex.map(lambda it: (it[0], _clash_delay(api_port, secret, it[0], test_url, timeout_ms)), sub):
-                        if ms:
-                            results[tag] = ms
-            finally:
-                proc.terminate()
+            with open(errp, "wb") as errf:
+                proc = subprocess.Popen([sb_bin, "run", "-c", cfgp], stdout=subprocess.DEVNULL, stderr=errf)
                 try:
-                    proc.wait(8)
-                except Exception:
-                    proc.kill()
+                    ready = False
+                    for _ in range(60):
+                        if proc.poll() is not None:
+                            break
+                        if _local_clash_get(api_port, secret, "/version", timeout=1.0) is not None:
+                            ready = True
+                            break
+                        time.sleep(0.25)
+                    if not ready:
+                        errf.flush()
+                        try:
+                            with open(errp, "rb") as rf:
+                                err = rf.read(600).decode("utf-8", "ignore")
+                        except OSError:
+                            err = ""
+                        reason = "启动退出" if proc.poll() is not None else "启动超时未就绪"
+                        raise SystemExit(f"sing-box {reason}: {err}")
+
+                    with ThreadPoolExecutor(max_workers=workers) as ex:
+                        for tag, ms in ex.map(lambda it: (it[0], _clash_delay(api_port, secret, it[0], test_url, timeout_ms)), sub):
+                            if ms:
+                                results[tag] = ms
+                finally:
+                    proc.terminate()
+                    try:
+                        proc.wait(8)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        try:
+                            proc.wait(5)
+                        except subprocess.TimeoutExpired:
+                            pass
             print(f"  sing-box 验活进度 {start + len(sub)}/{len(pairs)}，已存活 {len(results)}", flush=True)
 
     alive = [(n, results[tag]) for tag, n in pairs if tag in results]
@@ -204,7 +222,12 @@ def verify_liveness(
 
 # ---------- Stage 2: 亚洲云端延迟测量（JP / HK / TW） ----------
 
-def _json_req(url: str, payload: dict | list | None = None, headers: dict[str, str] | None = None, timeout: int = 15):
+def _json_req_status(
+    url: str,
+    payload: dict | list | None = None,
+    headers: dict[str, str] | None = None,
+    timeout: int = 15,
+) -> tuple[int, object | None]:
     hdrs = {"User-Agent": UA_BOT, "Accept-Encoding": "gzip"}
     if headers:
         hdrs.update(headers)
@@ -216,37 +239,49 @@ def _json_req(url: str, payload: dict | list | None = None, headers: dict[str, s
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read()
-            if r.headers.get("Content-Encoding") == "gzip":
+            if "gzip" in (r.headers.get("Content-Encoding") or "").lower():
                 raw = gzip.decompress(raw)
-            return json.loads(raw.decode("utf-8", "ignore"))
-    except Exception:
-        return None
+            return r.status, json.loads(raw.decode("utf-8", "ignore"))
+    except urllib.error.HTTPError as e:
+        return e.code, None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError):
+        return 0, None
+
+
+def _json_req(url: str, payload: dict | list | None = None, headers: dict[str, str] | None = None, timeout: int = 15):
+    _, body = _json_req_status(url, payload=payload, headers=headers, timeout=timeout)
+    return body
 
 
 def _probe_via_custom_asia(targets: list[tuple[str, int, bool]], probe_url: str) -> dict[tuple[str, int], tuple[int, str]]:
-    """可选：通过部署在亚洲（如 Vercel hnd1 东京 / hkg1 香港）的轻量探针一次批量测 TCP RTT。"""
+    """可选：通过部署在亚洲（如 Vercel hnd1 东京 / hkg1 香港）的轻量探针分批测 TCP RTT。"""
     tcp_targets = [{"host": h, "port": p} for h, p, is_udp in targets if not is_udp]
     if not tcp_targets:
         return {}
     token = os.environ.get("ASIA_PROBE_TOKEN", "").strip()
     hdrs = {"Authorization": f"Bearer {token}"} if token else {}
-    res = _json_req(probe_url, payload={"targets": tcp_targets, "timeout_ms": 2500}, headers=hdrs, timeout=45)
-    if not isinstance(res, dict) or not isinstance(res.get("results"), dict):
-        return {}
-    region = str(res.get("region") or "ASIA").upper()
     out: dict[tuple[str, int], tuple[int, str]] = {}
-    for k, v in res["results"].items():
-        if isinstance(v, (int, float)) and v > 0 and ":" in k:
-            host, _, ps = k.rpartition(":")
-            try:
-                out[(host, int(ps))] = (max(1, round(v)), f"{region}-TCP")
-            except ValueError:
-                pass
+    for i in range(0, len(tcp_targets), CUSTOM_ASIA_BATCH_LIMIT):
+        chunk = tcp_targets[i:i + CUSTOM_ASIA_BATCH_LIMIT]
+        status, res = _json_req_status(
+            probe_url, payload={"targets": chunk, "timeout_ms": 2500}, headers=hdrs, timeout=45
+        )
+        if not isinstance(res, dict) or not isinstance(res.get("results"), dict):
+            print(f"  [亚洲测速] 自定义探针批次失败 (status={status})", flush=True)
+            continue
+        region = str(res.get("region") or "ASIA").upper()
+        for k, v in res["results"].items():
+            if isinstance(v, (int, float)) and v > 0 and ":" in k:
+                host, _, ps = k.rpartition(":")
+                try:
+                    out[(host.lower(), int(ps))] = (max(1, round(v)), f"{region}-TCP")
+                except ValueError:
+                    pass
     return out
 
 
 class _ProbeState:
-    """线程安全的 Globalping 配额与达标早停控制。"""
+    """线程安全的 Globalping 配额、限流熔断与达标早停控制。"""
 
     def __init__(self, remaining: int, target_hits: int) -> None:
         self._lock = threading.Lock()
@@ -265,6 +300,11 @@ class _ProbeState:
             self.left -= cost
             return True
 
+    def trip_rate_limit(self) -> None:
+        with self._lock:
+            self.left = 0
+            self.done.set()
+
     def record_hit(self) -> None:
         with self._lock:
             self.hits += 1
@@ -280,7 +320,7 @@ def _gp_single(
 
     - TCP 节点只测 TCP SYN RTT，不做 ICMP 回退（亚洲连不上代理端口即不可用，避免浪费配额与假活）；
     - UDP 节点（Hysteria2/TUIC）测 ICMP RTT；
-    - 优先使用首个亚洲主锚点（如 JP），仅当该地区创建测量失败时才顺延尝试下一地区（HK/TW）。
+    - 优先使用首个亚洲主锚点（如 JP），仅当该地区因服务端/无探针失败时才顺延尝试下一地区（HK/TW）。
     """
     if state.done.is_set():
         return None
@@ -294,7 +334,7 @@ def _gp_single(
     for cc in regions:
         if not state.take(1):
             return None
-        created = _json_req(
+        status, created = _json_req_status(
             f"{GP_BASE}/measurements",
             payload={
                 "target": host, "type": "ping",
@@ -307,14 +347,22 @@ def _gp_single(
             mid = created["id"]
             used_cc = cc
             break
+        if status == 429:
+            state.trip_rate_limit()
+            return None
+        if status in (400, 401, 403):
+            # 客户端参数或鉴权错误，换地区只会白白多扣配额
+            return None
     if not mid:
         return None
 
+    # 已成功创建并扣除配额的测量，即便期间 state.done 置位也完成轮询以复用结果
     for _ in range(10):
-        if state.done.is_set():
-            return None
         time.sleep(1.2)
-        polled = _json_req(f"{GP_BASE}/measurements/{mid}", headers=hdrs, timeout=10)
+        status, polled = _json_req_status(f"{GP_BASE}/measurements/{mid}", headers=hdrs, timeout=10)
+        if status == 429:
+            state.trip_rate_limit()
+            return None
         if not isinstance(polled, dict):
             return None
         if polled.get("status") == "in-progress":
@@ -345,9 +393,10 @@ def _pick_targets(
     hinted: list[tuple[Node, int]] = []
     rest: list[tuple[Node, int]] = []
     for n, ms in alive:
-        if n.server in seen_host:
+        hkey = n.server.lower()
+        if hkey in seen_host:
             continue
-        seen_host.add(n.server)
+        seen_host.add(hkey)
         (hinted if ASIA_HINT_RE.search(n.name or "") else rest).append((n, ms))
 
     buckets: dict[str, list[tuple[Node, int]]] = {}
@@ -387,7 +436,7 @@ def measure_asia_rtt(
     uniq_targets = _pick_targets(alive, max_targets)
     measured: dict[tuple[str, int], tuple[int, str]] = {}
 
-    # 1. 可选自定义亚洲探针（如免费 Vercel hnd1/hkg1 函数，单次请求测完所有 TCP 目标）
+    # 1. 可选自定义亚洲探针（如免费 Vercel hnd1/hkg1 函数，分批测完所有 TCP 目标）
     if probe_url := os.environ.get("ASIA_PROBE_URL", "").strip():
         print(f"  [亚洲测速] 调用自定义亚洲探针 ({len(uniq_targets)} 个目标)...", flush=True)
         measured.update(_probe_via_custom_asia(uniq_targets, probe_url))
@@ -395,13 +444,16 @@ def measure_asia_rtt(
 
     # 2. Globalping API（单探针 1 次/目标 + 达标早停；配 GLOBALPING_TOKEN 可提额至 500/h）
     need_more = max(0, target_hits - len(measured))
-    remaining_targets = [t for t in uniq_targets if (t[0], t[1]) not in measured]
+    remaining_targets = [t for t in uniq_targets if (t[0].lower(), t[1]) not in measured]
     if remaining_targets and need_more > 0:
         gp_hdrs: dict[str, str] = {}
         if tok := os.environ.get("GLOBALPING_TOKEN", "").strip():
             gp_hdrs["Authorization"] = f"Bearer {tok}"
-        lim = _json_req(f"{GP_BASE}/limits", headers=gp_hdrs, timeout=10)
-        rem = (((lim or {}).get("rateLimit") or {}).get("measurements") or {}).get("create", {}).get("remaining", 0)
+        lim_status, lim = _json_req_status(f"{GP_BASE}/limits", headers=gp_hdrs, timeout=10)
+        if not isinstance(lim, dict):
+            print(f"  [亚洲测速] Globalping /limits 查询失败 (status={lim_status})，未命中节点将优雅降级", flush=True)
+            return measured
+        rem = ((lim.get("rateLimit") or {}).get("measurements") or {}).get("create", {}).get("remaining", 0)
         state = _ProbeState(remaining=rem - 5, target_hits=need_more)
         budget = min(len(remaining_targets), state.left)
         if budget > 0:
@@ -416,7 +468,7 @@ def measure_asia_rtt(
                     ex.map(lambda t: _gp_single(t[0], t[1], t[2], regions, gp_hdrs, state), batch),
                 ):
                     if res:
-                        measured[(h, p)] = res
+                        measured[(h.lower(), p)] = res
             print(
                 f"  [亚洲测速] Globalping 命中 {state.hits}，累计 {len(measured)}/{len(uniq_targets)}，剩余配额 {state.left}",
                 flush=True,
@@ -440,28 +492,36 @@ def infer_country(node: Node) -> str:
 
 def _resolve_host(host: str) -> str:
     try:
-        socket.inet_pton(socket.AF_INET, host)
+        ipaddress.ip_address(host)
         return host
-    except OSError:
-        try:
-            return socket.gethostbyname(host)
-        except Exception:
-            return ""
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+        # 优先返回 IPv4，其次 IPv6
+        for family in (socket.AF_INET, socket.AF_INET6):
+            for info in infos:
+                if info[0] == family:
+                    return info[4][0]
+    except Exception:
+        return ""
+    return ""
 
 
 def lookup_geoip(nodes: list[Node]) -> dict[str, str]:
     """优先使用可选环境变量 GEOIP_BATCH_URL 查真实 IP 归属，否则回退到备注推断（不覆盖已识别地区）。"""
     geo_map: dict[str, str] = {}
     for n in nodes:
+        hkey = n.server.lower()
         cc = infer_country(n)
-        if geo_map.get(n.server, "??") == "??" or cc != "??":
-            geo_map[n.server] = cc
+        if geo_map.get(hkey, "??") == "??" or cc != "??":
+            geo_map[hkey] = cc
 
     batch_url = os.environ.get("GEOIP_BATCH_URL", "").strip()
     if not batch_url:
         return geo_map
 
-    uniq_hosts = list(dict.fromkeys(n.server for n in nodes))
+    uniq_hosts = list(dict.fromkeys(n.server.lower() for n in nodes))
     with ThreadPoolExecutor(max_workers=20) as ex:
         host_ip = {h: ip for h, ip in zip(uniq_hosts, ex.map(_resolve_host, uniq_hosts)) if ip}
 
@@ -471,8 +531,13 @@ def lookup_geoip(nodes: list[Node]) -> dict[str, str]:
         res = _json_req(batch_url, payload=ips[i:i + 100], timeout=15)
         if isinstance(res, list):
             for item in res:
-                if item.get("status") == "success" and item.get("countryCode"):
-                    ip_cc[item["query"]] = item["countryCode"]
+                if (
+                    isinstance(item, dict)
+                    and item.get("status") == "success"
+                    and item.get("countryCode")
+                    and item.get("query")
+                ):
+                    ip_cc[str(item["query"])] = str(item["countryCode"])
     for h, ip in host_ip.items():
         if ip in ip_cc:
             geo_map[h] = ip_cc[ip]
@@ -508,7 +573,8 @@ def select_diverse(
         if len(picked) >= top_n:
             break
         n: Node = r["node"]
-        if host_cnt[n.server] >= max_per_host:
+        hkey = n.server.lower()
+        if host_cnt[hkey] >= max_per_host:
             continue
         if sub_cnt[n.subnet_key] >= max_per_subnet:
             continue
@@ -516,7 +582,7 @@ def select_diverse(
             continue
         picked.append(r)
         picked_ids.add(idx)
-        host_cnt[n.server] += 1
+        host_cnt[hkey] += 1
         sub_cnt[n.subnet_key] += 1
         if n.cred_key:
             cred_cnt[n.cred_key] += 1
@@ -526,9 +592,10 @@ def select_diverse(
         for idx, r in enumerate(ordered):
             if len(picked) >= top_n:
                 break
-            if idx in picked_ids or host_cnt[r["node"].server] >= max_per_host:
+            hkey = r["node"].server.lower()
+            if idx in picked_ids or host_cnt[hkey] >= max_per_host:
                 continue
             picked.append(r)
-            host_cnt[r["node"].server] += 1
+            host_cnt[hkey] += 1
 
     return picked
