@@ -107,8 +107,8 @@ def build_singbox(records: list[dict]) -> dict:
             "default_domain_resolver": "local",
             "auto_detect_interface": True,
             "rule_set": [
-                {"type": "remote", "tag": "geosite-cn", "format": "binary", "url": SAGERNET_GEOSITE_CN, "download_detour": "DIRECT", "update_interval": "1d"},
-                {"type": "remote", "tag": "geoip-cn", "format": "binary", "url": SAGERNET_GEOIP_CN, "download_detour": "DIRECT", "update_interval": "1d"},
+                {"type": "remote", "tag": "geosite-cn", "format": "binary", "url": SAGERNET_GEOSITE_CN, "update_interval": "1d"},
+                {"type": "remote", "tag": "geoip-cn", "format": "binary", "url": SAGERNET_GEOIP_CN, "update_interval": "1d"},
             ],
             "rules": [
                 {"action": "sniff"},
