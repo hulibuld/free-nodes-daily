@@ -50,10 +50,27 @@ _REGION_HINTS: tuple[tuple[str, str], ...] = (
 )
 
 ASIA_HINT_RE = re.compile(
-    r"🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇰🇷|\bHK\b|\bTW\b|\bJP\b|\bSG\b|\bKR\b|"
-    r"香港|台湾|台灣|日本|新加坡|韩国|韓國|Tokyo|Osaka|Hong\s*Kong|Taipei|Singapore|Seoul",
+    r"🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇰🇷|🇲🇴|🇲🇾|🇹🇭|🇻🇳|🇵🇭|🇮🇳|"
+    r"(?:^|[^A-Za-z])(?:HK|TW|JP|SG|KR|MO|MY|TH|VN|PH|IN)(?:[^A-Za-z]|$)|"
+    r"香港|台湾|台灣|日本|东京|東京|大阪|埼玉|新加坡|狮城|獅城|韩国|韓國|首尔|首爾|澳门|澳門|"
+    r"马来|馬來|泰国|泰國|越南|菲律宾|菲律賓|印度|亚洲|亞洲|亚太|亞太|"
+    r"Hong\s*Kong|Taiwan|Taipei|Japan|Tokyo|Osaka|Saitama|Singapore|Korea|Seoul|Macau|Malaysia|Thailand|Vietnam|Asia|APAC",
     re.IGNORECASE,
 )
+ASIA_HOST_RE = re.compile(
+    r"(?:\.(?:jp|hk|tw|sg|kr|mo|my|th|vn)$|"
+    r"(?:^|[.-])(?:jp|hkg|hk|tpe|tw|sgp|sg|sin|nrt|hnd|kix|icn|tokyo|osaka|hongkong|singapore|taipei|seoul)\d*(?:[.-]|$))",
+    re.IGNORECASE,
+)
+
+
+def _has_asia_hint(n: Node) -> bool:
+    if ASIA_HINT_RE.search(n.name or ""):
+        return True
+    for h in (n.server, n.sni, n.host):
+        if h and ASIA_HOST_RE.search(h):
+            return True
+    return False
 
 
 # ---------- Stage 0: 协议感知的预筛 ----------
@@ -378,41 +395,60 @@ def _gp_single(
     return None
 
 
+def _rotate_subnets(items: list[tuple[Node, int]], max_per_subnet: int) -> list[tuple[Node, int]]:
+    """按 /24 网段随机打乱后轮转均匀抽样，避免按美国 Runner 延迟排序导致欧美节点垄断测速配额。"""
+    buckets: dict[str, list[tuple[Node, int]]] = {}
+    for n, ms in items:
+        buckets.setdefault(n.subnet_key, []).append((n, ms))
+    order = list(buckets.values())
+    random.shuffle(order)
+    rotated: list[tuple[Node, int]] = []
+    for idx in range(max_per_subnet):
+        for b in order:
+            if idx < len(b):
+                rotated.append(b[idx])
+    return rotated
+
+
 def _pick_targets(
     alive: list[tuple[Node, int]],
     max_targets: int,
     max_per_subnet: int = 3,
     max_per_cred: int = 3,
 ) -> list[tuple[str, int, bool]]:
-    """按主机去重并前置多样性限额，挑选最值得送去亚洲测速的目标：
+    """按主机去重并前置多样性限额，挑选最值得送去 CN/亚洲测速的目标：
       1) 每个 server IP 只选 1 条（与 select_diverse 的 max_per_host=1 对齐，不重复测同主机多端口）；
-      2) 备注带亚洲地区线索（HK/TW/JP/SG/KR）优先；
-      3) 其余按 /24 网段轮转取样，且每 /24 与每凭据最多抽 3 条，避免把配额浪费在会被多样性筛掉的节点上。
+      2) Tier 1：备注或主机/SNI 带亚洲线索（日/港/台/新/韩及东南亚等）最优先；
+      3) Tier 2：无明确欧美标签的节点次之，按 /24 网段随机均匀抽样（不再按美国 Runner 延迟排序）；
+      4) Tier 3：明确标注欧美地区（US/CA/GB/DE/FR/NL/RU）的节点最后补位；
+      5) 每 /24 网段与每凭据最多抽 3 条，避免把配额浪费在会被多样性筛掉的节点上。
     """
     seen_host: set[str] = set()
     hinted: list[tuple[Node, int]] = []
-    rest: list[tuple[Node, int]] = []
+    unlabeled: list[tuple[Node, int]] = []
+    other_region: list[tuple[Node, int]] = []
     for n, ms in alive:
         hkey = n.server.lower()
         if hkey in seen_host:
             continue
         seen_host.add(hkey)
-        (hinted if ASIA_HINT_RE.search(n.name or "") else rest).append((n, ms))
+        if _has_asia_hint(n):
+            hinted.append((n, ms))
+        elif infer_country(n) == "??":
+            unlabeled.append((n, ms))
+        else:
+            other_region.append((n, ms))
 
-    buckets: dict[str, list[tuple[Node, int]]] = {}
-    for n, ms in rest:
-        buckets.setdefault(n.subnet_key, []).append((n, ms))
-    order = sorted(buckets.values(), key=lambda b: b[0][1])
-    rotated: list[tuple[Node, int]] = []
-    for idx in range(max_per_subnet):
-        for b in order:
-            if idx < len(b):
-                rotated.append(b[idx])
+    candidates = (
+        _rotate_subnets(hinted, max_per_subnet)
+        + _rotate_subnets(unlabeled, max_per_subnet)
+        + _rotate_subnets(other_region, max_per_subnet)
+    )
 
     sub_cnt: Counter[str] = Counter()
     cred_cnt: Counter[str] = Counter()
     picked: list[tuple[str, int, bool]] = []
-    for n, _ in hinted + rotated:
+    for n, _ in candidates:
         if len(picked) >= max_targets:
             break
         if sub_cnt[n.subnet_key] >= max_per_subnet:
