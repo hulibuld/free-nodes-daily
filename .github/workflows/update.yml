@@ -70,6 +70,7 @@ jobs:
           python3 scripts/build.py --top 73 --keep 300 --asia-regions CN,HK,JP,TW
 
       - name: Commit results
+        id: commit
         run: |
           BRANCH="${GITHUB_REF_NAME:-main}"
           git config user.name "github-actions[bot]"
@@ -82,6 +83,7 @@ jobs:
           git commit -m "chore: 更新节点订阅 $(date -u +%Y-%m-%dT%H:%MZ)"
           for attempt in 1 2 3; do
             if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "推送冲突，第 ${attempt} 次重试..."
@@ -89,3 +91,15 @@ jobs:
           done
           echo "推送失败（已重试 3 次）" >&2
           exit 1
+
+      - name: Purge jsDelivr cache
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          for file in clash.yaml base64.txt singbox.json plain.txt full_clash.yaml full_base64.txt meta.json; do
+            echo "Purging jsDelivr cache: output/${file}"
+            curl -fsSL --max-time 15 "https://purge.jsdelivr.net/gh/${REPO}@${BRANCH}/output/${file}" || true
+            echo ""
+          done
