@@ -184,13 +184,13 @@ def render_readme(meta: dict, top: list[dict], stats: list[dict]) -> str:
 | --- | --- | --- | --- |
 {src_rows}
 
-## 两阶段全云端架构
+## 两阶段全云端架构（每 6 小时自动更新）
 
 1. **抓取与自愈**：按 `sources.json` 候选顺序 `first-wins` 拉取（支持 UTC+8/UTC 日期模板），死源自动通过仓库目录树与 README 反查自愈并写回；
 2. **协议感知预筛**：仅对 TCP 协议做端口预筛，Hysteria2 / TUIC 等 UDP 协议直接放行，避免误杀；
-3. **sing-box 端到端验活与抗封锁过滤**：通过 `sing-box`（v{sb_ver}）真实请求 `generate_204`，剔除假活、裸 SS 与明文 VMess/VLESS 节点（仅保留 REALITY / Hysteria2 / TUIC / Trojan / TLS 传输，并对非 REALITY 的 TLS 节点默认放宽证书校验）；
-4. **大陆及亚洲云端测速**：对存活节点优先通过中国大陆（`CN`）及香港/日本/台湾（`HK/JP/TW`）云端探针测量真实网络 RTT（默认 Globalping API 单探针 + 达标早停，大陆 TCP 不可达直接淘汰不回退 ICMP）；
-5. **GeoIP 与多样性筛选**：优先保留大陆实测可达节点，限制同主机、同 `/24` 网段与同凭据配额，输出防 DNS 泄露的 Clash Meta 与 sing-box 分流配置。
+3. **sing-box 双重严苛验活与抗封锁过滤**：先经 `sing-box`（v{sb_ver}）`generate_204` 初筛，剔除裸 SS、明文 VMess/VLESS 及免费额度易炸的 `*.workers.dev`/`*.pages.dev` 节点，再对候选池通过代理真实拉取 `https://github.com/robots.txt`（校验 HTTP 200 与真实正文），直接淘汰只能过 204 但打不开 GitHub 的半残出口；
+4. **大陆云端测速（宁缺毋滥，不补位）**：对通过 GitHub 严格验活的候选优先通过中国大陆（`CN`）探针直测 RTT，**只要大陆实测可达 ≥ 10 条，就只输出大陆实测可达节点，不再用 `US-Fallback` 凑数**；
+5. **GeoIP 与多样性筛选**：限制同主机、同 `/24` 网段、同凭据及非 REALITY 同 SNI 根域名配额，输出防 DNS 泄露的 Clash Meta 与 sing-box 分流配置，推送后自动清理 jsDelivr 缓存。
 
 > 节点来自互联网公开分享，仅供学习研究，请勿用于非法用途。
 """
@@ -330,33 +330,33 @@ def main() -> None:
     ap.add_argument("--branch", default=os.environ.get("GITHUB_REF_NAME", "main"))
     ap.add_argument("--top", type=int, default=73)
     ap.add_argument("--keep", type=int, default=300)
-    ap.add_argument("--min-nodes", type=int, default=15)
+    ap.add_argument("--min-nodes", type=int, default=10)
     ap.add_argument("--asia-regions", default="CN,HK,JP,TW")
     ap.add_argument("--asia-max-targets", type=int, default=220)
     args = ap.parse_args()
     started = time.time()
 
-    print("[1/6] 抓取源（first-wins + 自愈）...", flush=True)
+    print("[1/7] 抓取源（first-wins + 自愈）...", flush=True)
     raw_nodes, stats, healed = S.collect(args.sources)
     print(f"  存活源 {sum(s['live'] for s in stats)}/{len(stats)}，原始节点 {len(raw_nodes)}", flush=True)
 
-    print("[2/6] 去重...", flush=True)
+    print("[2/7] 去重...", flush=True)
     uniq = S.dedupe(raw_nodes)
     print(f"  去重后 {len(uniq)}", flush=True)
 
-    print("[3/6] 协议感知预筛（跳过 UDP 协议）...", flush=True)
+    print("[3/7] 协议感知预筛（跳过 UDP 协议）...", flush=True)
     alive_pre = P.prefilter(uniq)
     print(f"  预筛通过 {len(alive_pre)}", flush=True)
 
-    print("[4/6] sing-box 端到端验活...", flush=True)
+    print("[4/7] sing-box 初筛验活 (generate_204)...", flush=True)
     verified = P.verify_liveness(alive_pre, test_url=TEST_URL)
-    print(f"  验活通过 {len(verified)}", flush=True)
+    print(f"  初筛验活通过 {len(verified)}", flush=True)
     if len(verified) < args.min_nodes:
         raise SystemExit(f"验活节点仅 {len(verified)} 个（低于下限 {args.min_nodes}），放弃更新以保留上一版")
 
     cr_verified = [(n, ms) for n, ms in verified if n.is_censorship_resistant]
     if len(cr_verified) >= args.min_nodes * 2:
-        print(f"  抗封锁协议过滤（剔除裸 SS / 明文 VMess & VLESS）：保留 {len(cr_verified)}/{len(verified)}", flush=True)
+        print(f"  抗封锁过滤（剔除裸 SS / 明文 VMess & VLESS / workers.dev & pages.dev）：保留 {len(cr_verified)}/{len(verified)}", flush=True)
         verified = cr_verified
     else:
         print(
@@ -364,16 +364,24 @@ def main() -> None:
             flush=True,
         )
 
-    print(f"[5/6] 云端测速 ({args.asia_regions}) + 批量 GeoIP...", flush=True)
+    print("[5/7] sing-box 严格二次验活 (真实拉取 github.com/robots.txt)...", flush=True)
+    cand_for_real = P.pick_candidate_nodes(verified, max_targets=args.asia_max_targets * 2)
+    github_ok = P.verify_real_access(cand_for_real)
+    if len(github_ok) >= args.min_nodes:
+        print(f"  GitHub 真实可访问通过 {len(github_ok)}/{len(cand_for_real)}", flush=True)
+        probe_pool = github_ok
+    else:
+        print(f"  GitHub 严格验活仅通过 {len(github_ok)}/{len(cand_for_real)}（低于下限 {args.min_nodes}），回退使用初筛池", flush=True)
+        probe_pool = verified
+
+    print(f"[6/7] 云端测速 ({args.asia_regions}) + 批量 GeoIP...", flush=True)
     regions = tuple(r.strip().upper() for r in args.asia_regions.split(",") if r.strip())
     target_hits = math.ceil(args.top * 1.25)
-    asia_map = P.measure_asia_rtt(verified, regions=regions, max_targets=args.asia_max_targets, target_hits=target_hits)
-    geo_map = P.lookup_geoip([n for n, _ in verified])
+    asia_map = P.measure_asia_rtt(probe_pool, regions=regions, max_targets=args.asia_max_targets, target_hits=target_hits)
+    geo_map = P.lookup_geoip([n for n, _ in probe_pool])
 
-    # 注意：亚洲测速的目标是从全部验活节点里挑的（亚洲标签优先 + 网段轮转），
-    # 不是 runner 最快的 N 个，所以这里必须遍历全部 verified，否则亚洲结果全丢。
     records = []
-    for n, r_ms in verified:
+    for n, r_ms in probe_pool:
         a_res = asia_map.get((n.server.lower(), n.port)) or asia_map.get((n.server, n.port))
         a_ms, vantage = a_res if a_res else (None, "US-Fallback")
         records.append({
@@ -385,8 +393,19 @@ def main() -> None:
             "country": geo_map.get(n.server.lower(), geo_map.get(n.server, "??")),
         })
 
-    print("[6/6] 多样性筛选 + 生成订阅...", flush=True)
-    top = P.select_diverse(records, top_n=args.top)
+    print("[7/7] 宁缺毋滥筛选（去除 US-Fallback 补位）+ 生成订阅...", flush=True)
+    cn_records = [r for r in records if str(r.get("vantage") or "").startswith("CN-")]
+    asia_records = [r for r in records if r["asia_delay"] is not None]
+    if len(cn_records) >= args.min_nodes:
+        print(f"  严格模式：仅保留 CN 大陆实测可达节点 {len(cn_records)} 条（彻底剔除 US-Fallback 补位）", flush=True)
+        pool_for_top = cn_records
+    elif len(asia_records) >= args.min_nodes:
+        print(f"  亚洲实测模式：CN 命中 {len(cn_records)} 条，仅保留亚洲实测节点 {len(asia_records)} 条（不补 US-Fallback）", flush=True)
+        pool_for_top = asia_records
+    else:
+        print(f"  警告：云端探针仅命中 {len(asia_records)} 条（低于下限 {args.min_nodes}），应急回退至 GitHub 验活池", flush=True)
+        pool_for_top = records
+    top = P.select_diverse(pool_for_top, top_n=args.top)
     if len(top) < args.min_nodes:
         raise SystemExit(f"精选节点仅 {len(top)} 个（低于下限 {args.min_nodes}），放弃更新以保留上一版")
     # 全量备份优先大陆实测可达，其次其余亚洲实测，再按延迟

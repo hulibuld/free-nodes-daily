@@ -7,6 +7,7 @@ Stage 3: 地区标注与网段 / 凭据 / 主机多样性 Top-N 筛选
 from __future__ import annotations
 
 import asyncio
+import base64
 import gzip
 import http.client
 import ipaddress
@@ -34,12 +35,15 @@ CUSTOM_ASIA_BATCH_LIMIT = 200
 
 # 从节点备注中提取常见地区标签的轻量兜底映射
 _REGION_HINTS: tuple[tuple[str, str], ...] = (
-    ("HK", r"🇭🇰|\bHK\b|香港|Hong\s*Kong"),
-    ("TW", r"🇹🇼|\bTW\b|台湾|台灣|Taiwan"),
-    ("JP", r"🇯🇵|\bJP\b|日本|东京|大阪|Tokyo|Osaka|Japan"),
-    ("SG", r"🇸🇬|\bSG\b|新加坡|狮城|Singapore"),
-    ("KR", r"🇰🇷|\bKR\b|韩国|韓國|首尔|Korea|Seoul"),
-    ("US", r"🇺🇸|\bUS\b|美国|美國|United\s*States|Dallas|Los\s*Angeles|Seattle|San\s*Jose"),
+    ("HK", r"🇭🇰|(?:^|[^A-Za-z])HK(?:[^A-Za-z]|$)|香港|Hong\s*Kong"),
+    ("TW", r"🇹🇼|(?:^|[^A-Za-z])TW(?:[^A-Za-z]|$)|台湾|台灣|Taiwan|Taipei"),
+    ("JP", r"🇯🇵|(?:^|[^A-Za-z])JP(?:[^A-Za-z]|$)|日本|东京|東京|大阪|Tokyo|Osaka|Japan"),
+    ("SG", r"🇸🇬|(?:^|[^A-Za-z])SG(?:[^A-Za-z]|$)|新加坡|狮城|獅城|Singapore"),
+    ("KR", r"🇰🇷|(?:^|[^A-Za-z])KR(?:[^A-Za-z]|$)|韩国|韓國|首尔|首爾|Korea|Seoul"),
+    ("MY", r"🇲🇾|(?:^|[^A-Za-z])MY(?:[^A-Za-z]|$)|马来|馬來|Malaysia"),
+    ("VN", r"🇻🇳|(?:^|[^A-Za-z])VN(?:[^A-Za-z]|$)|越南|Vietnam"),
+    ("TH", r"🇹🇭|(?:^|[^A-Za-z])TH(?:[^A-Za-z]|$)|泰国|泰國|Thailand"),
+    ("US", r"🇺🇸|(?:^|[^A-Za-z])US(?:[^A-Za-z]|$)|美国|美國|United\s*States|Dallas|Los\s*Angeles|Seattle|San\s*Jose"),
     ("GB", r"🇬🇧|\bUK\b|\bGB\b|英国|英國|London"),
     ("DE", r"🇩🇪|\bDE\b|德国|德國|Frankfurt|Germany"),
     ("NL", r"🇳🇱|\bNL\b|荷兰|荷蘭|Amsterdam|Netherlands"),
@@ -237,6 +241,131 @@ def verify_liveness(
     return alive
 
 
+def _sb_http_verify_cfg(pairs: list[tuple[str, Node]], proxy_port: int, secret: str) -> dict:
+    outs = [o for tag, n in pairs if (o := n.to_singbox(tag))]
+    users = [{"username": tag, "password": secret} for tag, _ in pairs]
+    rules = [
+        {"inbound": ["http-in"], "auth_user": [tag], "action": "route", "outbound": tag}
+        for tag, _ in pairs
+    ]
+    return {
+        "log": {"level": "error", "timestamp": False},
+        "inbounds": [{
+            "type": "http",
+            "tag": "http-in",
+            "listen": "127.0.0.1",
+            "listen_port": proxy_port,
+            "users": users,
+        }],
+        "outbounds": outs + [{"type": "direct", "tag": "direct"}],
+        "route": {"rules": rules, "final": "direct"},
+    }
+
+
+def _http_proxy_fetch_ms(
+    proxy_port: int,
+    username: str,
+    password: str,
+    host: str,
+    path: str,
+    expect_bytes: bytes,
+    timeout: float,
+) -> int | None:
+    """通过本机 sing-box HTTP 代理发起真实 HTTPS 请求并校验 HTTP 200 与真实正文。"""
+    auth = base64.b64encode(f"{username}:{password}".encode()).decode()
+    conn = http.client.HTTPSConnection("127.0.0.1", proxy_port, timeout=timeout)
+    t0 = time.monotonic()
+    try:
+        conn.set_tunnel(host, 443, headers={"Proxy-Authorization": f"Basic {auth}"})
+        conn.request("GET", path, headers={"Host": host, "User-Agent": UA_BOT, "Connection": "close"})
+        resp = conn.getresponse()
+        if resp.status != 200:
+            return None
+        body = resp.read(4096)
+        if len(body) < 100 or (expect_bytes and expect_bytes not in body):
+            return None
+        return max(1, round((time.monotonic() - t0) * 1000))
+    except Exception:
+        return None
+    finally:
+        conn.close()
+
+
+def verify_real_access(
+    alive: list[tuple[Node, int]],
+    sb_bin: str = "sing-box",
+    host: str = "github.com",
+    path: str = "/robots.txt",
+    expect_bytes: bytes = b"User-agent",
+    workers: int = 24,
+    timeout: float = 6.0,
+) -> list[tuple[Node, int]]:
+    """严格二次验活：通过 sing-box 真实拉取 https://github.com/robots.txt，剔除只能过 204 但打不开 GitHub 的半残出口。"""
+    pairs = [(f"r{i:05d}", n) for i, (n, _) in enumerate(alive) if n.to_singbox(f"r{i:05d}")]
+    if not pairs:
+        return []
+
+    secret = secrets.token_urlsafe(16)
+    results: dict[str, int] = {}
+
+    with tempfile.TemporaryDirectory(prefix="sb-real-") as tmp:
+        cfgp = os.path.join(tmp, "config.json")
+        errp = os.path.join(tmp, "sing-box-real.stderr.log")
+        chunk = 250
+        for start in range(0, len(pairs), chunk):
+            sub = pairs[start:start + chunk]
+            proxy_port = _free_port()
+            with open(cfgp, "w", encoding="utf-8") as f:
+                json.dump(_sb_http_verify_cfg(sub, proxy_port, secret), f, ensure_ascii=False)
+            if subprocess.run([sb_bin, "check", "-c", cfgp], capture_output=True, timeout=45).returncode != 0:
+                sub = _prune_invalid(sub, sb_bin, 19091, secret, tmp)
+                if not sub:
+                    continue
+                with open(cfgp, "w", encoding="utf-8") as f:
+                    json.dump(_sb_http_verify_cfg(sub, proxy_port, secret), f, ensure_ascii=False)
+            with open(errp, "wb") as errf:
+                proc = subprocess.Popen([sb_bin, "run", "-c", cfgp], stdout=subprocess.DEVNULL, stderr=errf)
+                try:
+                    ready = False
+                    for _ in range(60):
+                        if proc.poll() is not None:
+                            break
+                        try:
+                            with socket.create_connection(("127.0.0.1", proxy_port), timeout=0.5):
+                                ready = True
+                                break
+                        except OSError:
+                            time.sleep(0.25)
+                    if not ready:
+                        print("  [严格验活] sing-box HTTP 代理启动失败，跳过本批", flush=True)
+                        continue
+                    with ThreadPoolExecutor(max_workers=workers) as ex:
+                        for tag, ms in ex.map(
+                            lambda it: (
+                                it[0],
+                                _http_proxy_fetch_ms(proxy_port, it[0], secret, host, path, expect_bytes, timeout),
+                            ),
+                            sub,
+                        ):
+                            if ms:
+                                results[tag] = ms
+                finally:
+                    proc.terminate()
+                    try:
+                        proc.wait(8)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        try:
+                            proc.wait(5)
+                        except subprocess.TimeoutExpired:
+                            pass
+            print(f"  [严格验活 github.com] 进度 {start + len(sub)}/{len(pairs)}，通过 {len(results)}", flush=True)
+
+    passed = [(n, results[tag]) for tag, n in pairs if tag in results]
+    passed.sort(key=lambda x: x[1])
+    return passed
+
+
 # ---------- Stage 2: 亚洲云端延迟测量（JP / HK / TW） ----------
 
 def _json_req_status(
@@ -410,19 +539,14 @@ def _rotate_subnets(items: list[tuple[Node, int]], max_per_subnet: int) -> list[
     return rotated
 
 
-def _pick_targets(
+def pick_candidate_nodes(
     alive: list[tuple[Node, int]],
     max_targets: int,
     max_per_subnet: int = 3,
     max_per_cred: int = 3,
-) -> list[tuple[str, int, bool]]:
-    """按主机去重并前置多样性限额，挑选最值得送去 CN/亚洲测速的目标：
-      1) 每个 server IP 只选 1 条（与 select_diverse 的 max_per_host=1 对齐，不重复测同主机多端口）；
-      2) Tier 1：备注或主机/SNI 带亚洲线索（日/港/台/新/韩及东南亚等）最优先；
-      3) Tier 2：无明确欧美标签的节点次之，按 /24 网段随机均匀抽样（不再按美国 Runner 延迟排序）；
-      4) Tier 3：明确标注欧美地区（US/CA/GB/DE/FR/NL/RU）的节点最后补位；
-      5) 每 /24 网段与每凭据最多抽 3 条，避免把配额浪费在会被多样性筛掉的节点上。
-    """
+    max_per_sni_root: int = 3,
+) -> list[tuple[Node, int]]:
+    """按主机去重并前置多样性限额，三层无偏抽样出最值得送去严格验活与 CN 测速的候选节点。"""
     seen_host: set[str] = set()
     hinted: list[tuple[Node, int]] = []
     unlabeled: list[tuple[Node, int]] = []
@@ -447,19 +571,36 @@ def _pick_targets(
 
     sub_cnt: Counter[str] = Counter()
     cred_cnt: Counter[str] = Counter()
-    picked: list[tuple[str, int, bool]] = []
-    for n, _ in candidates:
+    sni_cnt: Counter[str] = Counter()
+    picked: list[tuple[Node, int]] = []
+    for n, ms in candidates:
         if len(picked) >= max_targets:
             break
         if sub_cnt[n.subnet_key] >= max_per_subnet:
             continue
         if n.cred_key and cred_cnt[n.cred_key] >= max_per_cred:
             continue
-        picked.append((n.server, n.port, n.is_udp))
+        if not n.reality and n.sni_root and sni_cnt[n.sni_root] >= max_per_sni_root:
+            continue
+        picked.append((n, ms))
         sub_cnt[n.subnet_key] += 1
         if n.cred_key:
             cred_cnt[n.cred_key] += 1
+        if not n.reality and n.sni_root:
+            sni_cnt[n.sni_root] += 1
     return picked
+
+
+def _pick_targets(
+    alive: list[tuple[Node, int]],
+    max_targets: int,
+    max_per_subnet: int = 3,
+    max_per_cred: int = 3,
+) -> list[tuple[str, int, bool]]:
+    return [
+        (n.server, n.port, n.is_udp)
+        for n, _ in pick_candidate_nodes(alive, max_targets, max_per_subnet, max_per_cred)
+    ]
 
 
 def measure_asia_rtt(
@@ -592,8 +733,9 @@ def select_diverse(
     max_per_host: int = 1,
     max_per_subnet: int = 2,
     max_per_cred: int = 2,
+    max_per_sni_root: int = 2,
 ) -> list[dict]:
-    """优先中国大陆实测可达节点，其次其余亚洲实测节点，按延迟升序并强制分散主机、/24 网段与共享凭据。"""
+    """优先中国大陆实测可达节点，其次其余亚洲实测节点，按延迟升序并强制分散主机、/24 网段、共享凭据与非 REALITY 同 SNI 根域名。"""
     ordered = sorted(
         records,
         key=lambda r: (
@@ -607,6 +749,7 @@ def select_diverse(
     host_cnt: Counter[str] = Counter()
     sub_cnt: Counter[str] = Counter()
     cred_cnt: Counter[str] = Counter()
+    sni_cnt: Counter[str] = Counter()
 
     # Pass 1: 严格多样性约束
     for idx, r in enumerate(ordered):
@@ -620,12 +763,16 @@ def select_diverse(
             continue
         if n.cred_key and cred_cnt[n.cred_key] >= max_per_cred:
             continue
+        if not n.reality and n.sni_root and sni_cnt[n.sni_root] >= max_per_sni_root:
+            continue
         picked.append(r)
         picked_ids.add(idx)
         host_cnt[hkey] += 1
         sub_cnt[n.subnet_key] += 1
         if n.cred_key:
             cred_cnt[n.cred_key] += 1
+        if not n.reality and n.sni_root:
+            sni_cnt[n.sni_root] += 1
 
     # Pass 2: 若严格约束下不足 top_n，放宽网段/凭据限制但仍保持每主机最多 1 条
     if len(picked) < top_n:

@@ -25,6 +25,7 @@ SS2022_KEY_LEN = {
     "2022-blake3-chacha20-poly1305": 32,
 }
 HOST_RE = re.compile(r"^[A-Za-z0-9_.\-:]+$")
+BAD_FREE_CDN_SUFFIXES = (".workers.dev", ".pages.dev")
 
 
 def b64pad(s: str) -> str:
@@ -104,7 +105,11 @@ class Node:
 
     @property
     def is_censorship_resistant(self) -> bool:
-        """是否属于抗封锁协议（剔除裸 SS 与明文 VMess/VLESS，保留 REALITY / Hysteria2 / TUIC / Trojan / TLS 传输）。"""
+        """是否属于抗封锁且非免费额度易炸 CDN 节点（剔除裸 SS、明文 VMess/VLESS 及 *.workers.dev / *.pages.dev）。"""
+        for host in (self.server, self.sni, self.host):
+            h = (host or "").strip().lower()
+            if h and h.endswith(BAD_FREE_CDN_SUFFIXES):
+                return False
         if self.proto in ("hysteria2", "tuic", "trojan"):
             return True
         if self.proto == "vless":
@@ -112,6 +117,15 @@ class Node:
         if self.proto == "vmess":
             return self.tls
         return False
+
+    @property
+    def sni_root(self) -> str:
+        """提取非 IP 的 SNI/Host 根域名，用于限制共享免费池重复占坑。"""
+        cand = (self.sni or self.host or "").strip().lower()
+        if not cand or _is_ip_literal(cand):
+            return ""
+        parts = cand.split(".")
+        return ".".join(parts[-2:]) if len(parts) >= 2 else cand
 
     @property
     def effective_insecure(self) -> bool:
