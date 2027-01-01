@@ -1,8 +1,8 @@
-# 免费节点订阅 · 亚洲测速精选 67 个
+# 免费节点订阅 · 亚洲测速精选 39 个
 
-订阅内仅保留 **67 个真实可用的高多样性节点**，从 32 个公开源、3193 条端到端验活候选中筛选得出。
+订阅内仅保留 **39 个真实可用的高多样性节点**，从 32 个公开源、2963 条端到端验活候选中筛选得出。
 
-- 最近更新：**2027-01-01 02:03:29 UTC**
+- 最近更新：**2027-01-01 11:44:24 UTC**
 - 测速点位：**CN-ICMP / CN-TCP**（全云端自动测量，不再被美国 Runner 延迟带偏）
 - 多样性保障：强制分散 `/24` 网段、共享凭据与重复主机，杜绝单一节点池霸榜
 
@@ -20,112 +20,84 @@
 > - Shadowrocket (jsDelivr): `shadowrocket://add/sub://aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHlAbWFpbi9vdXRwdXQvYmFzZTY0LnR4dA==`
 > - Shadowrocket (Raw): `shadowrocket://add/sub://aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2h1bGlidWxkL2ZyZWUtbm9kZXMtZGFpbHkvbWFpbi9vdXRwdXQvYmFzZTY0LnR4dA==`
 
-## 全部 67 个精选节点（按亚洲延迟升序）
+## 全部 39 个精选节点（按亚洲延迟升序）
 
 | # | 延迟 / 测速点 | 归属地 | 协议 | 地址 |
 | --- | --- | --- | --- | --- |
-| 1 | 47 ms (CN-TCP) | 🇺🇸 US | vless | `cf.090227.xyz:8443` |
-| 2 | 49 ms (CN-TCP) | 🇺🇸 US | vless | `104.18.35.86:2083` |
-| 3 | 53 ms (CN-TCP) | 🇺🇸 US | vmess | `35.78.243.103:443` |
-| 4 | 55 ms (CN-TCP) | 🇺🇸 US | vless | `saas.sin.fan:443` |
-| 5 | 56 ms (CN-TCP) | 🇺🇸 US | vless | `172.64.229.116:2053` |
-| 6 | 83 ms (CN-TCP) | 🇰🇷 KR | vless | `3.39.252.211:443` |
-| 7 | 112 ms (CN-TCP) | 🇭🇰 HK | vless | `191.223.39.205:443` |
-| 8 | 153 ms (CN-TCP) | 🇺🇸 US | vless | `104.18.190.52:2087` |
-| 9 | 154 ms (CN-TCP) | 🇺🇸 US | vless | `141.193.213.20:2096` |
-| 10 | 154 ms (CN-TCP) | 🇺🇸 US | vless | `news.zoom.us:2096` |
-| 11 | 155 ms (CN-TCP) | 🇺🇸 US | vless | `104.18.13.229:8443` |
-| 12 | 156 ms (CN-TCP) | 🇺🇸 US | vless | `104.17.145.43:2096` |
-| 13 | 156 ms (CN-TCP) | 🇺🇸 US | vmess | `104.19.60.16:443` |
-| 14 | 157 ms (CN-TCP) | 🇺🇸 US | vless | `104.19.57.218:2053` |
-| 15 | 157 ms (CN-TCP) | 🇺🇸 US | vless | `104.18.1.1:2083` |
-| 16 | 159 ms (CN-TCP) | 🇺🇸 US | vless | `104.19.56.112:443` |
-| 17 | 159 ms (CN-TCP) | 🇺🇸 US | vless | `www.visa.com.sg:8443` |
-| 18 | 160 ms (CN-ICMP) | 🇺🇸 US | hysteria2 | `64.83.31.233:8443` |
-| 19 | 161 ms (CN-TCP) | 🇺🇸 US | vless | `154.29.152.44:443` |
-| 20 | 161 ms (CN-TCP) | 🇺🇸 US | vless | `23.238.36.72:443` |
-| 21 | 164 ms (CN-ICMP) | 🇺🇸 US | hysteria2 | `198.44.19.125:8444` |
-| 22 | 189 ms (CN-TCP) | 🌐 ?? | vless | `89.127.218.61:443` |
-| 23 | 190 ms (CN-TCP) | 🌐 ?? | vmess | `104.24.0.1:443` |
-| 24 | 191 ms (CN-TCP) | 🌐 ?? | vmess | `172.67.84.174:8443` |
-| 25 | 192 ms (CN-TCP) | 🌐 ?? | vless | `104.20.28.233:443` |
-| 26 | 193 ms (CN-TCP) | 🌐 ?? | vless | `185.250.180.103:443` |
-| 27 | 193 ms (CN-TCP) | 🌐 ?? | vless | `48.102.236.10:2083` |
-| 28 | 197 ms (CN-TCP) | 🇺🇸 US | vless | `162.159.130.234:2053` |
-| 29 | 198 ms (CN-TCP) | 🌐 ?? | vless | `104.21.46.87:443` |
-| 30 | 199 ms (CN-TCP) | 🌐 ?? | vless | `172.67.208.235:2096` |
-| 31 | 199 ms (CN-ICMP) | 🌐 ?? | hysteria2 | `31.76.27.151:48295` |
-| 32 | 200 ms (CN-TCP) | 🌐 ?? | vmess | `172.67.161.144:8443` |
-| 33 | 201 ms (CN-TCP) | 🌐 ?? | trojan | `171.22.114.64:8443` |
-| 34 | 203 ms (CN-TCP) | 🌐 ?? | vless | `187.55.160.194:443` |
-| 35 | 206 ms (CN-TCP) | 🇺🇸 US | vless | `789156.xyz:443` |
-| 36 | 206 ms (CN-TCP) | 🇩🇪 DE | vless | `188.245.51.173:2089` |
-| 37 | 214 ms (CN-TCP) | 🇺🇸 US | vless | `104.21.71.249:443` |
-| 38 | 215 ms (CN-TCP) | 🌐 ?? | vmess | `104.21.80.180:443` |
-| 39 | 216 ms (CN-TCP) | 🌐 ?? | vless | `104.21.34.106:443` |
-| 40 | 218 ms (CN-TCP) | 🌐 ?? | trojan | `proxy.csctvawtfagent.com:443` |
-| 41 | 219 ms (CN-TCP) | 🌐 ?? | trojan | `172.67.155.224:443` |
-| 42 | 221 ms (CN-TCP) | 🌐 ?? | vless | `f-input-1.kryvento.ir:443` |
-| 43 | 222 ms (CN-TCP) | 🇺🇸 US | vless | `188.114.98.0:443` |
-| 44 | 228 ms (CN-TCP) | 🌐 ?? | vless | `81.180.93.162:858` |
-| 45 | 230 ms (CN-TCP) | 🌐 ?? | vless | `83.166.235.220:443` |
-| 46 | 235 ms (CN-TCP) | 🌐 ?? | vless | `95.85.253.199:443` |
-| 47 | 238 ms (CN-TCP) | 🇩🇪 DE | vless | `178.250.242.202:443` |
-| 48 | 243 ms (CN-TCP) | 🇷🇺 RU | vless | `147.45.108.45:443` |
-| 49 | 244 ms (CN-TCP) | 🇬🇧 GB | vless | `201.24.113.15:7443` |
-| 50 | 246 ms (CN-TCP) | 🌐 ?? | vless | `joyfuller-altruists.quick-cdn.net:443` |
-| 51 | 248 ms (CN-TCP) | 🇺🇸 US | vless | `ghosts-spasm.quick-cdn.net:443` |
-| 52 | 249 ms (CN-TCP) | 🇩🇪 DE | vless | `91.132.190.191:443` |
-| 53 | 260 ms (CN-ICMP) | 🌐 ?? | hysteria2 | `194.61.234.86:39488` |
-| 54 | 264 ms (CN-ICMP) | 🌐 ?? | hysteria2 | `live.anime-together.club:39488` |
-| 55 | 265 ms (CN-TCP) | 🌐 ?? | vless | `78.17.25.5:2066` |
-| 56 | 280 ms (CN-TCP) | 🌐 ?? | vless | `180.131.145.30:443` |
-| 57 | 298 ms (CN-TCP) | 🌐 ?? | vless | `176.12.79.55:443` |
-| 58 | 337 ms (CN-TCP) | 🇸🇬 SG | vless | `sg-sg-003.superfast-vpn.com:443` |
-| 59 | 570 ms (CN-TCP) | 🇳🇱 NL | vless | `45.9.24.38:443` |
-| 60 | 570 ms (CN-TCP) | 🌐 ?? | vless | `82.148.239.211:443` |
-| 61 | 157 ms (CN-TCP) | 🇺🇸 US | vmess | `104.18.86.131:443` |
-| 62 | 188 ms (CN-TCP) | 🇺🇸 US | vless | `104.24.242.168:443` |
-| 63 | 188 ms (CN-TCP) | 🇺🇸 US | vless | `kclx.eu.org:443` |
-| 64 | 204 ms (CN-TCP) | 🇬🇧 GB | vless | `194.154.24.128:2053` |
-| 65 | 207 ms (CN-TCP) | 🌐 ?? | trojan | `178.105.105.182:8443` |
-| 66 | 209 ms (CN-TCP) | 🌐 ?? | vmess | `104.21.0.1:8443` |
-| 67 | 232 ms (CN-TCP) | 🌐 ?? | vmess | `188.114.96.3:443` |
+| 1 | 67 ms (CN-TCP) | 🇺🇸 US | vless | `minimize-evenness.cdn-content.com:443` |
+| 2 | 90 ms (CN-TCP) | 🇺🇸 US | vless | `grimness-backlogs.cdn-content.com:443` |
+| 3 | 101 ms (CN-TCP) | 🇺🇸 US | vless | `bounded-crammed.video-streams.org:443` |
+| 4 | 162 ms (CN-TCP) | 🌐 ?? | vmess | `104.17.77.77:8443` |
+| 5 | 164 ms (CN-TCP) | 🇺🇸 US | vless | `news.zoom.us:2096` |
+| 6 | 167 ms (CN-TCP) | 🇺🇸 US | vless | `154.29.152.44:443` |
+| 7 | 178 ms (CN-TCP) | 🇺🇸 US | vless | `151.101.41.242:443` |
+| 8 | 181 ms (CN-ICMP) | 🇺🇸 US | hysteria2 | `198.44.19.125:8444` |
+| 9 | 196 ms (CN-TCP) | 🌐 ?? | vmess | `104.24.0.1:8443` |
+| 10 | 197 ms (CN-TCP) | 🇺🇸 US | vless | `23.238.36.72:443` |
+| 11 | 202 ms (CN-TCP) | 🇺🇸 US | vless | `47.251.172.5:443` |
+| 12 | 204 ms (CN-TCP) | 🇨🇦 CA | trojan | `172.67.155.224:443` |
+| 13 | 207 ms (CN-TCP) | 🌐 ?? | trojan | `proxy.csctvawtfagent.com:443` |
+| 14 | 207 ms (CN-TCP) | 🌐 ?? | vless | `31.70.206.203:443` |
+| 15 | 211 ms (CN-TCP) | 🌐 ?? | vless | `187.55.160.194:443` |
+| 16 | 217 ms (CN-TCP) | 🌐 ?? | vless | `172.67.156.147:443` |
+| 17 | 218 ms (CN-TCP) | 🇩🇪 DE | vless | `48.102.35.157:8443` |
+| 18 | 219 ms (CN-ICMP) | 🌐 ?? | hysteria2 | `31.76.27.151:48295` |
+| 19 | 221 ms (CN-TCP) | 🌐 ?? | vless | `188.114.99.137:2083` |
+| 20 | 235 ms (CN-TCP) | 🇬🇧 GB | vless | `2.27.197.1:443` |
+| 21 | 235 ms (CN-TCP) | 🌐 ?? | vless | `45.154.58.146:2066` |
+| 22 | 240 ms (CN-TCP) | 🇷🇺 RU | vless | `94.228.173.228:443` |
+| 23 | 245 ms (CN-TCP) | 🇺🇸 US | vless | `adheres-scruple.quick-cdn.net:443` |
+| 24 | 246 ms (CN-TCP) | 🇬🇧 GB | vless | `201.24.113.15:7443` |
+| 25 | 246 ms (CN-TCP) | 🇷🇺 RU | vless | `72.56.11.183:2066` |
+| 26 | 277 ms (CN-TCP) | 🇨🇦 CA | vless | `151.101.1.242:443` |
+| 27 | 288 ms (CN-TCP) | 🇩🇪 DE | vless | `91.132.190.191:443` |
+| 28 | 335 ms (CN-TCP) | 🌐 ?? | vless | `176.12.79.55:443` |
+| 29 | 504 ms (CN-TCP) | 🇺🇸 US | vless | `c67s2.portablesubmarines.com:443` |
+| 30 | 519 ms (CN-TCP) | 🇺🇸 US | vless | `156.236.76.58:443` |
+| 31 | 552 ms (CN-TCP) | 🇬🇧 GB | vless | `140.225.209.136:24443` |
+| 32 | 563 ms (CN-TCP) | 🌐 ?? | vless | `104.21.46.87:443` |
+| 33 | 592 ms (CN-TCP) | 🇺🇸 US | vless | `81.163.26.47:443` |
+| 34 | 1254 ms (CN-TCP) | 🌐 ?? | vless | `104.21.219.160:443` |
+| 35 | 1843 ms (CN-TCP) | 🌐 ?? | vless | `185.253.116.84:443` |
+| 36 | 202 ms (CN-TCP) | 🌐 ?? | vmess | `172.67.84.174:8443` |
+| 37 | 263 ms (CN-TCP) | 🌐 ?? | vless | `199.232.173.242:443` |
+| 38 | 423 ms (CN-TCP) | 🇺🇸 US | vless | `barbered-mattocks.video-streams.org:443` |
+| 39 | 1817 ms (CN-TCP) | 🇭🇰 HK | vless | `45.129.8.204:443` |
 
 ## 采集源状态
 
 | 仓库 | Stars | 平台 | 抓到 |
 | --- | --- | --- | --- |
 | freefq/free | 44163 | github | 14 |
-| Pawdroid/Free-servers | 20511 | github | 20 |
+| Pawdroid/Free-servers | 20511 | github | 9 |
 | free-nodes/clashfree | 17817 | github | 1 |
 | free-nodes/v2rayfree | 16052 | github | 19 |
-| igareck/vpn-configs-for-russia | 10139 | github | 96 |
+| igareck/vpn-configs-for-russia | 10139 | github | 69 |
 | ermaozi/get_subscribe | 9765 | github | 385 |
-| awesome-vpn/awesome-vpn | 7231 | github | 23 |
+| awesome-vpn/awesome-vpn | 7231 | github | 29 |
 | free18/v2ray | 6251 | github | 4 |
-| VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy | 5927 | github | 2132 |
+| VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy | 5927 | github | 2108 |
 | mahdibland/V2RayAggregator | 4065 | github | 200 |
 | anaer/Sub | 3710 | github | 1773 |
-| peasoft/NoMoreWalls | 3689 | github | 261 |
+| peasoft/NoMoreWalls | 3689 | github | 290 |
 | Barabama/FreeNodes | 3587 | github | 2500 |
-| github:zieng2/wl | 3087 | github | 40 |
+| github:zieng2/wl | 3087 | github | 26 |
 | barry-far/V2ray-Config | 2918 | github | 2500 |
 | ripaojiedian/freenode | 2486 | github | 9 |
 | snakem982/proxypool | 2368 | github | 56 |
 | Leon406/SubCrawler | 1585 | github | 339 |
 | 0xRadikal/Free-v2ray-Configs | 1021 | github | 2500 |
-| roosterkid/openproxylist | 974 | github | 145 |
+| roosterkid/openproxylist | 974 | github | 109 |
 | mfuu/FreeProxies | 939 | github | 160 |
 | Ruk1ng001/freeSub | 849 | github | 4 |
-| ts-sf/fly | 723 | github | 198 |
+| ts-sf/fly | 723 | github | 199 |
 | vxiaov/free_proxies | 586 | github | 26 |
 | AzadNetCH/Clash | 465 | github | 2295 |
 | ALIILAPRO/v2rayNG-Config | 380 | github | 2500 |
 | Kwinshadow/TelegramV2rayCollector | 141 | github | 84 |
-| github:AmazingCoderA/PypsCFG | 13 | github | 230 |
+| github:AmazingCoderA/PypsCFG | 13 | github | 296 |
 | codeberg:VALCHIK/bypass-rkn-blocks | — | codeberg | 1617 |
-| flaafix/AetrisVPN | — | github | 391 |
+| flaafix/AetrisVPN | — | github | 392 |
 | gitverse:Pizduk/PizdukVPN | — | gitverse | 66 |
 | gitverse:ru-wbl/wl | — | gitverse | 926 |
 
